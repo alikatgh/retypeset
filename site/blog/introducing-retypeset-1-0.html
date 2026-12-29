@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Introducing Retypeset: Turning Unreadable Scans into Book-Grade Editions</title>
-  <meta name="description" content="Why we rebuilt scanned PDF restoration as a 2.1 MB clean-room native macOS Swift app and local browser studio.">
+  <title>Introducing Retypeset — Turning Unreadable Scans into Book-Grade Editions</title>
+  <meta name="description" content="Why we built Retypeset as a 2.1 MB native macOS Swift application and a zero-upload local browser studio.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="wrap nav-bar">
       <a class="brand" href="/">
-        <img class="brand-mark" src="/favicon.svg" alt="Retypeset mark" width="28" height="28">
+        <img class="brand-mark" src="/favicon.svg" alt="" width="26" height="26">
         <span>Retypeset</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -27,36 +28,40 @@
         <a href="/blog/introducing-retypeset-1-0.html" aria-current="page">Essay</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn btn-primary" href="/app.html">Try Free in Browser</a>
+        <a class="btn btn-primary" href="/app.html">Open Browser Studio</a>
       </div>
     </div>
   </header>
 
   <main id="main" class="wrap-narrow article-wrap article-body">
-    <p class="mono-meta">LAUNCH ESSAY · EDITION 1.0</p>
-    <h1>Introducing Retypeset: Turning Unreadable Scans into Fine Press Editions</h1>
-    <div class="article-meta">December 29, 2026 · Aulenor LLC · 3 min read</div>
+    <h1>Introducing Retypeset: Turning Unreadable Scans into Readable Books</h1>
+    <div class="article-meta">December 29, 2026, Aulenor LLC, 3 minute read</div>
 
-    <p>Millions of important books, appellate opinions, historical monographs, and academic papers survive only as crooked, yellowed, low contrast scans with dark spine shadows and broken two column layouts. Reading them on a six inch Kindle, a ten inch reMarkable, or a laptop forces constant pinching and destroys the cadence of serious reading.</p>
+    <p>An extraordinary amount of useful writing—out-of-print scientific monographs, appellate court reporters, nineteenth-century letters, and graduate theses—exists today only as crooked, yellowed scans. Dark gutter shadows cut through the inner margin, two-column pages force endless pinch-zooming on a 6-inch Kindle or 10-inch e-ink tablet, and broken line-end hyphens defeat full-text search.</p>
 
-    <p>Today we are releasing <strong>Retypeset</strong>—a clean room, commercial grade native macOS Swift app paired with a zero install local browser studio, built from scratch without heavy Python bundles or AGPL PDF libraries.</p>
+    <p>We built <strong>Retypeset</strong> to repair those documents without uploading them to a cloud OCR service or locking readers into a monthly subscription. It ships in two forms: a 2.1 MB native macOS application written from scratch in Swift, and a free local browser studio that runs entirely inside your tab.</p>
 
-    <h2>Why We Rebuilt Everything Native in Swift</h2>
-    <p>Earlier prototypes bundled roughly 127 MB of Python, Tesseract, and AGPL PDF libraries. They were slow on skewed scans, struggled with two column academic layouts, and could not ship cleanly inside the Mac App Store sandbox.</p>
-    <p>Retypeset replaces that entire stack with native Apple frameworks: <strong>CoreImage</strong> scan restoration, <strong>Vision Neural Engine OCR</strong> with geometric two column recovery, <strong>CoreText</strong> archival book typesetting, and a pure Swift CRC-32 <strong>EPUB 3.0</strong> packager. The complete universal macOS app weighs just <strong>2.1 MB</strong>, launches instantaneously, runs offline, and never alters your original files.</p>
+    <h2>Why we replaced 127 MB of Python with native Swift</h2>
+    <p>Our earliest prototypes leaned on Python, Tesseract, and AGPL PDF wrappers. The packaged bundle crossed 127 MB, struggled on skewed two-column academic pages, and could not live comfortably inside the Mac App Store sandbox.</p>
+    <p>Rebuilding the pipeline directly on Apple frameworks changed both speed and accuracy. <strong>CoreImage</strong> straightens crooked pages and lifts yellowed paper backgrounds; <strong>Apple Vision</strong> runs OCR locally on the Neural Engine while preserving geometric column coordinates; <strong>CoreText</strong> lays out clean vector PDFs at exact trade, e-ink, and archival trim sizes; and a small pure-Swift packager writes standards-compliant <strong>EPUB 3.0</strong> archives with IEEE CRC-32 checksums.</p>
+    <p>The entire universal macOS binary weighs 2.1 MB, launches in a fraction of a second, works offline, and opens source files strictly read-only so an archival scan is never overwritten.</p>
 
-    <h2>Try the Browser Studio or Own the Mac App Forever</h2>
-    <p>You can drop a PDF or archival text directly into the free local browser studio at <a href="/app.html">retypeset.aulenor.com/app.html</a> today, inspect the clean room source on <a href="https://github.com/alikatgh/retypeset">GitHub</a>, or own unlimited offline Apple Vision OCR on macOS for a single $59 Mac App Store purchase.</p>
+    <h2>No black-box text mutations</h2>
+    <p>Anyone who works with legal citations or historical texts is rightly skeptical of tools that silently rewrite prose. In Retypeset, structural cleanup is deterministic and inspectable. Repeated running headers, standalone folios, and broken line-end hyphens are identified by explicit rules rather than generative rewriting.</p>
+    <p>In the browser studio's <strong>Diff Audit</strong> view, every removed header is struck through in soft vermilion and every rejoined hyphen is highlighted in green right next to the restored book folio. You can verify every line before exporting to EPUB 3.0, Markdown, or print-ready PDF.</p>
+
+    <h2>Try it in your browser, or own it on macOS</h2>
+    <p>Drop a digital PDF, text file, or Markdown draft into the <a href="/app.html">local browser studio</a> right now—nothing leaves your machine. You can inspect the clean-room source code on <a href="https://github.com/alikatgh/retypeset">GitHub</a>, or buy Retypeset for macOS for a one-time $59 license when you need offline Apple Vision OCR for image-only scans.</p>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
-      <div>© 2026 Aulenor LLC · Retypeset</div>
+      <div>© 2026 Aulenor LLC, Retypeset</div>
       <nav class="footer-links" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/app.html">Browser Studio</a>
         <a href="/changelog.html">Changelog</a>
-        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/privacy.html">Privacy</a>
       </nav>
     </div>
   </footer>

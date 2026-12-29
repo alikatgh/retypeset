@@ -8,13 +8,21 @@
 
 /* Begin PBXBuildFile section */
 		083D4B45E238DA8E6D0C8147 /* RetypesetCore in Frameworks */ = {isa = PBXBuildFile; productRef = CAFAAA821C5BCBABD080306C /* RetypesetCore */; };
+		189CEFF7ECF225E65754D055 /* MobileStudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BD827E72E978C7217129356 /* MobileStudioView.swift */; };
+		1DB48C747756AC88AFCFCD9A /* PDFKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 35EA72637F91637E51927F61 /* PDFKit.framework */; };
 		3409B4A3257ED76CEF707E69 /* PDFKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 35EA72637F91637E51927F61 /* PDFKit.framework */; };
 		402EA8668283CA2844E50FD3 /* RetypesetApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FD352966662A8A0C595A618 /* RetypesetApp.swift */; };
+		4D3562954B74BE4A7D4F220E /* MobileRetypesetState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 849B55AC4216ACC96E0D0F62 /* MobileRetypesetState.swift */; };
+		748C8C950B934FB1D50F0296 /* RetypesetCore in Frameworks */ = {isa = PBXBuildFile; productRef = F95DD0658B56771A2F6B78C5 /* RetypesetCore */; };
 		75CDDE60F1ECE7A0FB1CAC54 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CA1B56E7387468D744E56599 /* Assets.xcassets */; };
 		7EDCD90CF14F6DF76FF9A85D /* Vision.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 778AC1F7E9A6DB3B95D07292 /* Vision.framework */; };
+		8AEB39B9C145C10C39272726 /* CoreText.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 33589876AB34E5527A35A6F0 /* CoreText.framework */; };
+		8DFA42168177910D94A150A4 /* CoreImage.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 15171E567C4731C6349E22A7 /* CoreImage.framework */; };
 		9895918F390F6A4F7C1BCC5E /* CoreText.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 33589876AB34E5527A35A6F0 /* CoreText.framework */; };
+		B20A9F6B2621A4F7F88B0BAA /* RetypesetMobileApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 876F6033F5165E7EB9982490 /* RetypesetMobileApp.swift */; };
 		B3431A92F12D9466BCAD66B7 /* CoreImage.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 15171E567C4731C6349E22A7 /* CoreImage.framework */; };
 		C172AFE8A113FDB30CB09CF8 /* RetypesetState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 985DCA8BCDCCA42097F2D8AE /* RetypesetState.swift */; };
+		EEC1BA3678B04F54C0788612 /* Vision.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 778AC1F7E9A6DB3B95D07292 /* Vision.framework */; };
 		F58A473BFD4DE4F01D73EB09 /* MainStudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 209AF50F1426CDF255606488 /* MainStudioView.swift */; };
 /* End PBXBuildFile section */
 
@@ -23,9 +31,13 @@
 		209AF50F1426CDF255606488 /* MainStudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainStudioView.swift; sourceTree = "<group>"; };
 		33589876AB34E5527A35A6F0 /* CoreText.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreText.framework; path = System/Library/Frameworks/CoreText.framework; sourceTree = SDKROOT; };
 		35EA72637F91637E51927F61 /* PDFKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PDFKit.framework; path = System/Library/Frameworks/PDFKit.framework; sourceTree = SDKROOT; };
+		4BD827E72E978C7217129356 /* MobileStudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileStudioView.swift; sourceTree = "<group>"; };
 		4FD352966662A8A0C595A618 /* RetypesetApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RetypesetApp.swift; sourceTree = "<group>"; };
 		778AC1F7E9A6DB3B95D07292 /* Vision.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Vision.framework; path = System/Library/Frameworks/Vision.framework; sourceTree = SDKROOT; };
+		849B55AC4216ACC96E0D0F62 /* MobileRetypesetState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileRetypesetState.swift; sourceTree = "<group>"; };
+		876F6033F5165E7EB9982490 /* RetypesetMobileApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RetypesetMobileApp.swift; sourceTree = "<group>"; };
 		8A8B1BABA1FA5C74A3942728 /* Retypeset.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Retypeset.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8C9F1C98AC0174FDEA5364A7 /* RetypesetMobile.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RetypesetMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		985DCA8BCDCCA42097F2D8AE /* RetypesetState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RetypesetState.swift; sourceTree = "<group>"; };
 		BDC8C00AE4D37872006678B8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		C6E1A88C1BCFC31E77BDA941 /* RetypesetCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = RetypesetCore; path = Packages/RetypesetCore; sourceTree = SOURCE_ROOT; };
@@ -42,6 +54,18 @@
 				7EDCD90CF14F6DF76FF9A85D /* Vision.framework in Frameworks */,
 				B3431A92F12D9466BCAD66B7 /* CoreImage.framework in Frameworks */,
 				9895918F390F6A4F7C1BCC5E /* CoreText.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A550FFADC31AE03232F65DF9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				748C8C950B934FB1D50F0296 /* RetypesetCore in Frameworks */,
+				1DB48C747756AC88AFCFCD9A /* PDFKit.framework in Frameworks */,
+				EEC1BA3678B04F54C0788612 /* Vision.framework in Frameworks */,
+				8DFA42168177910D94A150A4 /* CoreImage.framework in Frameworks */,
+				8AEB39B9C145C10C39272726 /* CoreText.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -69,8 +93,20 @@
 			isa = PBXGroup;
 			children = (
 				8A8B1BABA1FA5C74A3942728 /* Retypeset.app */,
+				8C9F1C98AC0174FDEA5364A7 /* RetypesetMobile.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		749EA214918DBCE2723F997B /* RetypesetMobile */ = {
+			isa = PBXGroup;
+			children = (
+				849B55AC4216ACC96E0D0F62 /* MobileRetypesetState.swift */,
+				4BD827E72E978C7217129356 /* MobileStudioView.swift */,
+				876F6033F5165E7EB9982490 /* RetypesetMobileApp.swift */,
+			);
+			name = RetypesetMobile;
+			path = Sources/RetypesetMobile;
 			sourceTree = "<group>";
 		};
 		DF39839D82C1DBC2985A9C12 /* RetypesetApp */ = {
@@ -101,6 +137,7 @@
 				3FBEE0B5D774D1F68BDA5CFF /* Packages */,
 				079967EDE577A1422585A4DA /* Resources */,
 				DF39839D82C1DBC2985A9C12 /* RetypesetApp */,
+				749EA214918DBCE2723F997B /* RetypesetMobile */,
 				E7683A5DFCE8393B328188DD /* Frameworks */,
 				730B51E50EB8846EAB59DFE2 /* Products */,
 			);
@@ -109,6 +146,25 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		40EF9C5FD322E2E38D8A2712 /* RetypesetMobile */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 20BF7A89D675116784BD34DB /* Build configuration list for PBXNativeTarget "RetypesetMobile" */;
+			buildPhases = (
+				90A684A13FF68B7654E048E2 /* Sources */,
+				A550FFADC31AE03232F65DF9 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RetypesetMobile;
+			packageProductDependencies = (
+				F95DD0658B56771A2F6B78C5 /* RetypesetCore */,
+			);
+			productName = RetypesetMobile;
+			productReference = 8C9F1C98AC0174FDEA5364A7 /* RetypesetMobile.app */;
+			productType = "com.apple.product-type.application";
+		};
 		D623BB86928A04EFE172BB82 /* Retypeset */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = C3AA4EA52AEF7B15A2DEA6CE /* Build configuration list for PBXNativeTarget "Retypeset" */;
@@ -139,6 +195,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					40EF9C5FD322E2E38D8A2712 = {
+						DevelopmentTeam = 9M2B2P4KSA;
+						ProvisioningStyle = Automatic;
+					};
 					D623BB86928A04EFE172BB82 = {
 						DevelopmentTeam = 9M2B2P4KSA;
 						ProvisioningStyle = Automatic;
@@ -163,6 +223,7 @@
 			projectRoot = "";
 			targets = (
 				D623BB86928A04EFE172BB82 /* Retypeset */,
+				40EF9C5FD322E2E38D8A2712 /* RetypesetMobile */,
 			);
 		};
 /* End PBXProject section */
@@ -208,6 +269,16 @@
 				F58A473BFD4DE4F01D73EB09 /* MainStudioView.swift in Sources */,
 				402EA8668283CA2844E50FD3 /* RetypesetApp.swift in Sources */,
 				C172AFE8A113FDB30CB09CF8 /* RetypesetState.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		90A684A13FF68B7654E048E2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D3562954B74BE4A7D4F220E /* MobileRetypesetState.swift in Sources */,
+				189CEFF7ECF225E65754D055 /* MobileStudioView.swift in Sources */,
+				B20A9F6B2621A4F7F88B0BAA /* RetypesetMobileApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -290,15 +361,40 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		88C41635543F74ACB2B0F4C8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 9M2B2P4KSA;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = Sources/RetypesetMobile/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aulenor.retypeset;
+				PRODUCT_NAME = Retypeset;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -347,11 +443,11 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
@@ -383,9 +479,43 @@
 			};
 			name = Release;
 		};
+		C9BB1F31F1F87937F0C1E389 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 9M2B2P4KSA;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = Sources/RetypesetMobile/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aulenor.retypeset;
+				PRODUCT_NAME = Retypeset;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		20BF7A89D675116784BD34DB /* Build configuration list for PBXNativeTarget "RetypesetMobile" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				88C41635543F74ACB2B0F4C8 /* Debug */,
+				C9BB1F31F1F87937F0C1E389 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		C3AA4EA52AEF7B15A2DEA6CE /* Build configuration list for PBXNativeTarget "Retypeset" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -415,6 +545,10 @@
 
 /* Begin XCSwiftPackageProductDependency section */
 		CAFAAA821C5BCBABD080306C /* RetypesetCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RetypesetCore;
+		};
+		F95DD0658B56771A2F6B78C5 /* RetypesetCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = RetypesetCore;
 		};

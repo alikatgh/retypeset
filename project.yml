@@ -4,6 +4,7 @@ options:
   bundleIdPrefix: com.aulenor
   deploymentTarget:
     macOS: "14.0"
+    iOS: "17.0"
 packages:
   RetypesetCore:
     path: Packages/RetypesetCore
@@ -56,6 +57,58 @@ targets:
       ENABLE_APP_SANDBOX: YES
       ENABLE_HARDENED_RUNTIME: YES
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  RetypesetMobile:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/RetypesetMobile
+        excludes:
+          - Info.plist
+    dependencies:
+      - package: RetypesetCore
+      - sdk: PDFKit.framework
+      - sdk: Vision.framework
+      - sdk: CoreImage.framework
+      - sdk: CoreText.framework
+    info:
+      path: Sources/RetypesetMobile/Info.plist
+      properties:
+        CFBundleDisplayName: Retypeset
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportsDocumentBrowser: false
+        LSSupportsOpeningDocumentsInPlace: true
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: PDF Document
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - com.adobe.pdf
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.aulenor.retypeset
+      PRODUCT_NAME: Retypeset
+      SWIFT_VERSION: "5.9"
+      MARKETING_VERSION: "1.0.0"
+      CURRENT_PROJECT_VERSION: "1"
+      DEVELOPMENT_TEAM: "9M2B2P4KSA"
+      CODE_SIGN_STYLE: Automatic
+      TARGETED_DEVICE_FAMILY: "1,2"
+      SUPPORTS_MACCATALYST: NO
+      SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+      ENABLE_USER_SCRIPT_SANDBOXING: NO
 schemes:
   Retypeset:
     build:
@@ -68,6 +121,16 @@ schemes:
       targets:
         - package: RetypesetCore/RetypesetCoreTests
           parallelizable: false
+    archive:
+      config: Release
+    management:
+      shared: true
+  RetypesetMobile:
+    build:
+      targets:
+        RetypesetMobile: all
+    run:
+      config: Debug
     archive:
       config: Release
     management:

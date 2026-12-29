@@ -4,23 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — Retypeset</title>
-  <meta name="description" content="Zero telemetry, 100% local on-device processing privacy policy for Retypeset.">
+  <meta name="description" content="How Retypeset handles your documents: strictly on-device processing with zero telemetry and zero uploads.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="wrap nav-bar">
       <a class="brand" href="/">
-        <img class="brand-mark" src="/favicon.svg" alt="Retypeset mark" width="28" height="28">
+        <img class="brand-mark" src="/favicon.svg" alt="" width="26" height="26">
         <span>Retypeset</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="/">Overview</a>
+        <a href="/#editions">Editions</a>
+        <a href="/#pricing">Pricing</a>
         <a href="/changelog.html">Changelog</a>
         <a href="/privacy.html" aria-current="page">Privacy</a>
       </nav>
@@ -31,27 +34,33 @@
   </header>
 
   <main id="main" class="wrap-narrow article-wrap article-body">
-    <p class="mono-meta">PRIVACY SPECIFICATION · ZERO TELEMETRY</p>
-    <h1>Retypeset Privacy Policy</h1>
-    <div class="article-meta">Effective December 29, 2026 · Published by Aulenor LLC · retypeset@aulenor.com</div>
+    <h1>Privacy Policy</h1>
+    <div class="article-meta">Effective December 29, 2026, Aulenor LLC, retypeset@aulenor.com</div>
 
-    <h2>Zero Telemetry &amp; 100% On-Device Processing</h2>
-    <p>Retypeset for macOS processes every PDF, CoreImage scan restoration pass, Apple Vision OCR recognition, and PDF, EPUB 3.0, or Markdown export strictly inside the macOS App Sandbox on your local Mac. The macOS application collects zero analytics, zero crash telemetry, and makes zero network requests.</p>
+    <p>Retypeset is built for people working with personal libraries, legal records, unpublished manuscripts, and archival scans that should never pass through a third-party server. The short version is straightforward: your documents stay on your machine.</p>
 
-    <h2>Local Browser Studio</h2>
-    <p>The browser studio at <code>retypeset.aulenor.com/app.html</code> extracts text, runs structural reflow, renders book previews, and builds EPUB 3.0 packages entirely inside your local browser memory. Zero user files or document bytes are uploaded to Aulenor servers.</p>
+    <h2>Retypeset for macOS</h2>
+    <p>Every stage of the macOS application—PDFKit page rendering, CoreImage scan cleanup, Apple Vision OCR, structural reflow, and PDF, EPUB 3.0, or Markdown export—runs locally inside the macOS App Sandbox. The app contains no analytics SDKs, no crash-reporting beacons, and makes no outbound network requests while processing documents.</p>
+
+    <h2>Browser Studio</h2>
+    <p>When you open a <code>.pdf</code>, <code>.txt</code>, or <code>.md</code> file in <a href="/app.html">retypeset.aulenor.com/app.html</a>, text extraction, diff auditing, folio previewing, and EPUB 3.0 packaging execute inside your browser's local memory. Zero document bytes, filenames, or extracted passages are sent to Aulenor servers.</p>
+    <p>When you drop a PDF in the browser studio, your browser fetches the open-source <code>pdfjs-dist</code> parser script from jsDelivr so PDF decoding can run locally on your device. No file contents leave the browser tab.</p>
 
     <h2>Read-Only Source Protection</h2>
-    <p>Retypeset opens source documents strictly read only and uses atomic create only file writes on macOS so existing documents cannot be overwritten accidentally.</p>
+    <p>Retypeset never edits or overwrites original files. On macOS, source documents are opened strictly read-only and finished editions are written with create-only file descriptors (<code>O_CREAT | O_EXCL</code>), preventing accidental loss of archival scans.</p>
+
+    <h2>Questions</h2>
+    <p>If you have questions about how Retypeset handles files or want to inspect the clean-room codebase yourself, write to <a href="mailto:retypeset@aulenor.com">retypeset@aulenor.com</a> or review the repository on <a href="https://github.com/alikatgh/retypeset">GitHub</a>.</p>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
-      <div>© 2026 Aulenor LLC · Retypeset</div>
+      <div>© 2026 Aulenor LLC, Retypeset</div>
       <nav class="footer-links" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/app.html">Browser Studio</a>
         <a href="/changelog.html">Changelog</a>
+        <a href="https://github.com/alikatgh/retypeset">GitHub</a>
       </nav>
     </div>
   </footer>

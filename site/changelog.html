@@ -4,19 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Changelog — Retypeset</title>
-  <meta name="description" content="Release history for Retypeset native macOS Swift app and local browser studio.">
+  <meta name="description" content="Release notes for Retypeset on macOS and the local browser studio.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="wrap nav-bar">
       <a class="brand" href="/">
-        <img class="brand-mark" src="/favicon.svg" alt="Retypeset mark" width="28" height="28">
+        <img class="brand-mark" src="/favicon.svg" alt="" width="26" height="26">
         <span>Retypeset</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -27,42 +28,43 @@
         <a href="/blog/introducing-retypeset-1-0.html">Essay</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn btn-primary" href="/app.html">Try Free in Browser</a>
+        <a class="btn btn-primary" href="/app.html">Open Browser Studio</a>
       </div>
     </div>
   </header>
 
   <main id="main" class="wrap-narrow article-wrap article-body">
-    <p class="mono-meta">RELEASE LEDGER · RETYPESET</p>
     <h1>Changelog</h1>
-    <div class="article-meta">Updated December 29, 2026 · Aulenor LLC · Dual-licensed clean-room Swift &amp; Standards Web</div>
+    <div class="article-meta">Updated December 29, 2026, Aulenor LLC</div>
 
-    <h2>v1.1.0 — Fine Press Web Experience &amp; Local PDF Browser Studio</h2>
-    <p class="mono-meta" style="margin-bottom:14px;">December 29, 2026 · <a href="/app.html">Open Browser Studio</a></p>
+    <h2>Version 1.1 — Diff Audit, Full-Window Drop, and Studio Redesign</h2>
+    <p>Released December 29, 2026. Available now in the <a href="/app.html">local browser studio</a>.</p>
     <ul>
-      <li><strong>Local PDF Drag &amp; Drop in Browser Studio:</strong> Drop real digital <code>.pdf</code>, <code>.txt</code>, or <code>.md</code> files directly into <code>retypeset.aulenor.com/app.html</code> with in browser multi page text extraction and zero server uploads.</li>
-      <li><strong>Loupe, Split, and Book Spread Modes:</strong> Compare original messy text against restored typography side by side, through a draggable curtain loupe, or as a paginated book spread with four paper themes (Fine Cotton, Pure White, E-Ink Matte, Night Study).</li>
-      <li><strong>Styled EPUB 3.0 &amp; Exact Trim Print PDF:</strong> Embedded EPUB book stylesheet, clean chapter navigation, Markdown export, and dynamic <code>@page</code> trim geometry matching all six edition presets.</li>
-      <li><strong>Archival Fine Press Website Redesign:</strong> Interactive optical Before/After restoration curtain, hardware edition specimen gallery, honest architecture table, and reader FAQ.</li>
+      <li><strong>Interactive Diff Audit mode:</strong> Inspect every stripped running header and standalone folio in rubricated strikethrough, alongside every repaired line-end hyphen highlighted in forest green, before exporting a finished edition.</li>
+      <li><strong>Native iOS &amp; iPadOS target (<code>RetypesetMobile</code>):</strong> Added a SwiftUI iOS 17+ and iPadOS 17+ target sharing 100% of <code>RetypesetCore</code> (<code>PDFKit</code>, <code>CoreImage</code>, Apple <code>Vision</code> OCR, <code>CoreText</code> vector PDF, and pure-Swift <code>EPUB 3.0</code>) with adaptive split-view layout, built-in 1978 Sample Scan, and native <code>ShareLink</code> / file export.</li>
+      <li><strong>Full-window local file drop:</strong> Drag any digital <code>.pdf</code>, <code>.txt</code>, or <code>.md</code> file onto the studio window for multi-page in-browser text extraction with zero uploads and clear inline status reporting.</li>
+      <li><strong>Split, Diff Audit, and Reading Spread views:</strong> Switch cleanly between editing raw extracted text, auditing structural repairs line by line, and reading paginated folios across four paper stocks (Pure White, Archival Stone, E-Ink Matte, and Night Study).</li>
+      <li><strong>Desktop-style keyboard shortcuts:</strong> Press <code>⌘E</code> (or <code>Ctrl+E</code>) to build and download an EPUB 3.0 package, and <code>⌘\</code> (or <code>Ctrl+\</code>) to collapse or reveal the left Edition Inspector.</li>
+      <li><strong>Styled EPUB 3.0 and trim-exact Print PDF:</strong> Pure-JavaScript IEEE CRC-32 EPUB 3.0 packaging with an embedded stylesheet and chapter table of contents, Markdown export, and dynamic <code>@page</code> trim rules matching all six edition presets.</li>
     </ul>
 
-    <h2>v1.0.0 — Clean-Room Native macOS Swift &amp; Browser Release</h2>
-    <p class="mono-meta" style="margin-bottom:14px;">December 29, 2026 · <a href="/blog/introducing-retypeset-1-0.html">Read Launch Essay</a></p>
+    <h2>Version 1.0 — Clean-Room Native macOS App and Browser Studio</h2>
+    <p>Released December 29, 2026. Read the <a href="/blog/introducing-retypeset-1-0.html">launch essay</a>.</p>
     <ul>
-      <li><strong>2.1 MB Native Universal macOS App:</strong> Clean room Swift architecture using Apple PDFKit, CoreImage scan de yellowing, Vision Neural Engine OCR (<code>VNRecognizeTextRequest</code>), CoreText vector book typesetting, and pure Swift EPUB 3.0 packaging.</li>
-      <li><strong>Column Aware Reading Order &amp; Semantic Reflow:</strong> Geometric two column un scrambling, repeated running header and page number stripping, cross line hyphen repair, and cross page sentence merging.</li>
-      <li><strong>Six Archival &amp; E-Ink Presets:</strong> Trade Book (6×9 in), reMarkable / Boox 10.3", Kindle / Pocket 6", A4 Archival, US Letter Legal, and Large Print.</li>
-      <li><strong>Atomic Read Only Safety:</strong> Original files are never modified; completed exports write with create only file descriptors (<code>O_CREAT | O_EXCL</code>).</li>
+      <li><strong>2.1 MB universal macOS application:</strong> Written from scratch in Swift using Apple PDFKit, CoreImage scan deskewing and de-yellowing, Vision Neural Engine OCR (<code>VNRecognizeTextRequest</code>), CoreText vector book typesetting, and a pure-Swift EPUB 3.0 packager.</li>
+      <li><strong>Column-aware reading order and semantic reflow:</strong> Geometric two-column recovery, repeated running header and page-number removal, line-end hyphen repair, and cross-page sentence continuation.</li>
+      <li><strong>Six archival and e-ink trim presets:</strong> Trade Book (6.0 × 9.0 in), reMarkable and Boox (10.3 in), Kindle and Pocket (6.0 in), A4 Archival, US Letter Legal, and Large Print.</li>
+      <li><strong>Read-only source safety:</strong> Source PDFs are opened strictly read-only, and exported editions write with create-only file descriptors (<code>O_CREAT | O_EXCL</code>) so archival originals cannot be overwritten.</li>
     </ul>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
-      <div>© 2026 Aulenor LLC · Retypeset</div>
+      <div>© 2026 Aulenor LLC, Retypeset</div>
       <nav class="footer-links" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/app.html">Browser Studio</a>
-        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/privacy.html">Privacy</a>
         <a href="https://github.com/alikatgh/retypeset">GitHub</a>
       </nav>
     </div>
