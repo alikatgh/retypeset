@@ -1,40 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Retypeset — Restore Scanned PDFs into Crisp Books and EPUB 3.0</title>
-  <meta name="description" content="Turn skewed, yellowed, or two-column scanned PDFs into freshly typeset vector book PDFs and EPUB 3.0 files sized for Trade Book, reMarkable, Kindle, and Legal Brief. 2.1 MB universal macOS Swift app plus free local browser studio.">
-  <meta property="og:title" content="Retypeset — Restore Scanned PDFs into Crisp Books and EPUB 3.0">
+  <title>Retypeset — Set Old Scans Like New Books</title>
+  <meta name="description" content="Turn skewed, yellowed, or two-column scanned PDFs into crisp vector book PDFs and pure-Swift EPUB 3.0 editions sized for Trade Book, reMarkable, Kindle, and Legal Brief. 2.1 MB universal Swift app for macOS, iPadOS & iOS plus free local browser studio.">
+  <meta property="og:title" content="Retypeset — Set Old Scans Like New Books">
   <meta property="og:description" content="On-device Apple Vision OCR, two-column reading order recovery, semantic header and hyphen reflow, and CoreText vector PDF and EPUB 3.0 export.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://retypeset.aulenor.com">
+  <meta property="og:image" content="https://retypeset.aulenor.com/media/og-retypeset.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://retypeset.aulenor.com/media/og-retypeset.jpg">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("retypeset-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="site-header">
+  <!-- Aulenor Hairline Masthead -->
+  <header class="site-header site-header--hero" id="siteHeader">
     <div class="wrap nav-bar">
       <a class="brand" href="/">
-        <img class="brand-mark" src="/favicon.svg" alt="Retypeset open folio mark" width="26" height="26">
+        <img class="brand-mark" src="/favicon.svg" alt="Retypeset folio emblem" width="28" height="28">
         <span>Retypeset</span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary">
         <a href="/app.html">Browser Studio</a>
         <a href="#editions">Editions</a>
-        <a href="#how-it-works">How it works</a>
+        <a href="#how-it-works">Architecture</a>
         <a href="#pricing">Pricing</a>
         <a href="/changelog.html">Changelog</a>
         <a href="/blog/introducing-retypeset-1-0.html">Essay</a>
       </nav>
 
       <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <span class="theme-toggle-label" id="themeToggleLabel">Dark</span>
+        </button>
         <a class="btn btn-primary" href="/app.html">Open Browser Studio</a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">Menu</button>
       </div>
@@ -42,295 +66,470 @@
   </header>
 
   <main id="main">
-    <!-- Section 1: Editorial Hero + Interactive Optical Restoration Spread -->
-    <section class="hero">
-      <div class="wrap hero-layout">
-        <div class="hero-copy">
-          <h1 class="hero-title">Set old scans like new books.</h1>
-          <p class="hero-lead">
+    <!-- Section 1: Aulenor Studio Hero + Switchable Dual-Mode Spotlight Stage -->
+    <section class="studio-hero">
+      <div class="studio-hero-layout">
+        <div class="studio-intro">
+          <p class="studio-kicker">
+            <span class="studio-kicker-dot" aria-hidden="true"></span>
+            Aulenor Archival Publishing · Retypeset 1.1
+          </p>
+          <h1>
+            <span>Set old scans</span>
+            <em>like new books.</em>
+          </h1>
+          <p class="studio-description">
             Drop a skewed, yellowed, or two-column PDF into Retypeset. It flattens dark spine shadows, reads the text locally with Apple Vision, repairs broken columns and hyphens, and typesets a crisp vector PDF or EPUB 3.0 sized for the screen in your hand.
           </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="/app.html">Try it free in your browser</a>
-            <a class="text-link" href="#pricing">Mac App Store — $59 once</a>
+          <div class="studio-actions">
+            <a class="studio-primary" href="/app.html">
+              <span>Open Browser Studio — Free</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="studio-contact" href="#pricing">Mac App Store — $59 once</a>
           </div>
-          <p class="hero-spec">2.1 MB universal Swift app. Runs offline on Apple Silicon and Intel.</p>
+          <p class="studio-spec">2.1 MB universal Swift app for macOS, iPadOS &amp; iOS. Runs offline on Apple Silicon and Intel.</p>
         </div>
 
-        <div class="restoration-bench">
-          <div class="bench-toolbar">
-            <span class="bench-hint">Drag the green rule to compare scan and vector output</span>
-            <div class="trim-switcher" role="tablist" aria-label="Restored trim size">
-              <button class="trim-tab" role="tab" aria-selected="true" data-trim="trade" type="button">6×9 Trade</button>
-              <button class="trim-tab" role="tab" aria-selected="false" data-trim="remarkable" type="button">reMarkable 10.3"</button>
-              <button class="trim-tab" role="tab" aria-selected="false" data-trim="kindle" type="button">Kindle 6"</button>
-              <button class="trim-tab" role="tab" aria-selected="false" data-trim="legal" type="button">Legal Brief</button>
+        <div class="studio-spotlight">
+          <div class="spotlight-stage">
+            <div class="spotlight-header">
+              <span class="spotlight-kicker" id="spotlightKicker">Optical Restoration Bench</span>
+              <span class="spotlight-counter" id="spotlightCounter">01 / 02</span>
+            </div>
+
+            <!-- Tab 1: Live Optical Restoration Curtain -->
+            <div class="hero-view-panel" id="panelCurtain" role="tabpanel" aria-labelledby="tabCurtain">
+              <div class="bench-toolbar">
+                <span class="bench-hint">Drag rule to compare 1978 scan &amp; vector output</span>
+                <div class="trim-switcher" role="tablist" aria-label="Restored trim size">
+                  <button class="trim-tab" role="tab" aria-selected="true" data-trim="trade" type="button">6×9 Trade</button>
+                  <button class="trim-tab" role="tab" aria-selected="false" data-trim="remarkable" type="button">reMarkable 10.3"</button>
+                  <button class="trim-tab" role="tab" aria-selected="false" data-trim="kindle" type="button">Kindle 6"</button>
+                  <button class="trim-tab" role="tab" aria-selected="false" data-trim="legal" type="button">Legal Brief</button>
+                </div>
+              </div>
+
+              <div
+                class="spread-stage"
+                id="spreadStage"
+                tabindex="0"
+                role="slider"
+                aria-label="Compare 1978 photocopy scan against restored vector book typography"
+                aria-valuemin="6"
+                aria-valuemax="94"
+                aria-valuenow="48"
+              >
+                <div class="vector-layer" id="vectorLayer">
+                  <div class="folio-head">
+                    <span class="folio-head-title" id="folioTitle">Chapter IV. Archival Prose</span>
+                    <span class="folio-head-trim" id="folioTrim">6.0 × 9.0 in · 11/16 pt</span>
+                  </div>
+
+                  <div class="vector-prose" id="vectorProse">
+                    <h4>The Typography of Durable Knowledge</h4>
+                    <p>For decades, essential monographs, appellate opinions, and classic reference works have survived only as skewed photocopy scans trapped inside two narrow columns. Reading them on an e-ink tablet or laptop forces constant pinching and breaks the rhythm of long prose.</p>
+                    <p>Retypeset strips repeated running heads, rejoins words split across line endings, recovers left-to-right column order, and sets fresh vector glyphs sized to the exact trim or screen you read on.</p>
+                  </div>
+
+                  <div class="folio-foot">
+                    <span id="folioOutputNote">Searchable CoreText vector PDF and EPUB 3.0</span>
+                    <span class="folio-number">142</span>
+                  </div>
+                </div>
+
+                <div class="scan-layer" id="scanLayer" aria-hidden="true">
+                  <canvas class="scan-canvas" id="scanCanvas"></canvas>
+                </div>
+
+                <div class="curtain-line" id="curtainLine" aria-hidden="true">
+                  <div class="curtain-handle">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M5.5 4.25L2.25 8L5.5 11.75M10.5 4.25L13.75 8L10.5 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bench-footer">
+                <span>Left: 1978 library photocopy (-0.8° skew, spine shadow)</span>
+                <span>Right: Live Literata vector edition</span>
+              </div>
+            </div>
+
+            <!-- Tab 2: Archival Atelier Plate (Real Gemini Ultra 2K Photo + Veo 3 Hook) -->
+            <div class="hero-view-panel" id="panelAtelier" role="tabpanel" aria-labelledby="tabAtelier" hidden>
+              <div class="atelier-frame">
+                <img
+                  class="atelier-photo"
+                  id="atelierPhoto"
+                  src="/media/retypeset-studio-desk.jpg"
+                  alt="Overhead archival desk showing a yellowed 1978 book transformed into a crisp sage-cloth hardcover edition and a matte e-ink tablet with stylus on pale stone"
+                >
+                <video
+                  class="atelier-video"
+                  id="atelierVideo"
+                  src="/media/retypeset-atelier-motion.mp4"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  poster="/media/retypeset-studio-desk.jpg"
+                ></video>
+              </div>
+              <div class="atelier-caption">
+                <span><strong>Archival Atelier Plate</strong> — From 1978 library photocopy to print &amp; matte e-ink.</span>
+                <span class="mono-spec">PDFKit · CoreText · EPUB 3.0</span>
+              </div>
             </div>
           </div>
 
-          <div
-            class="spread-stage"
-            id="spreadStage"
-            tabindex="0"
-            role="slider"
-            aria-label="Compare 1978 photocopy scan against restored vector book typography"
-            aria-valuemin="6"
-            aria-valuemax="94"
-            aria-valuenow="48"
-          >
-            <!-- Razor-sharp live vector HTML typography underneath -->
-            <div class="vector-layer" id="vectorLayer">
-              <div class="folio-head">
-                <span class="folio-head-title" id="folioTitle">Chapter IV. Archival Prose</span>
-                <span class="folio-head-trim" id="folioTrim">6.0 × 9.0 in, 11/16 pt</span>
-              </div>
-
-              <div class="vector-prose" id="vectorProse">
-                <h4>The Typography of Durable Knowledge</h4>
-                <p>For decades, essential monographs, appellate opinions, and classic reference works have survived only as skewed photocopy scans trapped inside two narrow columns. Reading them on an e-ink tablet or laptop forces constant pinching and breaks the rhythm of long prose.</p>
-                <p>Retypeset strips repeated running heads, rejoins words split across line endings, recovers left-to-right column order, and sets fresh vector glyphs sized to the exact trim or screen you read on.</p>
-              </div>
-
-              <div class="folio-foot">
-                <span id="folioOutputNote">Searchable CoreText vector PDF and EPUB 3.0</span>
-                <span class="folio-number">142</span>
-              </div>
-            </div>
-
-            <!-- Procedural high-DPI 1978 photocopy scan rendered on HTML5 canvas -->
-            <div class="scan-layer" id="scanLayer" aria-hidden="true">
-              <canvas class="scan-canvas" id="scanCanvas"></canvas>
-            </div>
-
-            <div class="curtain-line" id="curtainLine" aria-hidden="true">
-              <div class="curtain-handle">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M5.5 4.25L2.25 8L5.5 11.75M10.5 4.25L13.75 8L10.5 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <div class="bench-footer">
-            <span>Left: 1978 library photocopy (150 dpi, skewed two-column scan)</span>
-            <span>Right: Restored vector edition</span>
+          <div class="spotlight-tabs" role="tablist" aria-label="Hero showcase view">
+            <button class="spotlight-tab is-selected" id="tabCurtain" role="tab" aria-selected="true" aria-controls="panelCurtain" data-hero-view="curtain" type="button">
+              <span class="spotlight-tab-num">01</span>
+              <span class="spotlight-tab-name">Live Optical Restoration Curtain</span>
+            </button>
+            <button class="spotlight-tab" id="tabAtelier" role="tab" aria-selected="false" aria-controls="panelAtelier" data-hero-view="atelier" type="button">
+              <span class="spotlight-tab-num">02</span>
+              <span class="spotlight-tab-name">Archival Atelier Plate</span>
+            </button>
           </div>
         </div>
       </div>
+
+      <div class="studio-colophon">
+        <span>On-device Apple Vision OCR · Pure-Swift EPUB 3.0 · Read-only source protection · Zero telemetry</span>
+        <a href="#editions">Explore cloth-bound editions <span aria-hidden="true">↓</span></a>
+      </div>
     </section>
 
-    <!-- Section 2: Reader Specimen Gallery (Cool-Stone Band) -->
-    <section class="specimen-band" id="editions">
+    <!-- Section 2: Tonal Linen Band — Editorial Specimen Spread + Cloth-Bound Edition Shelf -->
+    <section class="band-linen specimen-section" id="editions">
       <div class="wrap">
-        <div class="specimen-intro">
-          <h2>Six print and e-ink editions, set from one OCR pass.</h2>
-          <p>Switch trim size, margin width, or typeface after recognition finishes without re-scanning a single page. Export to vector PDF, standards-compliant EPUB 3.0, or clean Markdown.</p>
-        </div>
-
-        <div class="edition-tabs" role="tablist" aria-label="Book and reader editions">
-          <button class="edition-tab" role="tab" aria-selected="true" data-edition="remarkable" type="button">reMarkable &amp; Boox</button>
-          <button class="edition-tab" role="tab" aria-selected="false" data-edition="kindle" type="button">Kindle &amp; Kobo EPUB</button>
-          <button class="edition-tab" role="tab" aria-selected="false" data-edition="trade" type="button">6×9 Trade Print</button>
-          <button class="edition-tab" role="tab" aria-selected="false" data-edition="legal" type="button">Legal &amp; Archival A4</button>
-        </div>
-
-        <div class="specimen-workspace">
-          <div class="sheet-well">
-            <article class="specimen-sheet sheet-remarkable" id="specimenSheet" aria-live="polite">
-              <span class="crop-mark crop-tl" aria-hidden="true"></span>
-              <span class="crop-mark crop-tr" aria-hidden="true"></span>
-              <span class="crop-mark crop-bl" aria-hidden="true"></span>
-              <span class="crop-mark crop-br" aria-hidden="true"></span>
-              <span class="sheet-margin-tag" id="sheetMarginTag">48 pt note margin</span>
-
-              <div class="sheet-textblock">
-                <div class="sheet-running-head">
-                  <span class="sheet-running-title" id="sheetRunningTitle">On Legibility and Marginalia</span>
-                  <span class="mono-spec" id="sheetRunningTrim">157 × 209 mm</span>
-                </div>
-
-                <h3 id="sheetHeading">Section II. Room for the Reader’s Pen</h3>
-                <p id="sheetPara1">When a dense monograph is stripped of dark copier borders and reflowed with an asymmetric outer margin, reading speed recovers immediately and stylus notes sit cleanly beside the argument instead of crowding the line.</p>
-                <p id="sheetPara2">Every glyph in the exported file is a real CoreText outline, preserving full text search, copy, and highlight fidelity across reMarkable, Boox, Preview, and Apple Books.</p>
-
-                <div class="sheet-folio">
-                  <span class="mono-spec" id="sheetFolioLeft">12/18 pt serif</span>
-                  <span class="folio-number" id="sheetFolioRight">24</span>
-                </div>
-              </div>
-            </article>
+        <div class="studio-vision-grid">
+          <div class="studio-vision-copy">
+            <span class="studio-vision-kicker">Editorial Specimen Spread</span>
+            <h2>Six editions, <em>one OCR pass.</em></h2>
+            <p>
+              Switch trim geometry, annotation margins, or reading face after recognition finishes without re-scanning a single page. Export crisp CoreText vector PDFs, standards-compliant EPUB 3.0, or clean Markdown.
+            </p>
+            <a href="/app.html">
+              <span>Inspect live folio geometry in Browser Studio</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
 
-          <div class="specimen-notes">
-            <h3 id="notesTitle">reMarkable 2, Paper Pro, and Boox 10.3"</h3>
-            <p class="specimen-notes-lead" id="notesLead">Sized natively to a 10.3-inch matte e-ink panel with a deliberate right-hand annotation track so you never pinch-zoom to read or scribble in the margin.</p>
+          <div class="specimen-plates">
+            <div class="studio-vision-plate">
+              <img
+                src="/media/retypeset-eink-reading.jpg"
+                alt="Brushed aluminum e-ink reading slate displaying clean wide-margin book typography beside a sage-cloth notebook and brass dividers on oak"
+                loading="lazy"
+              >
+            </div>
+            <div class="trim-diagram-plate">
+              <img
+                src="/media/trim-proportions.svg"
+                alt="Exact mathematical trim proportions for Trade Book 6x9, reMarkable 10.3 inch, Kindle 6 inch, and A4 Legal Brief"
+                loading="lazy"
+              >
+            </div>
+          </div>
+        </div>
 
-            <dl class="spec-dl">
-              <div class="spec-row">
-                <dt>Page trim</dt>
-                <dd id="specTrim">157 × 209 mm</dd>
-              </div>
-              <div class="spec-row">
-                <dt>Body setting</dt>
-                <dd id="specType">12 pt / 18 pt leading</dd>
-              </div>
-              <div class="spec-row">
-                <dt>Margin geometry</dt>
-                <dd id="specMargins">36 pt inner, 48 pt note rail</dd>
-              </div>
-              <div class="spec-row">
-                <dt>Primary export</dt>
-                <dd id="specFormat">Searchable vector PDF</dd>
-              </div>
-            </dl>
+        <!-- Tactile 4-Spine Cloth-Bound Edition Switcher (Aulenor Library Language) -->
+        <div class="edition-shelf-block">
+          <div class="shelf-header">
+            <h3>Pull an edition from the shelf</h3>
+            <p>Select a cloth-bound spine to inspect live page margins, leading, and export specs.</p>
+          </div>
 
-            <p class="specimen-note-footnote" id="notesFootnote">Also includes Large Print (15/22 pt) and US Letter presets inside both the macOS app and Browser Studio.</p>
+          <div class="edition-shelf-layout">
+            <div class="bookshelf-stage">
+              <div class="bookshelf-row" role="tablist" aria-label="Cloth-bound edition trims">
+                <button class="shelf-book cloth-sage book-h-tall is-selected" role="tab" aria-selected="true" data-edition="trade" type="button">
+                  <span class="shelf-book-num">01</span>
+                  <span class="shelf-book-title">Trade Book</span>
+                  <span class="shelf-book-band" aria-hidden="true"></span>
+                </button>
+                <button class="shelf-book cloth-slate book-h-mid" role="tab" aria-selected="false" data-edition="remarkable" type="button">
+                  <span class="shelf-book-num">02</span>
+                  <span class="shelf-book-title">reMarkable 10.3"</span>
+                  <span class="shelf-book-band" aria-hidden="true"></span>
+                </button>
+                <button class="shelf-book cloth-umber book-h-short" role="tab" aria-selected="false" data-edition="kindle" type="button">
+                  <span class="shelf-book-num">03</span>
+                  <span class="shelf-book-title">Kindle 6"</span>
+                  <span class="shelf-book-band" aria-hidden="true"></span>
+                </button>
+                <button class="shelf-book cloth-clay book-h-tall" role="tab" aria-selected="false" data-edition="legal" type="button">
+                  <span class="shelf-book-num">04</span>
+                  <span class="shelf-book-title">A4 / Legal</span>
+                  <span class="shelf-book-band" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="bookshelf-ledge" aria-hidden="true"></div>
+              <p class="bookshelf-hint">Also includes Large Print (15/22 pt) &amp; US Letter in-app</p>
+            </div>
+
+            <div class="book-spread" aria-live="polite">
+              <div class="sheet-well">
+                <article class="specimen-sheet sheet-trade" id="specimenSheet">
+                  <span class="crop-mark crop-tl" aria-hidden="true"></span>
+                  <span class="crop-mark crop-tr" aria-hidden="true"></span>
+                  <span class="crop-mark crop-bl" aria-hidden="true"></span>
+                  <span class="crop-mark crop-br" aria-hidden="true"></span>
+                  <span class="sheet-margin-tag" id="sheetMarginTag"></span>
+
+                  <div class="sheet-textblock">
+                    <div class="sheet-running-head">
+                      <span class="sheet-running-title" id="sheetRunningTitle">Part I. Classical Book Geometry</span>
+                      <span class="mono-spec" id="sheetRunningTrim">6.0 × 9.0 in</span>
+                    </div>
+
+                    <h4 id="sheetHeading">Balanced Proportions for Duplex Print</h4>
+                    <p id="sheetPara1">Set to a comfortable 62-character measure with optical recto and verso margins, quiet running heads, and bottom folios suited to duplex laser printing or calm desktop reading.</p>
+                    <p id="sheetPara2">CoreText vector typesetting keeps output files compact—often a fraction of the megabytes consumed by the original 300 dpi bitmap scan.</p>
+
+                    <div class="sheet-folio">
+                      <span class="mono-spec" id="sheetFolioLeft">11/16 pt serif</span>
+                      <span class="folio-number" id="sheetFolioRight">142</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="book-spread-copy">
+                <div class="book-spread-top">
+                  <span class="project-position" id="editionIndex">01 <span>/ 04</span></span>
+                  <span class="project-availability" id="editionTag">Octavo Print Trim</span>
+                </div>
+
+                <h4 id="notesTitle">6×9 Trade Book Edition</h4>
+                <p class="specimen-notes-lead" id="notesLead">Classic octavo book proportions suited for printing a reading copy, archiving out-of-print monographs, or reading two-up on a wide display.</p>
+
+                <dl class="spec-dl">
+                  <div class="spec-row">
+                    <dt>Page trim</dt>
+                    <dd id="specTrim">6.0 × 9.0 in (152 × 229 mm)</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>Body setting</dt>
+                    <dd id="specType">11 pt / 16 pt leading</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>Margin geometry</dt>
+                    <dd id="specMargins">54 pt spine, 44 pt fore-edge</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>Primary export</dt>
+                    <dd id="specFormat">Vector PDF and Markdown</dd>
+                  </div>
+                </dl>
+
+                <p class="specimen-note-footnote" id="notesFootnote">Optical margin balance gives extra clearance along the binding edge when printing double-sided signatures.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Long-Form Editorial Craft Breakdown (Sticky Left + 4 Vignettes) -->
-    <section class="craft-section" id="how-it-works">
-      <div class="wrap craft-grid">
-        <div class="craft-sticky">
-          <h2>Built like a Mac utility, not a wrapped web script.</h2>
-          <p>Every stage of Retypeset runs on native Apple frameworks with zero bundled Python runtimes, zero cloud queues, and a live Quality Audit showing what was repaired on every page.</p>
-          <a class="text-link" href="/blog/introducing-retypeset-1-0.html">Read the technical essay</a>
+    <!-- Section 3: How It Works (Archival Paper Band + Pipeline/EPUB Diagrams + Hairline Principles) -->
+    <section class="pipeline-section" id="how-it-works">
+      <div class="pipeline-head">
+        <h2>Built like a Mac utility, <em>not a wrapped script.</em></h2>
+        <div class="pipeline-head-copy">
+          <p>
+            Every stage of Retypeset runs on native Apple frameworks with zero bundled Python runtimes, zero cloud queues, and a live Diff Audit showing every stripped header and repaired hyphen before you export.
+          </p>
+          <a href="/blog/introducing-retypeset-1-0.html">
+            <span>Read the architecture essay</span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
+      </div>
 
-        <div class="craft-vignettes">
-          <article class="vignette">
-            <div class="vignette-head">
+      <div class="diagrams-grid">
+        <figure class="diagram-plate" style="margin:0;">
+          <img
+            src="/media/pipeline-schematic.svg"
+            alt="Retypeset deterministic four-stage restoration pipeline: CoreImage, Vision OCR, Semantic Reflow, and CoreText Vector Export"
+            loading="lazy"
+          >
+          <figcaption class="diagram-plate-caption">
+            <strong>Four-Stage Deterministic Pipeline</strong>
+            <span class="mono-spec">100% On-Device · Zero Cloud Round-Trips</span>
+          </figcaption>
+        </figure>
+
+        <figure class="diagram-plate" style="margin:0;">
+          <img
+            src="/media/epub-package-diagram.svg"
+            alt="Pure-Swift standards-compliant EPUB 3.0 archive layout with stored mimetype at offset 0, META-INF container.xml, and OEBPS payload"
+            loading="lazy"
+          >
+          <figcaption class="diagram-plate-caption">
+            <strong>Pure-Swift EPUB 3.0 Writer</strong>
+            <span class="mono-spec">IEEE CRC-32 · Zero External Zip Binary</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="studio-principles">
+        <article class="studio-principle">
+          <div class="principle-icon-wrap" aria-hidden="true">
+            <svg class="principle-icon"><use href="/media/icons.svg#ic-scan"/></svg>
+          </div>
+          <div>
+            <div class="studio-principle-title-row">
               <h3>CoreImage scan restoration</h3>
-              <span class="vignette-tech">PDFKit + CIFilter</span>
+              <span class="principle-tech">PDFKit · CIFilter</span>
             </div>
-            <p>Library photocopies rarely fail because of missing ink; they fail because yellowed paper, dark spine gutters, and uneven scanner illumination drown out contrast. Retypeset renders each page into a memory-bounded bitmap, neutralizes paper cast, lifts gutter shadows, and sharpens faint serif hairlines before recognition begins.</p>
-          </article>
+            <p>Library photocopies rarely fail from missing ink; yellowed paper, dark spine gutters, and uneven scanner illumination drown out contrast. Retypeset renders each page into a memory-bounded bitmap, neutralizes paper cast, lifts gutter shadows, and sharpens faint serif hairlines before recognition begins.</p>
+          </div>
+        </article>
 
-          <article class="vignette">
-            <div class="vignette-head">
-              <h3>Apple Vision two-column un-scrambling</h3>
-              <span class="vignette-tech">VNRecognizeTextRequest</span>
+        <article class="studio-principle">
+          <div class="principle-icon-wrap" aria-hidden="true">
+            <svg class="principle-icon"><use href="/media/icons.svg#ic-columns"/></svg>
+          </div>
+          <div>
+            <div class="studio-principle-title-row">
+              <h3>Vision two-column recovery</h3>
+              <span class="principle-tech">VNRecognizeTextRequest</span>
             </div>
             <p>Recognition runs directly on the Apple Silicon Neural Engine across English, Russian, French, German, and Spanish. Rather than trusting raw top-to-bottom line order, Retypeset inspects horizontal bounding-box distributions to locate a central gutter and walks the entire left column before reading the right.</p>
-          </article>
+          </div>
+        </article>
 
-          <article class="vignette">
-            <div class="vignette-head">
-              <h3>Semantic header and hyphen reflow</h3>
-              <span class="vignette-tech">Structural reflow engine</span>
+        <article class="studio-principle">
+          <div class="principle-icon-wrap" aria-hidden="true">
+            <svg class="principle-icon"><use href="/media/icons.svg#ic-reflow"/></svg>
+          </div>
+          <div>
+            <div class="studio-principle-title-row">
+              <h3>Semantic header &amp; hyphen reflow</h3>
+              <span class="principle-tech">Structural reflow engine</span>
             </div>
-            <p>Naive OCR exports dump running book titles, standalone page numbers, and hard line breaks straight into the middle of paragraphs. Retypeset compares top and bottom bands across pages to strip repeated headers and folios, rejoins words hyphenated at line ends, preserves genuine chapter headings, and reconnects sentences split across page turns.</p>
-          </article>
+            <p>Naive OCR exports dump running book titles, standalone page numbers, and hard line breaks into the middle of paragraphs. Retypeset compares top and bottom bands across pages to strip repeated headers and folios, rejoins line-end hyphens, preserves genuine chapter headings, and reconnects sentences across page turns.</p>
+          </div>
+        </article>
 
-          <article class="vignette">
-            <div class="vignette-head">
-              <h3>CoreText vector PDF and pure-Swift EPUB 3.0</h3>
-              <span class="vignette-tech">CTFramesetter + O_CREAT | O_EXCL</span>
+        <article class="studio-principle">
+          <div class="principle-icon-wrap" aria-hidden="true">
+            <svg class="principle-icon"><use href="/media/icons.svg#ic-book"/></svg>
+          </div>
+          <div>
+            <div class="studio-principle-title-row">
+              <h3>CoreText PDF &amp; pure-Swift EPUB</h3>
+              <span class="principle-tech">CTFramesetter · EPUB 3.0</span>
             </div>
-            <p>Reflowed prose is typeset into crisp CoreText frames with optical margins and running folios, or packed directly into a standards-compliant EPUB 3.0 archive using our own pure-Swift CRC-32 ZIP writer with an uncompressed mimetype header. Source files open strictly read-only, and every write uses atomic create-only file descriptors so an original PDF can never be overwritten.</p>
-          </article>
+            <p>Reflowed prose is typeset into crisp CoreText frames with optical margins and running folios, or packed directly into a standards-compliant EPUB 3.0 archive using our own pure-Swift CRC-32 ZIP writer with an uncompressed mimetype header at byte offset zero.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="safety-assurance">
+        <svg aria-hidden="true"><use href="/media/icons.svg#ic-shield"/></svg>
+        <span><strong>Read-only source protection:</strong> Original archival PDFs are opened strictly read-only, and every native write uses atomic create-only file descriptors (<code>O_CREAT | O_EXCL</code>) so an irreplaceable scan can never be overwritten.</span>
+      </div>
+    </section>
+
+    <!-- Section 4: Why Native Swift Beats 130 MB Python Scripts (Clean Hairline Rows) -->
+    <section class="comparison-section" id="architecture">
+      <div class="section-heading-row">
+        <h2>Why native Swift beats <em>130 MB Python scripts.</em></h2>
+        <p>Most PDF cleaners package bloated Python runtimes, Tesseract binaries, and copyleft bindings—or ask you to upload private manuscripts and legal records to a remote server.</p>
+      </div>
+
+      <div class="compare-ledger" role="table" aria-label="Architecture comparison">
+        <div class="compare-row compare-row--head" role="row">
+          <div role="columnheader">Dimension</div>
+          <div class="compare-native" role="columnheader">Retypeset 1.1 · Native Swift</div>
+          <div role="columnheader">Python / Tesseract Scripts</div>
+          <div role="columnheader">Cloud OCR Subscriptions</div>
+        </div>
+
+        <div class="compare-row" role="row">
+          <div class="compare-dim" role="cell">App footprint</div>
+          <div class="compare-native" role="cell">2.1 MB universal binary (macOS, iPadOS &amp; iOS)</div>
+          <div class="compare-other" data-label="Python / Tesseract" role="cell">130 to 400 MB bundled runtimes &amp; Homebrew libs</div>
+          <div class="compare-other" data-label="Cloud OCR" role="cell">Upload size caps, rate limits, and processing queues</div>
+        </div>
+
+        <div class="compare-row" role="row">
+          <div class="compare-dim" role="cell">OCR engine</div>
+          <div class="compare-native" role="cell">On-device Apple Vision Neural Engine</div>
+          <div class="compare-other" data-label="Python / Tesseract" role="cell">CPU Tesseract; degrades on skewed scans &amp; serif italics</div>
+          <div class="compare-other" data-label="Cloud OCR" role="cell">Remote server OCR metered per page</div>
+        </div>
+
+        <div class="compare-row" role="row">
+          <div class="compare-dim" role="cell">Two-column layout</div>
+          <div class="compare-native" role="cell">Geometric gutter detection, left column then right</div>
+          <div class="compare-other" data-label="Python / Tesseract" role="cell">Frequently merges lines across the gutter</div>
+          <div class="compare-other" data-label="Cloud OCR" role="cell">Inconsistent across multi-column academic PDFs</div>
+        </div>
+
+        <div class="compare-row" role="row">
+          <div class="compare-dim" role="cell">Document privacy</div>
+          <div class="compare-native" role="cell">100% offline inside Apple App Sandbox</div>
+          <div class="compare-other" data-label="Python / Tesseract" role="cell">Local, requires manual CLI and environment upkeep</div>
+          <div class="compare-other" data-label="Cloud OCR" role="cell">Confidential books &amp; filings sent to third-party servers</div>
+        </div>
+
+        <div class="compare-row" role="row">
+          <div class="compare-dim" role="cell">Source file safety</div>
+          <div class="compare-native" role="cell">Read-only input &amp; atomic O_CREAT | O_EXCL writes</div>
+          <div class="compare-other" data-label="Python / Tesseract" role="cell">Easy to clobber originals via CLI flags</div>
+          <div class="compare-other" data-label="Cloud OCR" role="cell">Manual re-download and scattered copies</div>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: Engineering Comparison Ledger -->
-    <section class="ledger-section" id="architecture">
-      <div class="wrap-medium">
-        <div class="ledger-header">
-          <h2>How native Swift compares.</h2>
-          <p>Most PDF cleaners package hundreds of megabytes of Python, Tesseract, and AGPL bindings, or ask you to upload private books and legal records to a remote server.</p>
-        </div>
-
-        <div class="ledger-scroll">
-          <table class="ledger-table">
-            <thead>
-              <tr>
-                <th class="ledger-dim">Dimension</th>
-                <th class="ledger-retypeset">Retypeset 1.0 Native Swift</th>
-                <th class="ledger-other">Python / Tesseract Scripts</th>
-                <th class="ledger-other">Cloud OCR Subscriptions</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="ledger-dim">App footprint</td>
-                <td class="ledger-retypeset">2.1 MB universal binary (Apple Silicon and Intel)</td>
-                <td class="ledger-other">120 to 400 MB bundled runtimes and libraries</td>
-                <td class="ledger-other">Web upload caps, rate limits, and queues</td>
-              </tr>
-              <tr>
-                <td class="ledger-dim">OCR accuracy</td>
-                <td class="ledger-retypeset">On-device Apple Vision Neural Engine</td>
-                <td class="ledger-other">CPU Tesseract; degrades on skewed scans</td>
-                <td class="ledger-other">Remote server OCR billed per page</td>
-              </tr>
-              <tr>
-                <td class="ledger-dim">Two-column layout</td>
-                <td class="ledger-retypeset">Geometric gutter detection, left column then right</td>
-                <td class="ledger-other">Frequently merges lines across the gutter</td>
-                <td class="ledger-other">Inconsistent across multi-column PDFs</td>
-              </tr>
-              <tr>
-                <td class="ledger-dim">Document privacy</td>
-                <td class="ledger-retypeset">100% offline inside macOS App Sandbox</td>
-                <td class="ledger-other">Local, requires manual CLI and Homebrew setup</td>
-                <td class="ledger-other">Confidential manuscripts sent to third-party servers</td>
-              </tr>
-              <tr>
-                <td class="ledger-dim">Source file safety</td>
-                <td class="ledger-retypeset">Read-only input and atomic create-only writes</td>
-                <td class="ledger-other">Easy to clobber source paths via CLI flags</td>
-                <td class="ledger-other">Manual re-download and version tracking</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 5: Calm, Zero-Pressure Pricing -->
-    <section class="pricing-section" id="pricing">
+    <!-- Section 5: Calm Pricing Spread (Tonal Linen Band) -->
+    <section class="band-linen pricing-section" id="pricing">
       <div class="wrap">
-        <div class="pricing-header">
-          <h2>Pay once for the Mac app, or start free in your browser.</h2>
-          <p>No recurring subscription metering your reading list. Own the signed Mac binary forever, test digital PDFs locally in the browser, or compile the clean-room source yourself.</p>
+        <div class="section-heading-row">
+          <h2>Pay once for the native app, <em>or start free here.</em></h2>
+          <p>No recurring subscription metering your reading list. Own the signed Apple binary forever, restore digital PDFs locally in your browser, or compile the clean-room source yourself.</p>
         </div>
 
         <div class="pricing-grid">
-          <div class="plan-card plan-card-featured">
+          <div class="plan-panel plan-panel--featured">
             <div>
-              <p class="plan-platform">macOS 14 or later, Apple Silicon and Intel</p>
+              <p class="plan-platform">macOS 14+, iPadOS 17+ &amp; iOS 17+</p>
               <h3>Mac App Store</h3>
               <div class="plan-price-row">
                 <span class="plan-price">$59</span>
                 <span class="plan-cadence">one-time purchase</span>
               </div>
-              <p class="plan-summary">Unlimited offline scan restoration, Vision OCR, and vector book export with zero accounts and zero telemetry.</p>
+              <p class="plan-summary">Unlimited offline scan restoration, Vision Neural Engine OCR, and CoreText vector book export with zero accounts and zero telemetry.</p>
               <ul class="plan-features">
-                <li>2.1 MB native Swift app inside macOS App Sandbox</li>
-                <li>On-device CoreImage de-yellowing and Apple Vision OCR</li>
-                <li>Live before and after preview across all six trim presets</li>
+                <li>2.1 MB universal Swift app inside Apple App Sandbox</li>
+                <li>On-device CoreImage de-yellowing &amp; Apple Vision OCR</li>
+                <li>Live before-and-after preview across all six trim presets</li>
                 <li>Built-in 1978 archival sample PDF for immediate testing</li>
-                <li>Unlimited pages, vector PDF, EPUB 3.0, and Markdown</li>
+                <li>Unlimited pages: vector PDF, EPUB 3.0, and Markdown</li>
               </ul>
             </div>
             <a class="btn btn-primary" href="/app.html">Try Browser Studio First</a>
           </div>
 
-          <div class="plan-card">
+          <div class="plan-panel">
             <div>
               <p class="plan-platform">Any desktop or tablet browser</p>
               <h3>Browser Edition</h3>
               <div class="plan-price-row">
                 <span class="plan-price">$0</span>
-                <span class="plan-cadence">local / $9 for 5 cloud books</span>
+                <span class="plan-cadence">local / $9 5-Book Cloud</span>
               </div>
               <p class="plan-summary">Clean digital PDFs, TXT, or Markdown privately in your tab today. Optional 5-book cloud OCR packs for heavy image scans on Windows or Linux.</p>
               <ul class="plan-features">
                 <li>Private local browser processing with zero file uploads</li>
-                <li>Split, curtain loupe, and paginated book spread previews</li>
+                <li>Split, Diff Audit, and paginated book spread previews</li>
                 <li>Styled EPUB 3.0, Markdown, and exact-trim print PDF</li>
                 <li>No account required to run local reflow and export</li>
               </ul>
@@ -338,9 +537,9 @@
             <a class="btn btn-secondary" href="/app.html">Open Browser Studio</a>
           </div>
 
-          <div class="plan-card">
+          <div class="plan-panel">
             <div>
-              <p class="plan-platform">AGPL-3.0-or-later, clean-room repository</p>
+              <p class="plan-platform">AGPL-3.0-or-later · Clean-room source</p>
               <h3>GitHub Source</h3>
               <div class="plan-price-row">
                 <span class="plan-price">$0</span>
@@ -351,7 +550,7 @@
                 <li>Complete clean-room Swift and standards web codebase</li>
                 <li>Zero third-party AGPL or Python dependencies</li>
                 <li>Compile directly from source on macOS with Xcode</li>
-                <li>Mac App Store purchases fund ongoing development</li>
+                <li>App Store purchases fund ongoing development</li>
               </ul>
             </div>
             <a class="btn btn-secondary" href="https://github.com/alikatgh/retypeset" target="_blank" rel="noreferrer">View GitHub Repository</a>
@@ -368,17 +567,17 @@
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>Does Retypeset upload my books, manuscripts, or legal PDFs?</summary>
-            <div class="faq-body">No. Both the macOS app and the local Browser Studio process files strictly on your own machine. No document text, images, or usage analytics leave your device.</div>
+            <div class="faq-body">No. Both the native Apple app and the local Browser Studio process files strictly on your own machine. No document text, images, or usage analytics leave your device.</div>
           </details>
 
           <details class="faq-item">
-            <summary>What is the difference between the Browser Studio and the $59 Mac app?</summary>
-            <div class="faq-body">The free Browser Studio extracts text from digital PDFs and pasted OCR locally inside your browser tab, strips running headers and broken hyphens, and exports EPUB 3.0, Markdown, and print-ready PDFs. The $59 macOS app adds on-device CoreImage scan flattening, Apple Vision Neural Engine OCR for image-only scanned PDFs, and native CoreText vector book rendering with no page caps.</div>
+            <summary>What is the difference between the Browser Studio and the $59 native app?</summary>
+            <div class="faq-body">The free Browser Studio extracts text from digital PDFs and pasted OCR locally inside your browser tab, strips running headers and broken hyphens, and exports EPUB 3.0, Markdown, and print-ready PDFs. The $59 universal Swift app adds on-device CoreImage scan flattening, Apple Vision Neural Engine OCR for image-only scanned PDFs, and native CoreText vector book rendering with no page caps.</div>
           </details>
 
           <details class="faq-item">
             <summary>Can Retypeset overwrite or alter my original PDF?</summary>
-            <div class="faq-body">Never. Input files are opened read-only, and every export on macOS writes through atomic create-only file descriptors (O_CREAT | O_EXCL) so existing documents cannot be replaced by mistake.</div>
+            <div class="faq-body">Never. Input files are opened strictly read-only, and every export on macOS writes through atomic create-only file descriptors (O_CREAT | O_EXCL) so existing archival originals cannot be replaced by mistake.</div>
           </details>
 
           <details class="faq-item">
@@ -392,17 +591,28 @@
           </details>
 
           <details class="faq-item">
-            <summary>Why is the source public on GitHub if the Mac App Store version costs $59?</summary>
-            <div class="faq-body">Because Aulenor LLC wrote Retypeset clean-room without third-party copyleft dependencies, we publish the source under AGPL-3.0-or-later for transparency and self-builders while selling the signed, sandboxed Mac App Store binary for $59 once to fund maintenance.</div>
+            <summary>Why is the source public on GitHub if the App Store version costs $59?</summary>
+            <div class="faq-body">Because Aulenor LLC wrote Retypeset clean-room without third-party copyleft dependencies, we publish the source under AGPL-3.0-or-later for transparency and self-builders while selling the signed, sandboxed App Store binary for $59 once to fund maintenance.</div>
           </details>
         </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Aulenor Closing Masthead (.studio-contact-copy) -->
+    <section class="closing-band" aria-label="Get started">
+      <div class="studio-contact-copy">
+        <div>
+          <h2>Restore your<br><em>first book.</em></h2>
+          <p>Open a digital PDF or our built-in 1978 archival monograph directly in your browser—zero signup, zero uploads.</p>
+        </div>
+        <a href="/app.html">Open Browser Studio <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
-      <div>Retypeset 1.0 by Aulenor LLC</div>
+      <div>© 2026 Aulenor LLC · Retypeset 1.1</div>
       <nav class="footer-links" aria-label="Footer">
         <a href="/app.html">Browser Studio</a>
         <a href="/changelog.html">Changelog</a>
@@ -416,23 +626,67 @@
 
   <script>
     (function () {
-      // Mobile menu toggle
+      // 1. Hairline masthead scroll elevation
+      const header = document.getElementById("siteHeader");
+      function syncHeaderScroll() {
+        if (!header) return;
+        header.classList.toggle("is-scrolled", window.scrollY > 12);
+      }
+      syncHeaderScroll();
+      window.addEventListener("scroll", syncHeaderScroll, { passive: true });
+
+      // 2. Light / Dark Archival Reading Room toggle
+      const themeToggle = document.getElementById("themeToggle");
+      const themeToggleLabel = document.getElementById("themeToggleLabel");
+
+      function applyTheme(theme, persist) {
+        document.documentElement.setAttribute("data-theme", theme);
+        const isDark = theme === "dark";
+        if (themeToggle) {
+          themeToggle.setAttribute("aria-pressed", String(isDark));
+          themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+        }
+        if (themeToggleLabel) {
+          themeToggleLabel.textContent = isDark ? "Light" : "Dark";
+        }
+        if (persist) {
+          try {
+            localStorage.setItem("retypeset-theme", theme);
+          } catch (e) {}
+        }
+      }
+
+      const initialTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(initialTheme, false);
+
+      if (themeToggle) {
+        themeToggle.addEventListener("click", function () {
+          const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          applyTheme(next, true);
+        });
+      }
+
+      // 3. Mobile menu toggle
       const menuBtn = document.getElementById("menuToggle");
       const navLinks = document.getElementById("navLinks");
-      menuBtn.addEventListener("click", () => {
-        const open = navLinks.classList.toggle("open");
-        menuBtn.setAttribute("aria-expanded", String(open));
-        menuBtn.textContent = open ? "Close" : "Menu";
-      });
-      navLinks.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          navLinks.classList.remove("open");
-          menuBtn.setAttribute("aria-expanded", "false");
-          menuBtn.textContent = "Menu";
+      if (menuBtn && navLinks) {
+        menuBtn.addEventListener("click", function () {
+          const open = navLinks.classList.toggle("open");
+          header.classList.toggle("is-open", open);
+          menuBtn.setAttribute("aria-expanded", String(open));
+          menuBtn.textContent = open ? "Close" : "Menu";
         });
-      });
+        navLinks.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            navLinks.classList.remove("open");
+            header.classList.remove("is-open");
+            menuBtn.setAttribute("aria-expanded", "false");
+            menuBtn.textContent = "Menu";
+          });
+        });
+      }
 
-      // Deterministic PRNG for realistic archival paper speckle and photocopy texture
+      // 4. Deterministic PRNG for realistic 1978 photocopy grain & halftone texture
       function mulberry32(seed) {
         let a = seed >>> 0;
         return function () {
@@ -444,33 +698,37 @@
         };
       }
 
-      // Render realistic high-DPI 1978 library photocopy scan onto canvas
+      // 5. High-DPI procedural 1978 library photocopy canvas
       const scanCanvas = document.getElementById("scanCanvas");
       const stage = document.getElementById("spreadStage");
 
       function renderPhotocopyScan() {
+        if (!scanCanvas || !stage) return;
         const rect = stage.getBoundingClientRect();
-        const w = Math.max(320, Math.round(rect.width));
-        const h = Math.max(320, Math.round(rect.height));
+        if (rect.width < 40 || rect.height < 40) return;
+
+        const w = Math.max(300, Math.round(rect.width));
+        const h = Math.max(300, Math.round(rect.height));
         const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
 
         scanCanvas.width = Math.round(w * dpr);
         scanCanvas.height = Math.round(h * dpr);
         const ctx = scanCanvas.getContext("2d");
+        if (!ctx) return;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         const rand = mulberry32(19780412);
 
-        // 1. Aged uneven archival photocopy substrate
+        // Aged archival photocopy paper gradient
         const baseGrad = ctx.createLinearGradient(0, 0, w, h);
-        baseGrad.addColorStop(0, "#dbd2bc");
-        baseGrad.addColorStop(0.28, "#e6dfd0");
-        baseGrad.addColorStop(0.75, "#e2dac7");
-        baseGrad.addColorStop(1, "#d5cbb4");
+        baseGrad.addColorStop(0, "#dad0b8");
+        baseGrad.addColorStop(0.3, "#e6decb");
+        baseGrad.addColorStop(0.75, "#e1d9c4");
+        baseGrad.addColorStop(1, "#d3c8af");
         ctx.fillStyle = baseGrad;
         ctx.fillRect(0, 0, w, h);
 
-        // Uneven lamp / aging blotches
+        // Uneven platen lamp & foxing blotches
         const blotchA = ctx.createRadialGradient(w * 0.68, h * 0.3, 10, w * 0.68, h * 0.3, w * 0.62);
         blotchA.addColorStop(0, "rgba(255, 250, 238, 0.34)");
         blotchA.addColorStop(1, "rgba(148, 128, 92, 0.1)");
@@ -483,49 +741,46 @@
         ctx.fillStyle = cornerAge;
         ctx.fillRect(0, 0, w, h);
 
-        // 2. Faint ghost print bleed-through from reverse side of thin 1970s page
+        // Reverse-page ghost print bleed-through
         ctx.save();
-        ctx.fillStyle = "rgba(62, 54, 42, 0.032)";
-        for (let i = 0; i < 16; i++) {
-          const gy = 54 + i * 22 + (rand() - 0.5) * 2;
+        ctx.fillStyle = "rgba(62, 54, 42, 0.035)";
+        for (let i = 0; i < 15; i++) {
+          const gy = 52 + i * 21 + (rand() - 0.5) * 2;
           ctx.fillRect(w * 0.14, gy, w * (0.31 + rand() * 0.04), 5);
           ctx.fillRect(w * 0.54, gy + 3, w * (0.3 + rand() * 0.04), 5);
         }
         ctx.restore();
 
-        // 3. Skewed 0.8-degree mechanical photocopy text block (two cramped columns + broken hyphens)
+        // Skewed -0.8 degree mechanical two-column photocopy block
         ctx.save();
         ctx.translate(w * 0.5, h * 0.5);
         ctx.rotate(-0.8 * (Math.PI / 180));
         ctx.translate(-w * 0.5, -h * 0.5);
 
         const compact = w < 440;
-        const padLeft = compact ? 34 : 52;
+        const padLeft = compact ? 34 : 50;
         const padRight = compact ? 22 : 34;
         const usableW = w - padLeft - padRight;
         const gutter = compact ? 14 : 20;
         const colW = (usableW - gutter) / 2;
         const col2X = padLeft + colW + gutter;
 
-        // Running photocopy header
         ctx.fillStyle = "rgba(44, 38, 30, 0.78)";
-        ctx.font = `${compact ? 8.5 : 9.5}px "IBM Plex Mono", "Courier New", monospace`;
-        ctx.fillText("ARCHIVAL MONOGRAPH SERIES, VOL. XII (1978)", padLeft, 44);
+        ctx.font = (compact ? 8.5 : 9.5) + 'px "JetBrains Mono", "Courier New", monospace';
+        ctx.fillText("ARCHIVAL MONOGRAPH SERIES, VOL. XII (1978)", padLeft, 42);
         ctx.textAlign = "right";
-        ctx.fillText("142", w - padRight, 44);
+        ctx.fillText("142", w - padRight, 42);
         ctx.textAlign = "left";
 
-        // Broken photocopy hairline rule
-        ctx.strokeStyle = "rgba(56, 48, 38, 0.48)";
+        ctx.strokeStyle = "rgba(56, 48, 38, 0.46)";
         ctx.lineWidth = 0.9;
         ctx.beginPath();
-        ctx.moveTo(padLeft, 52);
-        ctx.lineTo(padLeft + usableW * 0.62, 52.3);
-        ctx.moveTo(padLeft + usableW * 0.65, 52.1);
-        ctx.lineTo(w - padRight, 52.5);
+        ctx.moveTo(padLeft, 50);
+        ctx.lineTo(padLeft + usableW * 0.62, 50.3);
+        ctx.moveTo(padLeft + usableW * 0.65, 50.1);
+        ctx.lineTo(w - padRight, 50.5);
         ctx.stroke();
 
-        // Two narrow cramped columns with broken line-end hyphens
         const leftColLines = [
           "CHAPTER IV.",
           "THE TYPOGRAPHY OF",
@@ -568,12 +823,12 @@
           "trim in your hand."
         ];
 
-        const bodySize = compact ? 10.2 : 11.7;
-        const lineStep = compact ? 16.2 : 18.2;
-        const startY = 78;
+        const bodySize = compact ? 10 : 11.4;
+        const lineStep = compact ? 15.2 : 17.2;
+        const startY = 74;
 
         function drawPhotocopyColumn(lines, startX) {
-          lines.forEach((line, idx) => {
+          lines.forEach(function (line, idx) {
             if (!line) return;
             const y = startY + idx * lineStep;
             const isHeading = idx < 3 && startX === padLeft;
@@ -582,14 +837,13 @@
             const jitterY = (rand() - 0.5) * 0.4;
 
             ctx.font = isHeading
-              ? `600 ${compact ? 9.5 : 10.6}px "Times New Roman", Georgia, serif`
-              : `${bodySize}px "Times New Roman", Georgia, serif`;
+              ? "600 " + (compact ? 9.2 : 10.4) + 'px "Times New Roman", Georgia, serif'
+              : bodySize + 'px "Times New Roman", Georgia, serif';
 
-            // Faint toner double-edge blur typical of 1970s xerography
-            ctx.fillStyle = `rgba(54, 46, 36, ${(inkAlpha * 0.26).toFixed(3)})`;
+            ctx.fillStyle = "rgba(54, 46, 36, " + (inkAlpha * 0.26).toFixed(3) + ")";
             ctx.fillText(line, startX + jitterX + 0.55, y + jitterY + 0.35, colW + 4);
 
-            ctx.fillStyle = `rgba(34, 29, 23, ${inkAlpha.toFixed(3)})`;
+            ctx.fillStyle = "rgba(34, 29, 23, " + inkAlpha.toFixed(3) + ")";
             ctx.fillText(line, startX + jitterX, y + jitterY, colW + 4);
           });
         }
@@ -597,31 +851,29 @@
         drawPhotocopyColumn(leftColLines, padLeft);
         drawPhotocopyColumn(rightColLines, col2X);
 
-        // Faint photocopy toner smudge across middle-left lines
+        // Xerographic toner smudge
         const smudge = ctx.createRadialGradient(
           padLeft + colW * 0.55,
-          startY + 9.2 * lineStep,
+          startY + 9 * lineStep,
           4,
           padLeft + colW * 0.55,
-          startY + 9.2 * lineStep,
-          56
+          startY + 9 * lineStep,
+          54
         );
         smudge.addColorStop(0, "rgba(64, 54, 42, 0.13)");
         smudge.addColorStop(0.55, "rgba(64, 54, 42, 0.05)");
         smudge.addColorStop(1, "rgba(64, 54, 42, 0)");
         ctx.fillStyle = smudge;
-        ctx.fillRect(padLeft - 10, startY + 6 * lineStep, colW + 30, 120);
+        ctx.fillRect(padLeft - 10, startY + 6 * lineStep, colW + 30, 115);
 
-        // Faint skewed library stamp / bottom folio
         ctx.fillStyle = "rgba(58, 48, 36, 0.62)";
-        ctx.font = `${compact ? 8.5 : 9.5}px "IBM Plex Mono", "Courier New", monospace`;
+        ctx.font = (compact ? 8.5 : 9.5) + 'px "JetBrains Mono", "Courier New", monospace';
         ctx.textAlign = "center";
-        ctx.fillText("- 142 -", w * 0.5, h - 28);
+        ctx.fillText("- 142 -", w * 0.5, h - 24);
         ctx.textAlign = "left";
-
         ctx.restore();
 
-        // 4. Left-edge dark book-spine gutter vignette (unskewed flatbed shadow)
+        // Dark book-spine gutter vignette on left edge
         const spineW = compact ? 38 : 54;
         const spineGrad = ctx.createLinearGradient(0, 0, spineW, 0);
         spineGrad.addColorStop(0, "rgba(26, 21, 16, 0.56)");
@@ -631,7 +883,6 @@
         ctx.fillStyle = spineGrad;
         ctx.fillRect(0, 0, spineW, h);
 
-        // Subtle binding crease shadow line
         ctx.strokeStyle = "rgba(28, 22, 16, 0.22)";
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -639,15 +890,14 @@
         ctx.lineTo(10, h);
         ctx.stroke();
 
-        // Faint top edge copier border shadow
         const topEdge = ctx.createLinearGradient(0, 0, 0, 16);
         topEdge.addColorStop(0, "rgba(44, 36, 26, 0.18)");
         topEdge.addColorStop(1, "rgba(44, 36, 26, 0)");
         ctx.fillStyle = topEdge;
         ctx.fillRect(0, 0, w, 16);
 
-        // 5. Fine halftone speckle & photocopy toner dust
-        const speckCount = Math.min(2600, Math.round((w * h) / 90));
+        // Halftone speckle & toner dust
+        const speckCount = Math.min(2400, Math.round((w * h) / 95));
         for (let i = 0; i < speckCount; i++) {
           const sx = rand() * w;
           const sy = rand() * h;
@@ -655,21 +905,20 @@
           const size = rand() > 0.94 ? 1.5 : 0.85;
           const alpha = dark ? 0.04 + rand() * 0.12 : 0.05 + rand() * 0.08;
           ctx.fillStyle = dark
-            ? `rgba(42, 35, 26, ${alpha.toFixed(3)})`
-            : `rgba(252, 248, 236, ${alpha.toFixed(3)})`;
+            ? "rgba(42, 35, 26, " + alpha.toFixed(3) + ")"
+            : "rgba(252, 248, 236, " + alpha.toFixed(3) + ")";
           ctx.fillRect(sx, sy, size, size);
         }
 
-        // Occasional tiny horizontal toner streaks near the top/bottom margins
         ctx.fillStyle = "rgba(48, 40, 30, 0.16)";
-        for (let i = 0; i < 14; i++) {
+        for (let i = 0; i < 12; i++) {
           const lx = rand() * w;
-          const ly = rand() < 0.5 ? 6 + rand() * 24 : h - 26 + rand() * 20;
+          const ly = rand() < 0.5 ? 6 + rand() * 22 : h - 24 + rand() * 18;
           ctx.fillRect(lx, ly, 3 + rand() * 9, 0.8);
         }
       }
 
-      // Draggable & keyboard-accessible optical restoration curtain
+      // 6. Draggable & keyboard-accessible optical restoration curtain
       const scanLayer = document.getElementById("scanLayer");
       const curtainLine = document.getElementById("curtainLine");
       let pct = 48;
@@ -677,9 +926,9 @@
 
       function setCurtain(nextPct) {
         pct = Math.max(6, Math.min(94, nextPct));
-        scanLayer.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-        curtainLine.style.left = `${pct}%`;
-        stage.setAttribute("aria-valuenow", String(Math.round(pct)));
+        if (scanLayer) scanLayer.style.clipPath = "inset(0 " + (100 - pct) + "% 0 0)";
+        if (curtainLine) curtainLine.style.left = pct + "%";
+        if (stage) stage.setAttribute("aria-valuenow", String(Math.round(pct)));
       }
 
       function updateFromClientX(clientX) {
@@ -688,55 +937,57 @@
         setCurtain(((clientX - rect.left) / rect.width) * 100);
       }
 
-      stage.addEventListener("pointerdown", (event) => {
-        dragging = true;
-        stage.setPointerCapture(event.pointerId);
-        updateFromClientX(event.clientX);
-      });
+      if (stage) {
+        stage.addEventListener("pointerdown", function (event) {
+          dragging = true;
+          stage.setPointerCapture(event.pointerId);
+          updateFromClientX(event.clientX);
+        });
 
-      stage.addEventListener("pointermove", (event) => {
-        if (dragging) updateFromClientX(event.clientX);
-      });
+        stage.addEventListener("pointermove", function (event) {
+          if (dragging) updateFromClientX(event.clientX);
+        });
 
-      stage.addEventListener("pointerup", (event) => {
-        dragging = false;
-        if (stage.hasPointerCapture(event.pointerId)) {
-          stage.releasePointerCapture(event.pointerId);
-        }
-      });
+        stage.addEventListener("pointerup", function (event) {
+          dragging = false;
+          if (stage.hasPointerCapture(event.pointerId)) {
+            stage.releasePointerCapture(event.pointerId);
+          }
+        });
 
-      stage.addEventListener("pointercancel", () => {
-        dragging = false;
-      });
+        stage.addEventListener("pointercancel", function () {
+          dragging = false;
+        });
 
-      stage.addEventListener("keydown", (event) => {
-        if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          setCurtain(pct - 4);
-        } else if (event.key === "ArrowRight") {
-          event.preventDefault();
-          setCurtain(pct + 4);
-        } else if (event.key === "PageDown") {
-          event.preventDefault();
-          setCurtain(pct - 12);
-        } else if (event.key === "PageUp") {
-          event.preventDefault();
-          setCurtain(pct + 12);
-        } else if (event.key === "Home") {
-          event.preventDefault();
-          setCurtain(6);
-        } else if (event.key === "End") {
-          event.preventDefault();
-          setCurtain(94);
-        }
-      });
+        stage.addEventListener("keydown", function (event) {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            setCurtain(pct - 4);
+          } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            setCurtain(pct + 4);
+          } else if (event.key === "PageDown") {
+            event.preventDefault();
+            setCurtain(pct - 12);
+          } else if (event.key === "PageUp") {
+            event.preventDefault();
+            setCurtain(pct + 12);
+          } else if (event.key === "Home") {
+            event.preventDefault();
+            setCurtain(6);
+          } else if (event.key === "End") {
+            event.preventDefault();
+            setCurtain(94);
+          }
+        });
+      }
 
       setCurtain(48);
       renderPhotocopyScan();
 
-      if (typeof ResizeObserver !== "undefined") {
+      if (typeof ResizeObserver !== "undefined" && stage) {
         let rafId = 0;
-        const ro = new ResizeObserver(() => {
+        const ro = new ResizeObserver(function () {
           cancelAnimationFrame(rafId);
           rafId = requestAnimationFrame(renderPhotocopyScan);
         });
@@ -749,29 +1000,61 @@
         document.fonts.ready.then(renderPhotocopyScan);
       }
 
-      // Hero trim switcher
+      // 7. Hero Spotlight Stage View Switcher (Curtain vs. Archival Atelier Plate)
+      const panelCurtain = document.getElementById("panelCurtain");
+      const panelAtelier = document.getElementById("panelAtelier");
+      const spotlightKicker = document.getElementById("spotlightKicker");
+      const spotlightCounter = document.getElementById("spotlightCounter");
+      const atelierVideo = document.getElementById("atelierVideo");
+
+      document.querySelectorAll("[data-hero-view]").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          const view = tab.dataset.heroView;
+          document.querySelectorAll("[data-hero-view]").forEach(function (b) {
+            const active = b === tab;
+            b.classList.toggle("is-selected", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          const isCurtain = view === "curtain";
+          if (panelCurtain) panelCurtain.hidden = !isCurtain;
+          if (panelAtelier) panelAtelier.hidden = isCurtain;
+          if (spotlightKicker) {
+            spotlightKicker.textContent = isCurtain ? "Optical Restoration Bench" : "Archival Atelier Plate";
+          }
+          if (spotlightCounter) {
+            spotlightCounter.textContent = isCurtain ? "01 / 02" : "02 / 02";
+          }
+          if (isCurtain) {
+            requestAnimationFrame(renderPhotocopyScan);
+          } else if (atelierVideo && atelierVideo.currentSrc && !atelierVideo.hidden) {
+            atelierVideo.play().catch(function () {});
+          }
+        });
+      });
+
+      // 8. Hero Curtain Trim Switcher
       const heroTrims = {
         trade: {
           title: "Chapter IV. Archival Prose",
-          trim: "6.0 × 9.0 in, 11/16 pt",
+          trim: "6.0 × 9.0 in · 11/16 pt",
           note: "Searchable CoreText vector PDF and EPUB 3.0",
           cls: ""
         },
         remarkable: {
           title: "Chapter IV. Reading Spread",
-          trim: "157 × 209 mm, 12/18 pt",
+          trim: "157 × 209 mm · 12/18 pt",
           note: "Matte e-ink spacing with annotation margin",
           cls: "trim-remarkable"
         },
         kindle: {
           title: "Chapter IV",
-          trim: "90 × 122 mm, EPUB 3.0",
+          trim: "90 × 122 mm · EPUB 3.0",
           note: "Reflowable XHTML with native chapter table of contents",
           cls: "trim-kindle"
         },
         legal: {
           title: "Appellate Record, Vol. XII",
-          trim: "8.5 × 11 in, single column",
+          trim: "8.5 × 11 in · single column",
           note: "Searchable citations processed locally on macOS",
           cls: "trim-legal"
         }
@@ -782,11 +1065,14 @@
       const folioTrim = document.getElementById("folioTrim");
       const folioOutputNote = document.getElementById("folioOutputNote");
 
-      document.querySelectorAll(".trim-tab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          document.querySelectorAll(".trim-tab").forEach((b) => b.setAttribute("aria-selected", "false"));
+      document.querySelectorAll(".trim-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          document.querySelectorAll(".trim-tab").forEach(function (b) {
+            b.setAttribute("aria-selected", "false");
+          });
           tab.setAttribute("aria-selected", "true");
           const cfg = heroTrims[tab.dataset.trim];
+          if (!cfg) return;
           folioTitle.textContent = cfg.title;
           folioTrim.textContent = cfg.trim;
           folioOutputNote.textContent = cfg.note;
@@ -794,52 +1080,18 @@
         });
       });
 
-      // Section 2: Reader Specimen Gallery
+      // 9. Cloth-Bound 4-Spine Edition Switcher (Section 2)
       const editions = {
-        remarkable: {
-          sheetCls: "specimen-sheet sheet-remarkable",
-          marginTag: "48 pt note margin",
-          runningTitle: "On Legibility and Marginalia",
-          runningTrim: "157 × 209 mm",
-          heading: "Section II. Room for the Reader’s Pen",
-          p1: "When a dense monograph is stripped of dark copier borders and reflowed with an asymmetric outer margin, reading speed recovers immediately and stylus notes sit cleanly beside the argument instead of crowding the line.",
-          p2: "Every glyph in the exported file is a real CoreText outline, preserving full text search, copy, and highlight fidelity across reMarkable, Boox, Preview, and Apple Books.",
-          folioLeft: "12/18 pt serif",
-          folioRight: "24",
-          notesTitle: "reMarkable 2, Paper Pro, and Boox 10.3\"",
-          notesLead: "Sized natively to a 10.3-inch matte e-ink panel with a deliberate right-hand annotation track so you never pinch-zoom to read or scribble in the margin.",
-          specTrim: "157 × 209 mm",
-          specType: "12 pt / 18 pt leading",
-          specMargins: "36 pt inner, 48 pt note rail",
-          specFormat: "Searchable vector PDF",
-          footnote: "Also includes Large Print (15/22 pt) and US Letter presets inside both the macOS app and Browser Studio."
-        },
-        kindle: {
-          sheetCls: "specimen-sheet sheet-kindle",
-          marginTag: "",
-          runningTitle: "Chapter 1",
-          runningTrim: "90 × 122 mm",
-          heading: "The Restored Edition",
-          p1: "Pure-Swift EPUB 3.0 packages include an uncompressed mimetype header, semantic XHTML chapters, and a native navigation document so font size and night reading themes work cleanly on Kindle and Kobo.",
-          p2: "Repeated running headers are removed before export, so paragraphs flow across screens without stray page numbers breaking a sentence.",
-          folioLeft: "Reflowable EPUB 3.0",
-          folioRight: "1 of 14",
-          notesTitle: "Kindle, Kobo, and Apple Books",
-          notesLead: "Built for six-inch pocket readers where fixed-page PDF scans are unreadable. Export a clean reflowable EPUB 3.0 or a compact 90 × 122 mm vector folio.",
-          specTrim: "90 × 122 mm or reflowable",
-          specType: "Reader-controlled scale",
-          specMargins: "20 pt compact optical frame",
-          specFormat: "EPUB 3.0 and compact PDF",
-          footnote: "Packaged with our own pure-Swift CRC-32 ZIP writer, requiring zero external zip binaries inside the macOS App Sandbox."
-        },
         trade: {
+          index: "01",
+          tag: "Octavo Print Trim",
           sheetCls: "specimen-sheet sheet-trade",
           marginTag: "",
           runningTitle: "Part I. Classical Book Geometry",
           runningTrim: "6.0 × 9.0 in",
           heading: "Balanced Proportions for Duplex Print",
           p1: "Set to a comfortable 62-character measure with optical recto and verso margins, quiet running heads, and bottom folios suited to duplex laser printing or calm desktop reading.",
-          p2: "CoreText vector typesetting keeps output files compact, often a fraction of the megabytes consumed by the original 300 dpi bitmap scan.",
+          p2: "CoreText vector typesetting keeps output files compact—often a fraction of the megabytes consumed by the original 300 dpi bitmap scan.",
           folioLeft: "11/16 pt serif",
           folioRight: "142",
           notesTitle: "6×9 Trade Book Edition",
@@ -850,7 +1102,49 @@
           specFormat: "Vector PDF and Markdown",
           footnote: "Optical margin balance gives extra clearance along the binding edge when printing double-sided signatures."
         },
+        remarkable: {
+          index: "02",
+          tag: "10.3\" Matte E-Ink",
+          sheetCls: "specimen-sheet sheet-remarkable",
+          marginTag: "48 pt note rail",
+          runningTitle: "On Legibility & Marginalia",
+          runningTrim: "157 × 209 mm",
+          heading: "Section II. Room for the Reader’s Pen",
+          p1: "When a dense monograph is stripped of dark copier borders and reflowed with an asymmetric outer margin, reading speed recovers immediately and stylus notes sit cleanly beside the argument.",
+          p2: "Every glyph in the exported file is a real CoreText outline, preserving full text search, copy, and highlight fidelity across reMarkable, Boox, Preview, and Apple Books.",
+          folioLeft: "12/18 pt serif",
+          folioRight: "24",
+          notesTitle: "reMarkable 2, Paper Pro & Boox 10.3\"",
+          notesLead: "Sized natively to a 10.3-inch matte e-ink panel with a deliberate right-hand annotation track so you never pinch-zoom to read or scribble in the margin.",
+          specTrim: "157 × 209 mm",
+          specType: "12 pt / 18 pt leading",
+          specMargins: "36 pt inner, 48 pt note rail",
+          specFormat: "Searchable vector PDF",
+          footnote: "Also includes Large Print (15/22 pt) and US Letter presets inside both the native Apple app and Browser Studio."
+        },
+        kindle: {
+          index: "03",
+          tag: "Reflowable EPUB 3.0",
+          sheetCls: "specimen-sheet sheet-kindle",
+          marginTag: "",
+          runningTitle: "Chapter 1",
+          runningTrim: "90 × 122 mm",
+          heading: "The Restored Edition",
+          p1: "Pure-Swift EPUB 3.0 packages include an uncompressed mimetype header, semantic XHTML chapters, and a native navigation document so font size and night reading themes work cleanly on Kindle and Kobo.",
+          p2: "Repeated running headers are removed before export, so paragraphs flow across screens without stray page numbers breaking a sentence.",
+          folioLeft: "Reflowable EPUB 3.0",
+          folioRight: "1 of 14",
+          notesTitle: "Kindle 6\", Kobo & Apple Books",
+          notesLead: "Built for six-inch pocket readers where fixed-page PDF scans are unreadable. Export a clean reflowable EPUB 3.0 or a compact 90 × 122 mm vector folio.",
+          specTrim: "90 × 122 mm or reflowable",
+          specType: "Reader-controlled scale",
+          specMargins: "20 pt compact optical frame",
+          specFormat: "EPUB 3.0 & compact PDF",
+          footnote: "Packaged with our pure-Swift CRC-32 ZIP writer, requiring zero external zip binaries inside the Apple App Sandbox."
+        },
         legal: {
+          index: "04",
+          tag: "Archival & Legal Brief",
           sheetCls: "specimen-sheet sheet-legal",
           marginTag: "",
           runningTitle: "Appellate Record, Exhibit B",
@@ -858,15 +1152,15 @@
           heading: "Single-Column Citation Clarity",
           p1: "Scanned court filings, historical statutes, and two-column reporters often arrive as unsearchable image PDFs with skewed stamps and faded margin notes.",
           p2: "Retypeset unscrambles columns into clean single-column prose with searchable text locally on your Mac, so confidential client records never leave your disk.",
-          folioLeft: "11/17 pt sans, A4 / Letter",
+          folioLeft: "11/17 pt sans · A4 / Letter",
           folioRight: "Page 8",
-          notesTitle: "Legal Brief and Archival A4",
+          notesTitle: "A4 Archival & Legal Brief",
           notesLead: "Designed for appellate briefs, historical treaties, and multi-column reference reports that need reliable search, copy-paste citations, and strict local privacy.",
-          specTrim: "8.5 × 11 in or A4 (210 × 297 mm)",
+          specTrim: "210 × 297 mm or 8.5 × 11 in",
           specType: "11 pt / 17 pt open leading",
           specMargins: "56 pt uniform archival frame",
           specFormat: "Searchable PDF + Audit log",
-          footnote: "Every page logs per-page OCR confidence, headers removed, and cross-line hyphens repaired in the Quality Audit panel."
+          footnote: "Every page logs per-page OCR confidence, headers removed, and cross-line hyphens repaired in the Diff Audit panel."
         }
       };
 
@@ -879,6 +1173,8 @@
       const sheetPara2 = document.getElementById("sheetPara2");
       const sheetFolioLeft = document.getElementById("sheetFolioLeft");
       const sheetFolioRight = document.getElementById("sheetFolioRight");
+      const editionIndex = document.getElementById("editionIndex");
+      const editionTag = document.getElementById("editionTag");
       const notesTitle = document.getElementById("notesTitle");
       const notesLead = document.getElementById("notesLead");
       const specTrim = document.getElementById("specTrim");
@@ -887,11 +1183,15 @@
       const specFormat = document.getElementById("specFormat");
       const notesFootnote = document.getElementById("notesFootnote");
 
-      document.querySelectorAll(".edition-tab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          document.querySelectorAll(".edition-tab").forEach((b) => b.setAttribute("aria-selected", "false"));
-          tab.setAttribute("aria-selected", "true");
-          const item = editions[tab.dataset.edition];
+      document.querySelectorAll(".shelf-book").forEach(function (spine) {
+        spine.addEventListener("click", function () {
+          document.querySelectorAll(".shelf-book").forEach(function (b) {
+            const active = b === spine;
+            b.classList.toggle("is-selected", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          const item = editions[spine.dataset.edition];
+          if (!item) return;
           specimenSheet.className = item.sheetCls;
           sheetMarginTag.textContent = item.marginTag;
           sheetRunningTitle.textContent = item.runningTitle;
@@ -901,6 +1201,8 @@
           sheetPara2.textContent = item.p2;
           sheetFolioLeft.textContent = item.folioLeft;
           sheetFolioRight.textContent = item.folioRight;
+          editionIndex.innerHTML = item.index + " <span>/ 04</span>";
+          editionTag.textContent = item.tag;
           notesTitle.textContent = item.notesTitle;
           notesLead.textContent = item.notesLead;
           specTrim.textContent = item.specTrim;

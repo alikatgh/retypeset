@@ -8,26 +8,112 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("retypeset-theme") || localStorage.getItem("aulenor-theme");
+        if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      } catch (e) {}
+    })();
+  </script>
   <style>
+    @font-face {
+      font-family: "Aulenor";
+      src: url("/fonts/aulenor/Aulenor-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Aulenor";
+      src: url("/fonts/aulenor/Aulenor-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Aulenor";
+      src: url("/fonts/aulenor/Aulenor-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Aulenor";
+      src: url("/fonts/aulenor/Aulenor-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
-      --bg: #ffffff;
-      --bg-subtle: #f4f5f3;
-      --surface: #ffffff;
-      --ink: #111312;
-      --ink-secondary: #3d423f;
-      --muted: #626965;
-      --border: #e2e5e2;
-      --border-strong: #c8cec9;
-      --accent: #1b4332;
-      --accent-hover: #122e22;
-      --accent-soft: #edf4f0;
-      --rubric: #a63429;
-      --rubric-soft: #fceceb;
-      --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
-      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --color-void: #f6f5f0;
+      --color-onyx: #ffffff;
+      --color-soot: #eeece5;
+      --color-ash: #e4e1d8;
+      --color-smoke: #d4d0c5;
+      --color-stone: #5c636e;
+      --color-fog: #383f49;
+      --color-chalk: #1a1f27;
+      --color-snow: #12161d;
+      --color-accent: #284b7a;
+      --color-cloth-sage: #44594d;
+      --color-rubric: #9c3832;
+
+      --color-sage-soft: rgba(68, 89, 77, 0.11);
+      --color-sage-badge: rgba(68, 89, 77, 0.14);
+      --color-rubric-soft: rgba(156, 56, 50, 0.085);
+      --color-rubric-badge: rgba(156, 56, 50, 0.13);
+      --color-accent-soft: rgba(40, 75, 122, 0.09);
+
+      --color-primary-bg: var(--color-snow);
+      --color-primary-fg: #ffffff;
+      --color-primary-hover: #232a36;
+      --color-switch-thumb-on: #ffffff;
+      --color-switch-thumb-off: #5c636e;
+      --color-overlay: rgba(246, 245, 240, 0.9);
+
+      --shadow-sheet: 0 22px 48px -28px rgba(18, 22, 29, 0.24), 0 1px 3px rgba(18, 22, 29, 0.07);
+      --shadow-menu: 0 14px 32px -10px rgba(18, 22, 29, 0.18), 0 2px 6px rgba(18, 22, 29, 0.06);
+      --shadow-seg: 0 1px 2px rgba(18, 22, 29, 0.08), 0 0 0 1px rgba(18, 22, 29, 0.04);
+
+      --font-sans: "Aulenor", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Literata", "Iowan Old Style", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --color-void: #12151b;
+      --color-onyx: #181c24;
+      --color-soot: #1d222b;
+      --color-ash: #262c37;
+      --color-smoke: #333b49;
+      --color-stone: #959fad;
+      --color-fog: #bcc4d0;
+      --color-chalk: #e5e9f0;
+      --color-snow: #f2f5f8;
+      --color-accent: #7ea8e0;
+      --color-cloth-sage: #7ea892;
+      --color-rubric: #e07a72;
+
+      --color-sage-soft: rgba(126, 168, 146, 0.13);
+      --color-sage-badge: rgba(126, 168, 146, 0.18);
+      --color-rubric-soft: rgba(224, 122, 114, 0.13);
+      --color-rubric-badge: rgba(224, 122, 114, 0.18);
+      --color-accent-soft: rgba(126, 168, 224, 0.14);
+
+      --color-primary-bg: var(--color-snow);
+      --color-primary-fg: #12151b;
+      --color-primary-hover: #ffffff;
+      --color-switch-thumb-on: #12151b;
+      --color-switch-thumb-off: #959fad;
+      --color-overlay: rgba(18, 21, 27, 0.88);
+
+      --shadow-sheet: 0 26px 56px -22px rgba(0, 0, 0, 0.56), 0 1px 3px rgba(0, 0, 0, 0.28);
+      --shadow-menu: 0 18px 38px -8px rgba(0, 0, 0, 0.58), 0 2px 8px rgba(0, 0, 0, 0.36);
+      --shadow-seg: 0 1px 2px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(242, 245, 248, 0.06);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -35,10 +121,10 @@
 
     body {
       font-family: var(--font-sans);
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.5;
-      background: var(--bg-subtle);
-      color: var(--ink);
+      background: var(--color-void);
+      color: var(--color-chalk);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -47,23 +133,25 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--accent);
+      outline: 2px solid var(--color-accent);
       outline-offset: 2px;
-      border-radius: 4px;
+      border-radius: 5px;
     }
 
-    /* Top Atelier Bar (52px) */
+    /* ========================================================================
+       Topbar (56px, zero clipping)
+       ======================================================================== */
     .topbar {
-      height: 52px;
+      height: 56px;
       flex-shrink: 0;
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       align-items: center;
-      gap: 12px;
-      padding: 0 14px;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-      z-index: 30;
+      gap: 14px;
+      padding: 0 16px;
+      background: var(--color-onyx);
+      border-bottom: 1px solid var(--color-ash);
+      z-index: 40;
     }
 
     .topbar-left {
@@ -71,117 +159,150 @@
       align-items: center;
       gap: 8px;
       min-width: 0;
+      height: 100%;
     }
 
     .icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border: 1px solid transparent;
       border-radius: 6px;
       background: transparent;
-      color: var(--ink-secondary);
+      color: var(--color-fog);
       cursor: pointer;
       flex-shrink: 0;
+      padding: 0;
       transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
     }
     .icon-btn:hover {
-      background: var(--bg-subtle);
-      color: var(--ink);
+      background: var(--color-soot);
+      color: var(--color-snow);
     }
     .icon-btn[aria-expanded="false"] {
-      color: var(--muted);
+      color: var(--color-stone);
+    }
+
+    .icon-btn-bordered {
+      border-color: var(--color-ash);
+      background: var(--color-onyx);
+    }
+    .icon-btn-bordered:hover {
+      border-color: var(--color-smoke);
+      background: var(--color-soot);
     }
 
     .brand-link {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: var(--ink);
-      text-decoration: none;
-      font-family: var(--font-serif);
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      padding: 4px 6px;
+      height: 34px;
+      padding: 0 8px 0 6px;
       border-radius: 6px;
+      color: var(--color-snow);
+      text-decoration: none;
+      line-height: 1;
       flex-shrink: 0;
       transition: background-color 140ms var(--ease);
     }
-    .brand-link:hover { background: var(--bg-subtle); }
-    .brand-link img { display: block; flex-shrink: 0; }
+    .brand-link:hover {
+      background: var(--color-soot);
+    }
+    .brand-folio {
+      display: block;
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .brand-wordmark {
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      color: var(--color-snow);
+      white-space: nowrap;
+    }
 
     .bar-sep {
       width: 1px;
       height: 18px;
-      background: var(--border);
+      background: var(--color-ash);
       flex-shrink: 0;
     }
 
     .title-edit {
+      height: 32px;
       border: 1px solid transparent;
       background: transparent;
       font-family: var(--font-sans);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
-      color: var(--ink);
-      padding: 5px 8px;
+      line-height: 1;
+      color: var(--color-chalk);
+      padding: 0 9px;
       border-radius: 6px;
-      width: 240px;
+      width: 230px;
       max-width: 100%;
-      min-width: 100px;
+      min-width: 96px;
       text-overflow: ellipsis;
       transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
     }
     .title-edit:hover {
-      background: var(--bg-subtle);
-      border-color: var(--border);
+      background: var(--color-soot);
+      border-color: var(--color-ash);
     }
     .title-edit:focus {
-      background: var(--surface);
-      border-color: var(--accent);
+      background: var(--color-onyx);
+      border-color: var(--color-accent);
       outline: none;
     }
 
-    /* Centered 3-Mode Segmented Control */
+    /* Centered Segmented Control: Split | Diff Audit | Spread */
     .view-switch {
       display: inline-flex;
       align-items: center;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
+      height: 32px;
+      background: var(--color-soot);
+      border: 1px solid var(--color-ash);
       border-radius: 7px;
       padding: 2px;
       gap: 2px;
     }
 
     .view-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 26px;
       border: none;
       background: transparent;
-      color: var(--muted);
+      color: var(--color-stone);
       font-family: var(--font-sans);
       font-size: 12.5px;
       font-weight: 500;
-      padding: 4px 11px;
+      line-height: 1;
+      padding: 0 12px;
       border-radius: 5px;
       cursor: pointer;
       white-space: nowrap;
       transition: background-color 140ms var(--ease), color 140ms var(--ease), box-shadow 140ms var(--ease);
     }
-    .view-btn:hover { color: var(--ink); }
+    .view-btn:hover { color: var(--color-snow); }
     .view-btn[aria-pressed="true"] {
-      background: var(--surface);
-      color: var(--ink);
+      background: var(--color-onyx);
+      color: var(--color-snow);
       font-weight: 600;
-      box-shadow: 0 1px 2px rgba(17, 19, 18, 0.08), 0 0 0 1px rgba(17, 19, 18, 0.04);
+      box-shadow: var(--shadow-seg);
     }
 
     .topbar-right {
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 6px;
+      gap: 7px;
       flex-shrink: 0;
     }
 
@@ -196,62 +317,70 @@
       font-family: var(--font-sans);
       font-size: 12.5px;
       font-weight: 500;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-secondary);
+      line-height: 1;
+      border: 1px solid var(--color-ash);
+      background: var(--color-onyx);
+      color: var(--color-fog);
       cursor: pointer;
       white-space: nowrap;
       transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease), transform 100ms var(--ease);
     }
     .btn:hover {
-      background: var(--bg-subtle);
-      border-color: var(--border-strong);
-      color: var(--ink);
+      background: var(--color-soot);
+      border-color: var(--color-smoke);
+      color: var(--color-snow);
     }
-    .btn:active { transform: translateY(1px); }
+    .btn:active { transform: translateY(0.5px); }
 
     .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
+      background: var(--color-primary-bg);
+      border-color: var(--color-primary-bg);
+      color: var(--color-primary-fg);
       font-weight: 600;
       padding: 0 13px;
     }
     .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: #ffffff;
+      background: var(--color-primary-hover);
+      border-color: var(--color-primary-hover);
+      color: var(--color-primary-fg);
     }
 
-    /* Main Workspace Grid */
+    /* Theme icon swap */
+    .theme-icon-sun { display: none; }
+    .theme-icon-moon { display: block; }
+    html[data-theme="dark"] .theme-icon-sun { display: block; }
+    html[data-theme="dark"] .theme-icon-moon { display: none; }
+
+    /* ========================================================================
+       Workspace Grid & Edition Inspector
+       ======================================================================== */
     .workspace {
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: 268px minmax(0, 1fr);
+      grid-template-columns: 284px minmax(0, 1fr);
     }
     .workspace.inspector-hidden {
       grid-template-columns: 0px minmax(0, 1fr);
     }
 
-    /* Left Edition Inspector */
     .inspector {
-      background: var(--bg);
-      border-right: 1px solid var(--border);
+      background: var(--color-onyx);
+      border-right: 1px solid var(--color-ash);
       overflow-y: auto;
       padding: 16px 14px 24px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
     .workspace.inspector-hidden .inspector { display: none; }
 
     .insp-section {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
       padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--color-ash);
     }
     .insp-section:last-child {
       border-bottom: none;
@@ -259,23 +388,28 @@
     }
 
     .insp-heading {
-      font-size: 12px;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
       font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.01em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-stone);
+      line-height: 1.2;
     }
 
+    /* Local File Drop Trigger */
     .file-trigger {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 9px 12px;
-      border: 1px dashed var(--border-strong);
-      border-radius: 7px;
-      background: var(--bg-subtle);
-      color: var(--ink);
+      height: 36px;
+      padding: 0 12px;
+      border: 1px dashed var(--color-smoke);
+      border-radius: 6px;
+      background: var(--color-void);
+      color: var(--color-chalk);
       font-family: var(--font-sans);
       font-size: 12.5px;
       font-weight: 500;
@@ -283,144 +417,407 @@
       transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
     }
     .file-trigger:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
+      border-color: var(--color-accent);
+      background: var(--color-accent-soft);
+      color: var(--color-accent);
     }
     .file-hint {
       font-size: 11.5px;
-      color: var(--muted);
-      margin: -2px 0 2px;
+      line-height: 1.45;
+      color: var(--color-stone);
+      margin: -3px 0 1px;
     }
 
-    .field-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 12px;
-      color: var(--ink-secondary);
-    }
-    .field-value {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    select.ctrl {
+    /* ========================================================================
+       Bespoke Control 1: Aulenor Custom Popover Menu (zero native dropdowns)
+       ======================================================================== */
+    .au-select {
+      position: relative;
       width: 100%;
-      height: 33px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+    }
+
+    .au-select-trigger {
+      width: 100%;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 10px;
+      border: 1px solid var(--color-ash);
       border-radius: 6px;
-      padding: 0 8px;
+      background: var(--color-onyx);
+      color: var(--color-chalk);
       font-family: var(--font-sans);
       font-size: 12.5px;
-      color: var(--ink);
+      font-weight: 500;
+      line-height: 1;
+      text-align: left;
       cursor: pointer;
-      transition: border-color 140ms var(--ease);
+      transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
     }
-    select.ctrl:hover { border-color: var(--border-strong); }
-    select.ctrl:focus { border-color: var(--accent); outline: none; }
+    .au-select-trigger:hover {
+      border-color: var(--color-smoke);
+      background: var(--color-soot);
+      color: var(--color-snow);
+    }
+    .au-select.is-open .au-select-trigger {
+      border-color: var(--color-accent);
+      background: var(--color-onyx);
+      color: var(--color-snow);
+    }
 
-    input[type="range"].ctrl {
-      width: 100%;
-      margin: 2px 0 4px;
-      accent-color: var(--accent);
+    .au-select-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .au-select-chevron {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      color: var(--color-stone);
+      transition: transform 150ms var(--ease), color 140ms var(--ease);
+    }
+    .au-select.is-open .au-select-chevron {
+      transform: rotate(180deg);
+      color: var(--color-snow);
+    }
+
+    .au-select-menu {
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0;
+      right: 0;
+      margin: 0;
+      padding: 4px;
+      list-style: none;
+      background: var(--color-onyx);
+      border: 1px solid var(--color-smoke);
+      border-radius: 7px;
+      box-shadow: var(--shadow-menu);
+      z-index: 65;
+      display: none;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .au-select.is-open .au-select-menu {
+      display: block;
+    }
+    .au-select-menu:focus {
+      outline: none;
+    }
+
+    .au-select-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 5px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--color-fog);
       cursor: pointer;
+      user-select: none;
+      transition: background-color 110ms var(--ease), color 110ms var(--ease);
+    }
+    .au-select-option:hover,
+    .au-select-option.is-active {
+      background: var(--color-soot);
+      color: var(--color-snow);
+    }
+    .au-select-option[aria-selected="true"] {
+      color: var(--color-snow);
+      font-weight: 600;
     }
 
+    .au-select-check {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      color: var(--color-accent);
+      opacity: 0;
+      transition: opacity 110ms var(--ease);
+    }
+    .au-select-option[aria-selected="true"] .au-select-check {
+      opacity: 1;
+    }
+
+    /* ========================================================================
+       Bespoke Control 2: Single-Row Equal-Height Paper Stock Selector
+       ======================================================================== */
     .paper-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
     }
 
     .paper-btn {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 8px;
-      border: 1px solid var(--border);
+      justify-content: center;
+      gap: 4px;
+      height: 30px;
+      padding: 0 3px;
+      border: 1px solid var(--color-ash);
       border-radius: 6px;
-      background: var(--surface);
-      color: var(--ink-secondary);
+      background: var(--color-onyx);
+      color: var(--color-fog);
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      white-space: nowrap;
       cursor: pointer;
-      text-align: left;
       transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
     }
     .paper-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--ink);
+      border-color: var(--color-smoke);
+      background: var(--color-soot);
+      color: var(--color-snow);
     }
     .paper-btn[aria-pressed="true"] {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
+      border-color: var(--color-snow);
+      background: var(--color-soot);
+      color: var(--color-snow);
       font-weight: 600;
     }
 
     .swatch {
-      width: 12px;
-      height: 12px;
+      width: 10px;
+      height: 10px;
       border-radius: 999px;
-      border: 1px solid rgba(17, 19, 18, 0.22);
+      border: 1px solid rgba(18, 22, 29, 0.24);
       flex-shrink: 0;
     }
+    html[data-theme="dark"] .swatch {
+      border-color: rgba(242, 245, 248, 0.28);
+    }
 
+    /* ========================================================================
+       Bespoke Control 3: Aulenor Precision Hairline Scrubber + Stepper
+       (zero native range sliders)
+       ======================================================================== */
+    .au-stepper-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-top: 2px;
+    }
+
+    .au-stepper-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .au-stepper-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-fog);
+    }
+
+    .au-stepper-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .au-stepper-val {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--color-snow);
+      font-variant-numeric: tabular-nums;
+      min-width: 38px;
+      text-align: right;
+    }
+
+    .au-stepper-btns {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--color-ash);
+      border-radius: 5px;
+      overflow: hidden;
+      background: var(--color-onyx);
+    }
+
+    .au-step-btn {
+      width: 21px;
+      height: 20px;
+      border: none;
+      background: transparent;
+      color: var(--color-fog);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 110ms var(--ease), color 110ms var(--ease);
+    }
+    .au-step-btn + .au-step-btn {
+      border-left: 1px solid var(--color-ash);
+    }
+    .au-step-btn:hover:not(:disabled) {
+      background: var(--color-soot);
+      color: var(--color-snow);
+    }
+    .au-step-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .au-track-hit {
+      position: relative;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      cursor: ew-resize;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .au-track-rail {
+      position: relative;
+      width: 100%;
+      height: 1.5px;
+      background: var(--color-smoke);
+      border-radius: 999px;
+    }
+
+    .au-track-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: var(--color-snow);
+      border-radius: 999px;
+      width: 50%;
+    }
+
+    .au-track-thumb {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--color-snow);
+      border: 2px solid var(--color-onyx);
+      box-shadow: 0 0 0 1px var(--color-snow);
+      transform: translate(-50%, -50%);
+      transition: transform 110ms var(--ease);
+      pointer-events: none;
+    }
+    .au-track-hit:hover .au-track-thumb,
+    .au-track-hit.is-dragging .au-track-thumb {
+      transform: translate(-50%, -50%) scale(1.18);
+    }
+
+    /* ========================================================================
+       Bespoke Control 4: Aulenor 30x17px Hairline Mechanical Toggle Switches
+       (zero native checkboxes)
+       ======================================================================== */
     .rule-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-      cursor: pointer;
       padding: 2px 0;
-    }
-    .rule-row:hover { color: var(--ink); }
-    .rule-row input {
-      accent-color: var(--accent);
-      width: 15px;
-      height: 15px;
-      margin: 0;
       cursor: pointer;
-      flex-shrink: 0;
+      user-select: none;
     }
 
-    /* Tabular Quality Audit */
+    .rule-label {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--color-fog);
+      line-height: 1.3;
+      transition: color 120ms var(--ease);
+    }
+    .rule-row:hover .rule-label {
+      color: var(--color-snow);
+    }
+
+    .au-switch {
+      position: relative;
+      width: 30px;
+      height: 17px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--color-smoke);
+      background: var(--color-soot);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .au-switch:hover {
+      border-color: var(--color-stone);
+    }
+    .au-switch[aria-checked="true"] {
+      background: var(--color-snow);
+      border-color: var(--color-snow);
+    }
+
+    .au-switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--color-switch-thumb-off);
+      transition: transform 150ms var(--ease), background-color 150ms var(--ease);
+      pointer-events: none;
+    }
+    .au-switch[aria-checked="true"] .au-switch-thumb {
+      transform: translateX(13px);
+      background: var(--color-switch-thumb-on);
+    }
+
+    /* ========================================================================
+       Tabular Quality Audit Ledger
+       ======================================================================== */
     .audit-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 12px;
     }
-    .audit-table tr { border-bottom: 1px solid var(--border); }
+    .audit-table tr { border-bottom: 1px solid var(--color-ash); }
     .audit-table tr:last-child { border-bottom: none; }
     .audit-table td {
       padding: 6px 0;
-      color: var(--muted);
+      color: var(--color-stone);
     }
     .audit-table td:last-child {
       text-align: right;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
-      color: var(--ink);
+      color: var(--color-snow);
       font-variant-numeric: tabular-nums;
     }
-    .audit-val-rubric { color: var(--rubric) !important; }
-    .audit-val-accent { color: var(--accent) !important; }
+    .audit-val-rubric { color: var(--color-rubric) !important; }
+    .audit-val-sage { color: var(--color-cloth-sage) !important; }
 
-    /* Center Stage */
+    /* ========================================================================
+       Center Stage (Source / Diff Audit + Restored Folio Preview)
+       ======================================================================== */
     .stage {
       min-width: 0;
       min-height: 0;
       display: flex;
       flex-direction: column;
-      background: var(--bg-subtle);
+      background: var(--color-void);
     }
 
     .stage-body {
@@ -444,8 +841,8 @@
     }
 
     .pane-left {
-      background: var(--bg);
-      border-right: 1px solid var(--border);
+      background: var(--color-onyx);
+      border-right: 1px solid var(--color-ash);
     }
 
     .pane-head {
@@ -457,27 +854,27 @@
       justify-content: space-between;
       gap: 12px;
       font-size: 12px;
-      color: var(--muted);
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
+      color: var(--color-stone);
+      background: var(--color-onyx);
+      border-bottom: 1px solid var(--color-ash);
     }
     .pane-head-title {
       font-weight: 500;
-      color: var(--ink-secondary);
+      color: var(--color-fog);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .pane-head-meta {
       font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--muted);
+      font-size: 11px;
+      color: var(--color-stone);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
     .pane-preview .pane-head {
-      background: var(--bg-subtle);
+      background: var(--color-void);
     }
 
     textarea#rawInput {
@@ -487,15 +884,14 @@
       resize: none;
       outline: none;
       padding: 20px 22px;
-      background: #fafbfa;
-      color: var(--ink-secondary);
+      background: var(--color-onyx);
+      color: var(--color-fog);
       font-family: var(--font-mono);
-      font-size: 12.5px;
-      line-height: 1.68;
+      font-size: 12px;
+      line-height: 1.72;
     }
     textarea#rawInput:focus {
-      background: var(--bg);
-      color: var(--ink);
+      color: var(--color-chalk);
     }
 
     /* Interactive Diff Audit View */
@@ -503,11 +899,11 @@
       display: none;
       flex: 1;
       overflow-y: auto;
-      background: var(--bg);
+      background: var(--color-onyx);
       padding: 12px 0 36px;
       font-family: var(--font-mono);
-      font-size: 12.5px;
-      line-height: 1.65;
+      font-size: 12px;
+      line-height: 1.68;
     }
     .stage-body.mode-diff textarea#rawInput { display: none; }
     .stage-body.mode-diff .diff-scroll { display: block; }
@@ -517,7 +913,7 @@
       align-items: center;
       gap: 12px;
       font-size: 11.5px;
-      color: var(--muted);
+      color: var(--color-stone);
     }
     .stage-body.mode-diff .diff-legend { display: inline-flex; }
     .stage-body.mode-diff #sourceInfo { display: none; }
@@ -533,10 +929,12 @@
       border-radius: 2px;
       display: inline-block;
     }
+    .legend-swatch-rubric { background: var(--color-rubric); }
+    .legend-swatch-sage { background: var(--color-cloth-sage); }
 
     .diff-row {
       display: grid;
-      grid-template-columns: 44px minmax(0, 1fr) auto;
+      grid-template-columns: 42px minmax(0, 1fr) auto;
       align-items: baseline;
       gap: 12px;
       padding: 2px 16px 2px 8px;
@@ -546,44 +944,44 @@
       min-height: 16px;
     }
     .diff-row.is-stripped {
-      background: var(--rubric-soft);
-      border-left-color: var(--rubric);
+      background: var(--color-rubric-soft);
+      border-left-color: var(--color-rubric);
     }
     .diff-row.is-hyphen {
-      background: var(--accent-soft);
-      border-left-color: var(--accent);
+      background: var(--color-sage-soft);
+      border-left-color: var(--color-cloth-sage);
     }
     .diff-row.is-heading {
-      background: var(--bg-subtle);
-      border-left-color: var(--border-strong);
+      background: var(--color-soot);
+      border-left-color: var(--color-smoke);
     }
 
     .diff-ln {
       text-align: right;
-      color: var(--muted);
-      font-size: 11px;
+      color: var(--color-stone);
+      font-size: 10.5px;
       user-select: none;
       font-variant-numeric: tabular-nums;
       opacity: 0.72;
     }
     .diff-text {
-      color: var(--ink-secondary);
+      color: var(--color-fog);
       white-space: pre-wrap;
       word-break: break-word;
     }
     .diff-row.is-stripped .diff-text {
-      color: var(--rubric);
+      color: var(--color-rubric);
       text-decoration: line-through;
       text-decoration-thickness: 1.5px;
     }
     .diff-row.is-heading .diff-text {
-      color: var(--ink);
+      color: var(--color-snow);
       font-weight: 500;
     }
 
     .hl-hyphen {
-      background: rgba(27, 67, 50, 0.14);
-      color: var(--accent);
+      background: var(--color-sage-badge);
+      color: var(--color-cloth-sage);
       padding: 1px 3px;
       border-radius: 3px;
       font-weight: 500;
@@ -599,19 +997,21 @@
       flex-shrink: 0;
     }
     .diff-tag-rubric {
-      background: rgba(166, 52, 41, 0.12);
-      color: var(--rubric);
+      background: var(--color-rubric-badge);
+      color: var(--color-rubric);
     }
-    .diff-tag-accent {
-      background: rgba(27, 67, 50, 0.12);
-      color: var(--accent);
+    .diff-tag-sage {
+      background: var(--color-sage-badge);
+      color: var(--color-cloth-sage);
     }
     .diff-tag-neutral {
-      background: var(--border);
-      color: var(--ink-secondary);
+      background: var(--color-ash);
+      color: var(--color-fog);
     }
 
-    /* Book Preview Surface */
+    /* ========================================================================
+       Book Preview Desk & Archival Folios
+       ======================================================================== */
     .preview-scroll {
       flex: 1;
       overflow-y: auto;
@@ -632,11 +1032,11 @@
       max-width: 590px;
       min-height: 760px;
       background: #ffffff;
-      color: #111312;
+      color: #12161d;
       padding: 54px 58px 46px;
-      border-radius: 3px;
-      border: 1px solid rgba(17, 19, 18, 0.08);
-      box-shadow: 0 20px 44px -26px rgba(17, 19, 18, 0.24), 0 1px 3px rgba(17, 19, 18, 0.06);
+      border-radius: 2px;
+      border: 1px solid rgba(18, 22, 29, 0.09);
+      box-shadow: var(--shadow-sheet);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -652,33 +1052,36 @@
     /* 4 Paper Stocks */
     .book-page.paper-white {
       background: #ffffff;
-      color: #111312;
+      color: #12161d;
+      --page-rule: #e4e1d8;
+      --page-muted: #5c636e;
     }
     .book-page.paper-stone {
-      background: #f8f6f1;
-      color: #1a1917;
-      border-color: rgba(26, 25, 23, 0.11);
+      background: #f6f4ec;
+      color: #1a1d22;
+      border-color: rgba(26, 29, 34, 0.12);
+      --page-rule: #dfdcd1;
+      --page-muted: #5f636a;
     }
     .book-page.paper-eink {
-      background: #efefea;
-      color: #1a1b19;
-      border-color: rgba(26, 27, 25, 0.12);
+      background: #eae9e2;
+      color: #1a1d20;
+      border-color: rgba(26, 29, 32, 0.14);
+      --page-rule: #d5d4cc;
+      --page-muted: #575c62;
     }
     .book-page.paper-night {
-      background: #171918;
-      color: #e4e6e4;
-      border-color: #2b2f2d;
-      box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.45);
-    }
-    .book-page.paper-night .page-running,
-    .book-page.paper-night .page-folio {
-      color: #9aa19d;
-      border-color: #2b2f2d;
+      background: #181c24;
+      color: #e5e9f0;
+      border-color: #262c37;
+      box-shadow: 0 24px 48px -22px rgba(0, 0, 0, 0.5);
+      --page-rule: #262c37;
+      --page-muted: #959fad;
     }
 
-    .book-page.face-newsreader { font-family: var(--font-serif); }
-    .book-page.face-classic { font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+    .book-page.face-literata { font-family: var(--font-serif); }
     .book-page.face-sans { font-family: var(--font-sans); }
+    .book-page.face-classic { font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
     .book-page.face-mono { font-family: var(--font-mono); }
 
     .page-running {
@@ -687,26 +1090,26 @@
       gap: 16px;
       font-family: var(--font-sans);
       font-size: 11px;
-      color: var(--muted);
+      color: var(--page-muted);
       padding-bottom: 10px;
       margin-bottom: 24px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--page-rule);
     }
 
     .page-content { flex: 1; }
     .page-content h1 {
-      font-size: 1.72em;
-      line-height: 1.16;
+      font-size: 1.66em;
+      line-height: 1.18;
       margin: 0 0 18px;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: -0.02em;
     }
     .page-content h2 {
-      font-size: 1.22em;
+      font-size: 1.18em;
       line-height: 1.3;
       margin: 22px 0 10px;
       font-weight: 600;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.012em;
     }
     .page-content p { margin: 0 0 0.8em; }
     .page-content.justified p { text-align: justify; hyphens: auto; }
@@ -715,26 +1118,28 @@
       display: flex;
       justify-content: space-between;
       font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
+      font-size: 10.5px;
+      color: var(--page-muted);
       padding-top: 14px;
       margin-top: 24px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--page-rule);
       font-variant-numeric: tabular-nums;
     }
 
-    /* Status Footer */
+    /* ========================================================================
+       Status Footer
+       ======================================================================== */
     .statusbar {
       height: 30px;
       flex-shrink: 0;
-      background: var(--bg);
-      border-top: 1px solid var(--border);
+      background: var(--color-onyx);
+      border-top: 1px solid var(--color-ash);
       padding: 0 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 11.5px;
+      color: var(--color-stone);
       gap: 16px;
     }
     .status-group {
@@ -748,11 +1153,11 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .status-text.is-error { color: var(--rubric); font-weight: 500; }
-    .status-text.is-ok { color: var(--accent); font-weight: 500; }
+    .status-text.is-error { color: var(--color-rubric); font-weight: 500; }
+    .status-text.is-ok { color: var(--color-cloth-sage); font-weight: 500; }
 
     .statusbar a {
-      color: var(--accent);
+      color: var(--color-accent);
       text-decoration: none;
       font-weight: 500;
       white-space: nowrap;
@@ -764,25 +1169,27 @@
       align-items: center;
       gap: 10px;
       font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
+      font-size: 10.5px;
+      color: var(--color-stone);
     }
     .kbd-hints kbd {
       font-family: var(--font-mono);
-      font-size: 10.5px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
+      font-size: 10px;
+      background: var(--color-soot);
+      border: 1px solid var(--color-ash);
       border-radius: 4px;
       padding: 1px 5px;
-      color: var(--ink-secondary);
+      color: var(--color-fog);
     }
 
-    /* Full-Window Drag & Drop Overlay */
+    /* ========================================================================
+       Full-Window Drag & Drop Overlay & Toast
+       ======================================================================== */
     .drop-overlay {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(244, 245, 243, 0.9);
+      background: var(--color-overlay);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -798,65 +1205,65 @@
     .drop-sheet {
       width: 100%;
       max-width: 460px;
-      background: var(--bg);
-      border: 1.5px dashed var(--accent);
-      border-radius: 12px;
+      background: var(--color-onyx);
+      border: 1.5px dashed var(--color-accent);
+      border-radius: 10px;
       padding: 40px 32px;
       text-align: center;
-      box-shadow: 0 24px 48px -20px rgba(17, 19, 18, 0.18);
+      box-shadow: var(--shadow-sheet);
     }
     .drop-sheet-title {
       font-family: var(--font-serif);
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 500;
-      color: var(--ink);
+      color: var(--color-snow);
       margin: 0 0 8px;
     }
     .drop-sheet-sub {
-      font-size: 14px;
-      color: var(--muted);
+      font-size: 13.5px;
+      color: var(--color-stone);
       margin: 0;
     }
 
-    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 42px;
       right: 18px;
       max-width: 380px;
-      background: var(--ink);
-      color: #ffffff;
+      background: var(--color-snow);
+      color: var(--color-primary-fg);
       padding: 10px 14px;
       border-radius: 7px;
       font-size: 12.5px;
       font-weight: 500;
-      box-shadow: 0 12px 28px rgba(17, 19, 18, 0.22);
+      box-shadow: var(--shadow-menu);
       opacity: 0;
       pointer-events: none;
       transform: translateY(6px);
       transition: opacity 160ms var(--ease), transform 160ms var(--ease);
-      z-index: 70;
+      z-index: 75;
     }
     .toast.show {
       opacity: 1;
       transform: translateY(0);
     }
     .toast.is-warn {
-      background: var(--rubric);
+      background: var(--color-rubric);
+      color: #ffffff;
     }
 
-    @media (max-width: 1020px) {
+    @media (max-width: 1080px) {
       .topbar {
         grid-template-columns: auto 1fr auto;
       }
-      .title-edit { width: 150px; }
+      .title-edit { width: 140px; }
       .kbd-hints { display: none; }
     }
 
     @media (max-width: 860px) {
       .topbar {
         height: auto;
-        min-height: 52px;
+        min-height: 56px;
         padding: 8px 12px;
         grid-template-columns: 1fr;
         gap: 8px;
@@ -866,15 +1273,15 @@
       .view-btn { flex: 1; text-align: center; }
       .workspace { grid-template-columns: 1fr; }
       .inspector {
-        max-height: 260px;
+        max-height: 280px;
         border-right: none;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--color-ash);
       }
       .stage-body { grid-template-columns: 1fr; }
       .pane-left {
         max-height: 240px;
         border-right: none;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--color-ash);
       }
       .statusbar { height: auto; padding: 6px 12px; flex-wrap: wrap; }
     }
@@ -924,8 +1331,18 @@
         </svg>
       </button>
       <a class="brand-link" href="/" title="Return to Retypeset home">
-        <img src="/favicon.svg" alt="" width="22" height="22">
-        <span>Retypeset</span>
+        <svg class="brand-folio" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="1.5" y="2.5" width="21" height="19" rx="4" fill="var(--color-snow)"/>
+          <path d="M4.5 6.5C4.5 5.95 4.95 5.5 5.5 5.5H11C11.55 5.5 12 5.95 12 6.5V18C12 17.6 11.65 17.25 11.25 17.25H5.5C4.95 17.25 4.5 16.8 4.5 16.25V6.5Z" fill="var(--color-onyx)"/>
+          <path d="M19.5 6.5C19.5 5.95 19.05 5.5 18.5 5.5H13C12.45 5.5 12 5.95 12 6.5V18C12 17.6 12.35 17.25 12.75 17.25H18.5C19.05 17.25 19.5 16.8 19.5 16.25V6.5Z" fill="var(--color-void)"/>
+          <rect x="15.25" y="5.5" width="2" height="5" fill="var(--color-rubric)"/>
+          <line x1="6.5" y1="8.75" x2="10.25" y2="8.75" stroke="var(--color-snow)" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="6.5" y1="11.5" x2="9.75" y2="11.5" stroke="var(--color-stone)" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="6.5" y1="14.25" x2="10" y2="14.25" stroke="var(--color-stone)" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="13.75" y1="12.25" x2="17.5" y2="12.25" stroke="var(--color-snow)" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="13.75" y1="14.75" x2="16.75" y2="14.75" stroke="var(--color-stone)" stroke-width="1.1" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-wordmark">Retypeset</span>
       </a>
       <span class="bar-sep" aria-hidden="true"></span>
       <input id="titleInput" class="title-edit" type="text" value="The Art of Readable Science" aria-label="Book title">
@@ -934,10 +1351,19 @@
     <div class="view-switch" role="group" aria-label="Studio view mode">
       <button class="view-btn" id="viewSplit" data-mode="split" aria-pressed="true" type="button">Split</button>
       <button class="view-btn" id="viewDiff" data-mode="diff" aria-pressed="false" type="button">Diff Audit</button>
-      <button class="view-btn" id="viewReading" data-mode="reading" aria-pressed="false" type="button">Reading Spread</button>
+      <button class="view-btn" id="viewReading" data-mode="reading" aria-pressed="false" type="button">Spread</button>
     </div>
 
     <div class="topbar-right">
+      <button class="icon-btn icon-btn-bordered" id="themeToggle" type="button" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
+        <svg class="theme-icon-moon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+        </svg>
+        <svg class="theme-icon-sun" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="2.8" stroke="currentColor" stroke-width="1.35"/>
+          <path d="M8 1.75V3.1M8 12.9v1.35M1.75 8H3.1M12.9 8h1.35M3.58 3.58l.95.95M11.47 11.47l.95.95M12.42 3.58l-.95.95M4.53 11.47l-.95.95" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+        </svg>
+      </button>
       <button class="btn" id="exportMdBtn" type="button">Markdown</button>
       <button class="btn" id="printPdfBtn" type="button">Print PDF</button>
       <button class="btn btn-primary" id="exportEpubBtn" type="button" title="Export EPUB 3.0 (⌘E)">Export EPUB 3.0</button>
@@ -957,80 +1383,178 @@
           <input id="fileInput" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown" hidden>
         </label>
         <p class="file-hint">Or drop a file anywhere in the window. Processed locally in memory.</p>
-        <select id="specimenSelect" class="ctrl" aria-label="Curated archival specimens">
-          <option value="monograph">1978 Scientific Monograph</option>
-          <option value="legal">1964 Appellate Opinion</option>
-          <option value="novel">1922 Observatory Letters</option>
-          <option value="french">1984 French Bibliographic Essay</option>
-        </select>
+
+        <div class="au-select" id="specimenSelect" data-value="monograph">
+          <button type="button" class="au-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Curated archival specimens">
+            <span class="au-select-label">1978 Monograph</span>
+            <svg class="au-select-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.75 4.5L6 7.75L9.25 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <ul class="au-select-menu" role="listbox" tabindex="-1" aria-label="Curated archival specimens">
+            <li class="au-select-option" role="option" data-value="monograph" aria-selected="true">
+              <span>1978 Monograph</span>
+              <svg class="au-select-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3L4.9 8.7L9.5 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </li>
+            <li class="au-select-option" role="option" data-value="legal" aria-selected="false">
+              <span>1964 Opinion</span>
+              <svg class="au-select-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3L4.9 8.7L9.5 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </li>
+            <li class="au-select-option" role="option" data-value="novel" aria-selected="false">
+              <span>1922 Observatory</span>
+              <svg class="au-select-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3L4.9 8.7L9.5 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </li>
+            <li class="au-select-option" role="option" data-value="french" aria-selected="false">
+              <span>1984 Essay</span>
+              <svg class="au-select-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3L4.9 8.7L9.5 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </li>
+          </ul>
+        </div>
       </section>
 
       <section class="insp-section">
         <div class="insp-heading">Trim Preset</div>
-        <select id="presetSelect" class="ctrl" aria-label="Edition trim size">
-          <option value="trade">Trade Book (6.0 × 9.0 in)</option>
-          <option value="remarkable">reMarkable / Boox (10.3 in)</option>
-          <option value="kindle">Kindle / Pocket (6.0 in)</option>
-          <option value="a4">A4 Archival (210 × 297 mm)</option>
-          <option value="legal">US Letter Legal (8.5 × 11 in)</option>
-          <option value="large">Large Print (Accessible)</option>
-        </select>
+        <div class="au-select" id="presetSelect" data-value="trade">
+          <button type="button" class="au-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Edition trim size">
+            <span class="au-select-label">Trade Book 6×9"</span>
+            <svg class="au-select-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.75 4.5L6 7.75L9.25 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <ul class="au-select-menu" role="listbox" tabindex="-1" aria-label="Edition trim size">
+            <li class="au-select-option" role="option" data-value="trade" aria-selected="true">
+              <span>Trade Book 6×9"</span>
+              <svg class="au-select-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3L4.9 8.7L9.5 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </li>
+            <li class="au-select-option" role="option" data-value="remarkable" aria-selected="false">
+              <span>reMarkable 10.3"</span>
+              <svg class="au-select-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3L4.9 8.7L9.5 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </li>
+            <li class="au-select-option" role="option" data-value="kindle" aria-selected="false">
+              <span>Kindle 6"</span>
+              <svg class="au-select-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3L4.9 8.7L9.5 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </li>
+            <li class="au-select-option" role="option" data-value="a4" aria-selected="false">
+              <span>A4 Archival</span>
+              <svg class="au-select-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3L4.9 8.7L9.5 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </li>
+            <li class="au-select-option" role="option" data-value="legal" aria-selected="false">
+              <span>US Letter Legal</span>
+              <svg class="au-select-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3L4.9 8.7L9.5 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </li>
+            <li class="au-select-option" role="option" data-value="large" aria-selected="false">
+              <span>Large Print</span>
+              <svg class="au-select-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3L4.9 8.7L9.5 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </li>
+          </ul>
+        </div>
       </section>
 
       <section class="insp-section">
         <div class="insp-heading">Typography &amp; Paper</div>
-        <select id="faceSelect" class="ctrl" aria-label="Book typeface">
-          <option value="newsreader">Newsreader</option>
-          <option value="classic">Iowan / Georgia</option>
-          <option value="sans">DM Sans</option>
-          <option value="mono">IBM Plex Mono</option>
-        </select>
+        <div class="au-select" id="faceSelect" data-value="literata">
+          <button type="button" class="au-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Book typeface">
+            <span class="au-select-label">Literata Book</span>
+            <svg class="au-select-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.75 4.5L6 7.75L9.25 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <ul class="au-select-menu" role="listbox" tabindex="-1" aria-label="Book typeface">
+            <li class="au-select-option" role="option" data-value="literata" aria-selected="true">
+              <span>Literata Book</span>
+              <svg class="au-select-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3L4.9 8.7L9.5 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </li>
+            <li class="au-select-option" role="option" data-value="sans" aria-selected="false">
+              <span>Aulenor Sans</span>
+              <svg class="au-select-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3L4.9 8.7L9.5 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </li>
+            <li class="au-select-option" role="option" data-value="classic" aria-selected="false">
+              <span>Iowan Classic</span>
+              <svg class="au-select-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3L4.9 8.7L9.5 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </li>
+            <li class="au-select-option" role="option" data-value="mono" aria-selected="false">
+              <span>JetBrains Mono</span>
+              <svg class="au-select-check" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3L4.9 8.7L9.5 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </li>
+          </ul>
+        </div>
+
         <div class="paper-grid" role="group" aria-label="Paper stock">
           <button class="paper-btn" data-paper="white" aria-pressed="true" type="button">
-            <span class="swatch" style="background:#ffffff"></span>Pure White
+            <span class="swatch" style="background:#ffffff"></span>White
           </button>
           <button class="paper-btn" data-paper="stone" aria-pressed="false" type="button">
-            <span class="swatch" style="background:#f8f6f1"></span>Archival Stone
+            <span class="swatch" style="background:#f6f4ec"></span>Paper
           </button>
           <button class="paper-btn" data-paper="eink" aria-pressed="false" type="button">
-            <span class="swatch" style="background:#efefea"></span>E-Ink Matte
+            <span class="swatch" style="background:#eae9e2"></span>E-Ink
           </button>
           <button class="paper-btn" data-paper="night" aria-pressed="false" type="button">
-            <span class="swatch" style="background:#171918"></span>Night Study
+            <span class="swatch" style="background:#181c24"></span>Night
           </button>
         </div>
 
-        <label class="field-label" for="sizeRange">
-          <span>Font size</span>
-          <span class="field-value" id="sizeVal">16 pt</span>
-        </label>
-        <input id="sizeRange" class="ctrl" type="range" min="12" max="22" step="0.5" value="16">
+        <div class="au-stepper-row" id="sizeScrubber" data-min="12" data-max="22" data-step="0.5" data-value="16" data-format="pt">
+          <div class="au-stepper-head">
+            <span class="au-stepper-label">Font size</span>
+            <div class="au-stepper-right">
+              <span class="au-stepper-val" id="sizeVal">16 pt</span>
+              <div class="au-stepper-btns">
+                <button type="button" class="au-step-btn" data-dir="-1" aria-label="Decrease font size">−</button>
+                <button type="button" class="au-step-btn" data-dir="1" aria-label="Increase font size">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="au-track-hit" role="slider" tabindex="0" aria-label="Font size" aria-valuemin="12" aria-valuemax="22" aria-valuenow="16" aria-valuetext="16 pt">
+            <div class="au-track-rail"><div class="au-track-fill"></div></div>
+            <div class="au-track-thumb"></div>
+          </div>
+        </div>
 
-        <label class="field-label" for="leadRange">
-          <span>Line leading</span>
-          <span class="field-value" id="leadVal">1.62</span>
-        </label>
-        <input id="leadRange" class="ctrl" type="range" min="1.35" max="1.95" step="0.03" value="1.62">
+        <div class="au-stepper-row" id="leadScrubber" data-min="1.35" data-max="1.95" data-step="0.03" data-value="1.62" data-format="fixed2">
+          <div class="au-stepper-head">
+            <span class="au-stepper-label">Line leading</span>
+            <div class="au-stepper-right">
+              <span class="au-stepper-val" id="leadVal">1.62</span>
+              <div class="au-stepper-btns">
+                <button type="button" class="au-step-btn" data-dir="-1" aria-label="Decrease line leading">−</button>
+                <button type="button" class="au-step-btn" data-dir="1" aria-label="Increase line leading">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="au-track-hit" role="slider" tabindex="0" aria-label="Line leading" aria-valuemin="1.35" aria-valuemax="1.95" aria-valuenow="1.62" aria-valuetext="1.62">
+            <div class="au-track-rail"><div class="au-track-fill"></div></div>
+            <div class="au-track-thumb"></div>
+          </div>
+        </div>
       </section>
 
       <section class="insp-section">
         <div class="insp-heading">Restoration Rules</div>
-        <label class="rule-row">
-          <span>Strip running headers &amp; folios</span>
-          <input id="optStrip" type="checkbox" checked>
-        </label>
-        <label class="rule-row">
-          <span>Repair line-end hyphens</span>
-          <input id="optDehyphen" type="checkbox" checked>
-        </label>
-        <label class="rule-row">
-          <span>Detect chapter headings</span>
-          <input id="optHeadings" type="checkbox" checked>
-        </label>
-        <label class="rule-row">
-          <span>Justify book paragraphs</span>
-          <input id="optJustify" type="checkbox" checked>
-        </label>
+        <div class="rule-row" data-switch-for="optStrip">
+          <span class="rule-label" id="lbl-optStrip">Strip running headers &amp; folios</span>
+          <button type="button" id="optStrip" role="switch" aria-checked="true" aria-labelledby="lbl-optStrip" class="au-switch">
+            <span class="au-switch-thumb"></span>
+          </button>
+        </div>
+        <div class="rule-row" data-switch-for="optDehyphen">
+          <span class="rule-label" id="lbl-optDehyphen">Repair line-end hyphens</span>
+          <button type="button" id="optDehyphen" role="switch" aria-checked="true" aria-labelledby="lbl-optDehyphen" class="au-switch">
+            <span class="au-switch-thumb"></span>
+          </button>
+        </div>
+        <div class="rule-row" data-switch-for="optHeadings">
+          <span class="rule-label" id="lbl-optHeadings">Detect chapter headings</span>
+          <button type="button" id="optHeadings" role="switch" aria-checked="true" aria-labelledby="lbl-optHeadings" class="au-switch">
+            <span class="au-switch-thumb"></span>
+          </button>
+        </div>
+        <div class="rule-row" data-switch-for="optJustify">
+          <span class="rule-label" id="lbl-optJustify">Justify book paragraphs</span>
+          <button type="button" id="optJustify" role="switch" aria-checked="true" aria-labelledby="lbl-optJustify" class="au-switch">
+            <span class="au-switch-thumb"></span>
+          </button>
+        </div>
       </section>
 
       <section class="insp-section">
@@ -1051,7 +1575,7 @@
             </tr>
             <tr>
               <td>Hyphens repaired</td>
-              <td id="statHyphens" class="audit-val-accent">0</td>
+              <td id="statHyphens" class="audit-val-sage">0</td>
             </tr>
           </tbody>
         </table>
@@ -1063,10 +1587,10 @@
         <section class="pane pane-left" aria-label="Source document and diff audit">
           <div class="pane-head">
             <span class="pane-head-title" id="sourcePaneTitle">Source text</span>
-            <span class="pane-head-meta" id="sourceInfo">1978 Scientific Monograph</span>
+            <span class="pane-head-meta" id="sourceInfo">1978 Monograph</span>
             <span class="diff-legend" aria-label="Diff legend">
-              <span class="legend-chip"><span class="legend-swatch" style="background:#a63429"></span>Stripped</span>
-              <span class="legend-chip"><span class="legend-swatch" style="background:#1b4332"></span>Repaired hyphen</span>
+              <span class="legend-chip"><span class="legend-swatch legend-swatch-rubric"></span>Stripped</span>
+              <span class="legend-chip"><span class="legend-swatch legend-swatch-sage"></span>Repaired hyphen</span>
             </span>
           </div>
           <textarea id="rawInput" spellcheck="false" aria-label="Raw PDF or OCR text"></textarea>
@@ -1075,7 +1599,7 @@
 
         <section class="pane pane-preview" aria-label="Restored edition preview">
           <div class="pane-head">
-            <span class="pane-head-title" id="previewLabel">Trade Book (6.0 × 9.0 in)</span>
+            <span class="pane-head-title" id="previewLabel">Trade Book 6×9"</span>
             <span class="pane-head-meta" id="pageCountLabel">1 folio</span>
           </div>
           <div class="preview-scroll" id="previewScroll"></div>
@@ -1107,7 +1631,7 @@
   <script>
     const SPECIMENS = {
       monograph: {
-        name: "1978 Scientific Monograph",
+        name: "1978 Monograph",
         title: "The Art of Readable Science",
         text: `ARCHIVAL MONOGRAPH SERIES, 1978
 CHAPTER 1
@@ -1149,7 +1673,7 @@ expensive optical recognition passes.
 - 144 -`
       },
       legal: {
-        name: "1964 Appellate Opinion",
+        name: "1964 Opinion",
         title: "Appellate Record — Opinion of the Court (1964)",
         text: `SUPREME COURT REPORTER, VOL. 376
 OPINION OF THE COURT
@@ -1176,7 +1700,7 @@ light, and annotate with confidence.
 - 257 -`
       },
       novel: {
-        name: "1922 Observatory Letters",
+        name: "1922 Observatory",
         title: "Letters from a Northern Observatory (1922)",
         text: `NORTHERN OBSERVATORY PRESS, 1922
 CHAPTER IV
@@ -1198,7 +1722,7 @@ hundred winters longer than memory.
 - 89 -`
       },
       french: {
-        name: "1984 French Bibliographic Essay",
+        name: "1984 Essay",
         title: "Cahiers d'Archivage & Typographie",
         text: `REVUE BIBLIOGRAPHIQUE, 1984
 CHAPITRE 1
@@ -1221,12 +1745,12 @@ serveur externe.
     };
 
     const PRESET_META = {
-      trade: { label: "Trade Book (6.0 × 9.0 in)", cssSize: "6in 9in", charsPerPage: 1650 },
-      remarkable: { label: "reMarkable / Boox (10.3 in)", cssSize: "157mm 209mm", charsPerPage: 1850 },
-      kindle: { label: "Kindle / Pocket (6.0 in)", cssSize: "90mm 122mm", charsPerPage: 900 },
-      a4: { label: "A4 Archival (210 × 297 mm)", cssSize: "A4", charsPerPage: 2200 },
-      legal: { label: "US Letter Legal (8.5 × 11 in)", cssSize: "letter", charsPerPage: 2250 },
-      large: { label: "Large Print (Accessible)", cssSize: "6.5in 9.5in", charsPerPage: 1100 }
+      trade: { label: "Trade Book 6×9\"", cssSize: "6in 9in", charsPerPage: 1650 },
+      remarkable: { label: "reMarkable 10.3\"", cssSize: "157mm 209mm", charsPerPage: 1850 },
+      kindle: { label: "Kindle 6\"", cssSize: "90mm 122mm", charsPerPage: 900 },
+      a4: { label: "A4 Archival", cssSize: "A4", charsPerPage: 2200 },
+      legal: { label: "US Letter Legal", cssSize: "letter", charsPerPage: 2250 },
+      large: { label: "Large Print", cssSize: "6.5in 9.5in", charsPerPage: 1100 }
     };
 
     let paperTheme = "white";
@@ -1234,6 +1758,296 @@ serveur externe.
     let pdfjsReady = null;
     let dragDepth = 0;
 
+    // ========================================================================
+    // Bespoke Aulenor Popover Menu Controller
+    // ========================================================================
+    const allAuSelects = [];
+
+    function closeAllAuSelects(except) {
+      for (const ctrl of allAuSelects) {
+        if (ctrl !== except) ctrl.close(false);
+      }
+    }
+
+    function createAuSelect(rootEl, onChange) {
+      const trigger = rootEl.querySelector(".au-select-trigger");
+      const labelEl = rootEl.querySelector(".au-select-label");
+      const menu = rootEl.querySelector(".au-select-menu");
+      const options = Array.from(rootEl.querySelectorAll(".au-select-option"));
+      let value = rootEl.dataset.value || (options[0] ? options[0].dataset.value : "");
+      let activeIndex = Math.max(0, options.findIndex(o => o.dataset.value === value));
+
+      function syncHighlight() {
+        options.forEach((opt, i) => {
+          opt.classList.toggle("is-active", i === activeIndex);
+        });
+      }
+
+      function setValue(nextVal, silent = false) {
+        const idx = options.findIndex(o => o.dataset.value === nextVal);
+        if (idx < 0) return;
+        const prev = value;
+        value = nextVal;
+        activeIndex = idx;
+        rootEl.dataset.value = value;
+        options.forEach((opt, i) => {
+          opt.setAttribute("aria-selected", i === idx ? "true" : "false");
+        });
+        const textSpan = options[idx].querySelector("span");
+        labelEl.textContent = textSpan ? textSpan.textContent : options[idx].textContent.trim();
+        syncHighlight();
+        if (!silent && prev !== value && typeof onChange === "function") {
+          onChange(value);
+        }
+      }
+
+      function open() {
+        closeAllAuSelects(api);
+        rootEl.classList.add("is-open");
+        trigger.setAttribute("aria-expanded", "true");
+        activeIndex = Math.max(0, options.findIndex(o => o.dataset.value === value));
+        syncHighlight();
+        menu.focus({ preventScroll: true });
+      }
+
+      function close(restoreFocus = false) {
+        if (!rootEl.classList.contains("is-open")) return;
+        rootEl.classList.remove("is-open");
+        trigger.setAttribute("aria-expanded", "false");
+        if (restoreFocus) trigger.focus({ preventScroll: true });
+      }
+
+      trigger.addEventListener("click", e => {
+        e.stopPropagation();
+        if (rootEl.classList.contains("is-open")) close(false);
+        else open();
+      });
+
+      trigger.addEventListener("keydown", e => {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+
+      options.forEach((opt, idx) => {
+        opt.addEventListener("mouseenter", () => {
+          activeIndex = idx;
+          syncHighlight();
+        });
+        opt.addEventListener("click", e => {
+          e.stopPropagation();
+          setValue(opt.dataset.value, false);
+          close(true);
+        });
+      });
+
+      menu.addEventListener("keydown", e => {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          activeIndex = (activeIndex + 1) % options.length;
+          syncHighlight();
+          options[activeIndex].scrollIntoView({ block: "nearest" });
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          activeIndex = (activeIndex - 1 + options.length) % options.length;
+          syncHighlight();
+          options[activeIndex].scrollIntoView({ block: "nearest" });
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          activeIndex = 0;
+          syncHighlight();
+        } else if (e.key === "End") {
+          e.preventDefault();
+          activeIndex = options.length - 1;
+          syncHighlight();
+        } else if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setValue(options[activeIndex].dataset.value, false);
+          close(true);
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          close(true);
+        } else if (e.key === "Tab") {
+          close(false);
+        }
+      });
+
+      const api = {
+        getValue: () => value,
+        setValue,
+        open,
+        close
+      };
+      allAuSelects.push(api);
+      setValue(value, true);
+      return api;
+    }
+
+    document.addEventListener("pointerdown", e => {
+      if (!e.target.closest(".au-select")) closeAllAuSelects(null);
+    });
+
+    // ========================================================================
+    // Bespoke Aulenor Hairline Scrubber + Stepper
+    // ========================================================================
+    function createAuScrubber(rootEl, onChange) {
+      const min = parseFloat(rootEl.dataset.min);
+      const max = parseFloat(rootEl.dataset.max);
+      const step = parseFloat(rootEl.dataset.step);
+      const format = rootEl.dataset.format || "pt";
+      const valEl = rootEl.querySelector(".au-stepper-val");
+      const trackHit = rootEl.querySelector(".au-track-hit");
+      const fillEl = rootEl.querySelector(".au-track-fill");
+      const thumbEl = rootEl.querySelector(".au-track-thumb");
+      const decBtn = rootEl.querySelector('[data-dir="-1"]');
+      const incBtn = rootEl.querySelector('[data-dir="1"]');
+      const decimals = (String(step).split(".")[1] || "").length;
+
+      let value = parseFloat(rootEl.dataset.value);
+
+      function formatValue(v) {
+        if (format === "pt") {
+          return `${Number(v.toFixed(1))} pt`;
+        }
+        return v.toFixed(2);
+      }
+
+      function snap(raw) {
+        const clamped = Math.min(max, Math.max(min, raw));
+        const stepped = min + Math.round((clamped - min) / step) * step;
+        return Number(Math.min(max, Math.max(min, stepped)).toFixed(decimals));
+      }
+
+      function paint() {
+        const pct = ((value - min) / (max - min)) * 100;
+        const formatted = formatValue(value);
+        fillEl.style.width = `${pct}%`;
+        thumbEl.style.left = `${pct}%`;
+        valEl.textContent = formatted;
+        rootEl.dataset.value = String(value);
+        trackHit.setAttribute("aria-valuenow", String(value));
+        trackHit.setAttribute("aria-valuetext", formatted);
+        decBtn.disabled = value <= min + 1e-6;
+        incBtn.disabled = value >= max - 1e-6;
+      }
+
+      function setValue(nextVal, silent = false) {
+        const snapped = snap(nextVal);
+        const changed = Math.abs(snapped - value) > 1e-6;
+        value = snapped;
+        paint();
+        if (!silent && changed && typeof onChange === "function") {
+          onChange(value);
+        }
+      }
+
+      function valueFromClientX(clientX) {
+        const rect = trackHit.getBoundingClientRect();
+        if (!rect.width) return value;
+        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+        return min + ratio * (max - min);
+      }
+
+      trackHit.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        trackHit.focus({ preventScroll: true });
+        trackHit.classList.add("is-dragging");
+        trackHit.setPointerCapture(e.pointerId);
+        setValue(valueFromClientX(e.clientX), false);
+      });
+
+      trackHit.addEventListener("pointermove", e => {
+        if (!trackHit.classList.contains("is-dragging")) return;
+        setValue(valueFromClientX(e.clientX), false);
+      });
+
+      function endDrag(e) {
+        if (!trackHit.classList.contains("is-dragging")) return;
+        trackHit.classList.remove("is-dragging");
+        try { trackHit.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      trackHit.addEventListener("pointerup", endDrag);
+      trackHit.addEventListener("pointercancel", endDrag);
+
+      trackHit.addEventListener("keydown", e => {
+        if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+          e.preventDefault();
+          setValue(value - step, false);
+        } else if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+          e.preventDefault();
+          setValue(value + step, false);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          setValue(min, false);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          setValue(max, false);
+        }
+      });
+
+      decBtn.addEventListener("click", () => setValue(value - step, false));
+      incBtn.addEventListener("click", () => setValue(value + step, false));
+
+      paint();
+      return {
+        getValue: () => value,
+        setValue
+      };
+    }
+
+    // ========================================================================
+    // Bespoke Aulenor Mechanical Toggle Switch Helpers
+    // ========================================================================
+    function isSwitchOn(id) {
+      const el = document.getElementById(id);
+      return Boolean(el && el.getAttribute("aria-checked") === "true");
+    }
+
+    function toggleSwitch(btn) {
+      const next = btn.getAttribute("aria-checked") !== "true";
+      btn.setAttribute("aria-checked", next ? "true" : "false");
+      render();
+    }
+
+    document.querySelectorAll(".rule-row").forEach(row => {
+      const btn = document.getElementById(row.dataset.switchFor);
+      if (!btn) return;
+      row.addEventListener("click", e => {
+        if (e.target.closest("button")) return;
+        toggleSwitch(btn);
+      });
+      btn.addEventListener("click", () => toggleSwitch(btn));
+    });
+
+    // ========================================================================
+    // Light / Dark Studio Theme Switch
+    // ========================================================================
+    function syncThemeButton() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const btn = document.getElementById("themeToggle");
+      if (btn) {
+        btn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+        btn.setAttribute("title", isDark ? "Switch to light theme" : "Switch to dark theme");
+      }
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      if (next === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      else document.documentElement.removeAttribute("data-theme");
+      try {
+        localStorage.setItem("retypeset-theme", next);
+        localStorage.setItem("aulenor-theme", next);
+      } catch (e) {}
+      syncThemeButton();
+    });
+    syncThemeButton();
+
+    // ========================================================================
+    // Notifications & Status
+    // ========================================================================
     function notify(msg, isWarn = false) {
       const el = document.getElementById("toast");
       el.textContent = msg;
@@ -1259,10 +2073,13 @@ serveur externe.
         .replace(/"/g, "&quot;");
     }
 
+    // ========================================================================
+    // Deterministic Reflow & Audit Engine
+    // ========================================================================
     function reflowText(raw) {
-      const optStrip = document.getElementById("optStrip").checked;
-      const optDehyphen = document.getElementById("optDehyphen").checked;
-      const optHeadings = document.getElementById("optHeadings").checked;
+      const optStrip = isSwitchOn("optStrip");
+      const optDehyphen = isSwitchOn("optDehyphen");
+      const optHeadings = isSwitchOn("optHeadings");
 
       const lines = raw.split(/\r?\n/).map(l => l.trim());
       const freq = new Map();
@@ -1445,9 +2262,9 @@ serveur externe.
         } else if (entry.hyphenStartLen || entry.hyphenEndLen) {
           rowClass += " is-hyphen";
           if (entry.repairedWord) {
-            tagHtml = `<span class="diff-tag diff-tag-accent">Joined: ${esc(entry.repairedWord)}</span>`;
+            tagHtml = `<span class="diff-tag diff-tag-sage">Joined: ${esc(entry.repairedWord)}</span>`;
           } else {
-            tagHtml = `<span class="diff-tag diff-tag-accent">Hyphen break</span>`;
+            tagHtml = `<span class="diff-tag diff-tag-sage">Hyphen break</span>`;
           }
         } else if (entry.type === "heading") {
           rowClass += " is-heading";
@@ -1458,17 +2275,33 @@ serveur externe.
       }).join("");
     }
 
+    // Instantiate bespoke controls
+    const sizeCtrl = createAuScrubber(document.getElementById("sizeScrubber"), () => render());
+    const leadCtrl = createAuScrubber(document.getElementById("leadScrubber"), () => render());
+
+    const specimenCtrl = createAuSelect(document.getElementById("specimenSelect"), val => {
+      loadSpecimen(val);
+    });
+
+    const presetCtrl = createAuSelect(document.getElementById("presetSelect"), val => {
+      if (val === "large") sizeCtrl.setValue(19.5, true);
+      else if (val === "kindle") sizeCtrl.setValue(14.5, true);
+      else sizeCtrl.setValue(16, true);
+      render();
+    });
+
+    const faceCtrl = createAuSelect(document.getElementById("faceSelect"), () => {
+      render();
+    });
+
     function render() {
       const raw = document.getElementById("rawInput").value;
       const title = document.getElementById("titleInput").value.trim() || "Untitled Edition";
-      const preset = document.getElementById("presetSelect").value;
-      const face = document.getElementById("faceSelect").value;
-      const sizePt = parseFloat(document.getElementById("sizeRange").value);
-      const lead = parseFloat(document.getElementById("leadRange").value);
-      const justify = document.getElementById("optJustify").checked;
-
-      document.getElementById("sizeVal").textContent = `${sizePt} pt`;
-      document.getElementById("leadVal").textContent = lead.toFixed(2);
+      const preset = presetCtrl.getValue();
+      const face = faceCtrl.getValue();
+      const sizePt = sizeCtrl.getValue();
+      const lead = leadCtrl.getValue();
+      const justify = isSwitchOn("optJustify");
 
       const meta = PRESET_META[preset] || PRESET_META.trade;
       document.getElementById("dynamicPageRule").textContent = `@page { size: ${meta.cssSize}; margin: 0.6in; }`;
@@ -1679,7 +2512,7 @@ serveur externe.
     function exportEpub() {
       const rawTitle = document.getElementById("titleInput").value.trim() || "Retypeset Edition";
       const title = esc(rawTitle);
-      const justify = document.getElementById("optJustify").checked;
+      const justify = isSwitchOn("optJustify");
       const { blocks } = reflowText(document.getElementById("rawInput").value);
       const headings = blocks.filter(b => b.kind === "h2");
       let hIdx = 0;
@@ -1695,7 +2528,7 @@ serveur externe.
         ? headings.map((h, i) => `<li><a href="content.xhtml#sec-${i + 1}">${esc(h.text)}</a></li>`).join("")
         : `<li><a href="content.xhtml">${title}</a></li>`;
 
-      const bookCss = `body{font-family:Georgia,serif;line-height:1.62;margin:1.25em;color:#111312;}h1{font-size:1.7em;line-height:1.18;margin:0 0 0.85em;}h2{font-size:1.24em;line-height:1.3;margin:1.5em 0 0.55em;}p{text-align:${justify ? "justify" : "left"};hyphens:${justify ? "auto" : "none"};margin:0 0 0.8em;}`;
+      const bookCss = `body{font-family:Georgia,serif;line-height:1.62;margin:1.25em;color:#12161d;}h1{font-size:1.7em;line-height:1.18;margin:0 0 0.85em;}h2{font-size:1.24em;line-height:1.3;margin:1.5em 0 0.55em;}p{text-align:${justify ? "justify" : "left"};hyphens:${justify ? "auto" : "none"};margin:0 0 0.8em;}`;
 
       const blob = buildStoredZip([
         { name: "mimetype", content: "application/epub+zip" },
@@ -1749,15 +2582,7 @@ serveur externe.
       render();
     }
 
-    document.getElementById("specimenSelect").addEventListener("change", e => loadSpecimen(e.target.value));
-    document.getElementById("presetSelect").addEventListener("change", e => {
-      if (e.target.value === "large") document.getElementById("sizeRange").value = "19.5";
-      else if (e.target.value === "kindle") document.getElementById("sizeRange").value = "14.5";
-      else document.getElementById("sizeRange").value = "16";
-      render();
-    });
-
-    ["rawInput", "titleInput", "faceSelect", "sizeRange", "leadRange", "optStrip", "optDehyphen", "optHeadings", "optJustify"].forEach(id => {
+    ["rawInput", "titleInput"].forEach(id => {
       document.getElementById(id).addEventListener("input", render);
       document.getElementById(id).addEventListener("change", render);
     });
@@ -1818,9 +2643,12 @@ serveur externe.
       } else if (mod && !e.shiftKey && !e.altKey && (e.key === "\\" || e.code === "Backslash")) {
         e.preventDefault();
         toggleInspector();
-      } else if (e.key === "Escape" && dropOverlay.classList.contains("active")) {
-        dragDepth = 0;
-        setDropOverlay(false);
+      } else if (e.key === "Escape") {
+        closeAllAuSelects(null);
+        if (dropOverlay.classList.contains("active")) {
+          dragDepth = 0;
+          setDropOverlay(false);
+        }
       }
     });
 

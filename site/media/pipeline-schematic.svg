@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 210" fill="none" role="img" aria-label="Retypeset deterministic four-stage restoration pipeline schematic">
+  <rect width="820" height="210" fill="#FFFFFF"/>
+  <!-- Connecting optical rails -->
+  <line x1="176" y1="92" x2="218" y2="92" stroke="#1B4332" stroke-width="1.5"/>
+  <path d="M213 87 L219 92 L213 97" stroke="#1B4332" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="382" y1="92" x2="424" y2="92" stroke="#1B4332" stroke-width="1.5"/>
+  <path d="M419 87 L425 92 L419 97" stroke="#1B4332" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="588" y1="92" x2="630" y2="92" stroke="#1B4332" stroke-width="1.5"/>
+  <path d="M625 87 L631 92 L625 97" stroke="#1B4332" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Stage 1: CoreImage -->
+  <g transform="translate(12, 24)">
+    <rect width="164" height="136" rx="6" fill="#F4F5F3" stroke="#E2E5E2"/>
+    <rect x="20" y="20" width="44" height="54" rx="2" fill="#E8DFC8" stroke="#A63429" stroke-width="1" transform="rotate(-3 42 47)"/>
+    <rect x="100" y="20" width="44" height="54" rx="2" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.2"/>
+    <path d="M72 47 H92 M88 43 L92 47 L88 51" stroke="#111312" stroke-width="1.3" stroke-linecap="round"/>
+    <text x="16" y="102" fill="#111312" font-family="DM Sans, sans-serif" font-size="13" font-weight="600">CoreImage</text>
+    <text x="16" y="119" fill="#626965" font-family="IBM Plex Mono, monospace" font-size="10">De-yellow &amp; flatten</text>
+  </g>
+
+  <!-- Stage 2: Apple Vision -->
+  <g transform="translate(218, 24)">
+    <rect width="164" height="136" rx="6" fill="#F4F5F3" stroke="#E2E5E2"/>
+    <rect x="24" y="20" width="52" height="54" rx="2" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.2"/>
+    <rect x="88" y="20" width="52" height="54" rx="2" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.2"/>
+    <path d="M32 32 H68 M32 42 H68 M32 52 H60" stroke="#1B4332" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M96 32 H132 M96 42 H132 M96 52 H122" stroke="#626965" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="50" y="69" text-anchor="middle" fill="#1B4332" font-family="IBM Plex Mono, monospace" font-size="9">COL 1</text>
+    <text x="114" y="69" text-anchor="middle" fill="#626965" font-family="IBM Plex Mono, monospace" font-size="9">COL 2</text>
+    <text x="16" y="102" fill="#111312" font-family="DM Sans, sans-serif" font-size="13" font-weight="600">Vision OCR</text>
+    <text x="16" y="119" fill="#626965" font-family="IBM Plex Mono, monospace" font-size="10">Two-column order</text>
+  </g>
+
+  <!-- Stage 3: Semantic Reflow -->
+  <g transform="translate(424, 24)">
+    <rect width="164" height="136" rx="6" fill="#F4F5F3" stroke="#E2E5E2"/>
+    <rect x="22" y="20" width="120" height="54" rx="2" fill="#FFFFFF" stroke="#E2E5E2"/>
+    <line x1="34" y1="31" x2="112" y2="31" stroke="#A63429" stroke-width="1.3" stroke-dasharray="2 2"/>
+    <line x1="32" y1="31" x2="116" y2="31" stroke="#A63429" stroke-width="1"/>
+    <line x1="34" y1="45" x2="130" y2="45" stroke="#1B4332" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="34" y1="57" x2="124" y2="57" stroke="#1B4332" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="16" y="102" fill="#111312" font-family="DM Sans, sans-serif" font-size="13" font-weight="600">Semantic Reflow</text>
+    <text x="16" y="119" fill="#626965" font-family="IBM Plex Mono, monospace" font-size="10">Headers &amp; hyphens</text>
+  </g>
+
+  <!-- Stage 4: CoreText & EPUB -->
+  <g transform="translate(630, 24)">
+    <rect width="178" height="136" rx="6" fill="#EDF4F0" stroke="#1B4332" stroke-width="1.2"/>
+    <rect x="24" y="20" width="52" height="54" rx="2" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.2"/>
+    <text x="50" y="51" text-anchor="middle" fill="#111312" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">PDF</text>
+    <rect x="92" y="20" width="60" height="54" rx="2" fill="#1B4332"/>
+    <text x="122" y="51" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">EPUB 3</text>
+    <text x="16" y="102" fill="#111312" font-family="DM Sans, sans-serif" font-size="13" font-weight="600">Vector Export</text>
+    <text x="16" y="119" fill="#1B4332" font-family="IBM Plex Mono, monospace" font-size="10">Atomic O_CREAT|O_EXCL</text>
+  </g>
+</svg>

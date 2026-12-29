@@ -1,15 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Changelog — Retypeset</title>
-  <meta name="description" content="Release notes for Retypeset on macOS and the local browser studio.">
+  <meta name="description" content="Release notes for Retypeset on macOS, iOS, iPadOS, and the local browser studio.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("retypeset-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17,7 +27,7 @@
   <header class="site-header">
     <div class="wrap nav-bar">
       <a class="brand" href="/">
-        <img class="brand-mark" src="/favicon.svg" alt="" width="26" height="26">
+        <img class="brand-mark" src="/favicon.svg" alt="" width="28" height="28">
         <span>Retypeset</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -28,6 +38,16 @@
         <a href="/blog/introducing-retypeset-1-0.html">Essay</a>
       </nav>
       <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <span class="theme-toggle-label" id="themeToggleLabel">Dark</span>
+        </button>
         <a class="btn btn-primary" href="/app.html">Open Browser Studio</a>
       </div>
     </div>
@@ -40,10 +60,11 @@
     <h2>Version 1.1 — Diff Audit, Full-Window Drop, and Studio Redesign</h2>
     <p>Released December 29, 2026. Available now in the <a href="/app.html">local browser studio</a>.</p>
     <ul>
-      <li><strong>Interactive Diff Audit mode:</strong> Inspect every stripped running header and standalone folio in rubricated strikethrough, alongside every repaired line-end hyphen highlighted in forest green, before exporting a finished edition.</li>
+      <li><strong>Interactive Diff Audit mode:</strong> Inspect every stripped running header and standalone folio in rubricated strikethrough, alongside every repaired line-end hyphen highlighted in sage green, before exporting a finished edition.</li>
+      <li><strong>Aulenor Archival Reading Room studio controls:</strong> Replaced every native browser form widget with custom keyboard-accessible popover menus, hairline pointer-draggable scrubbers with tabular steppers, mechanical hairline switches, single-row paper stock swatches, and full Light/Dark studio theme switching.</li>
       <li><strong>Native iOS &amp; iPadOS target (<code>RetypesetMobile</code>):</strong> Added a SwiftUI iOS 17+ and iPadOS 17+ target sharing 100% of <code>RetypesetCore</code> (<code>PDFKit</code>, <code>CoreImage</code>, Apple <code>Vision</code> OCR, <code>CoreText</code> vector PDF, and pure-Swift <code>EPUB 3.0</code>) with adaptive split-view layout, built-in 1978 Sample Scan, and native <code>ShareLink</code> / file export.</li>
       <li><strong>Full-window local file drop:</strong> Drag any digital <code>.pdf</code>, <code>.txt</code>, or <code>.md</code> file onto the studio window for multi-page in-browser text extraction with zero uploads and clear inline status reporting.</li>
-      <li><strong>Split, Diff Audit, and Reading Spread views:</strong> Switch cleanly between editing raw extracted text, auditing structural repairs line by line, and reading paginated folios across four paper stocks (Pure White, Archival Stone, E-Ink Matte, and Night Study).</li>
+      <li><strong>Split, Diff Audit, and Spread views:</strong> Switch cleanly between editing raw extracted text, auditing structural repairs line by line, and reading paginated folios across four paper stocks (White, Paper, E-Ink, and Night).</li>
       <li><strong>Desktop-style keyboard shortcuts:</strong> Press <code>⌘E</code> (or <code>Ctrl+E</code>) to build and download an EPUB 3.0 package, and <code>⌘\</code> (or <code>Ctrl+\</code>) to collapse or reveal the left Edition Inspector.</li>
       <li><strong>Styled EPUB 3.0 and trim-exact Print PDF:</strong> Pure-JavaScript IEEE CRC-32 EPUB 3.0 packaging with an embedded stylesheet and chapter table of contents, Markdown export, and dynamic <code>@page</code> trim rules matching all six edition presets.</li>
     </ul>
@@ -69,5 +90,28 @@
       </nav>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var label = document.getElementById("themeToggleLabel");
+      if (!btn) return;
+      function apply(theme, persist) {
+        document.documentElement.setAttribute("data-theme", theme);
+        var isDark = theme === "dark";
+        btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+        btn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+        if (label) label.textContent = isDark ? "Light" : "Dark";
+        if (persist) {
+          try { localStorage.setItem("retypeset-theme", theme); } catch (e) {}
+        }
+      }
+      apply(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
+      btn.addEventListener("click", function () {
+        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        apply(next, true);
+      });
+    })();
+  </script>
 </body>
 </html>

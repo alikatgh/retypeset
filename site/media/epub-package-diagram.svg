@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" fill="none" role="img" aria-label="Pure-Swift standards-compliant EPUB 3.0 archive layout">
+  <rect width="640" height="190" rx="6" fill="#F4F5F3" stroke="#E2E5E2"/>
+  <text x="24" y="34" fill="#111312" font-family="DM Sans, sans-serif" font-size="13.5" font-weight="600">Pure-Swift EPUB 3.0 Package (IEEE CRC-32 · Zero External Zip Binary)</text>
+
+  <!-- Stored mimetype block -->
+  <g transform="translate(24, 54)">
+    <rect width="142" height="106" rx="5" fill="#1B4332"/>
+    <text x="14" y="28" fill="#EDF4F0" font-family="IBM Plex Mono, monospace" font-size="10">OFFSET 0 · STORED</text>
+    <text x="14" y="54" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">mimetype</text>
+    <text x="14" y="76" fill="#C7DDD1" font-family="IBM Plex Mono, monospace" font-size="9.5">application/</text>
+    <text x="14" y="90" fill="#C7DDD1" font-family="IBM Plex Mono, monospace" font-size="9.5">epub+zip</text>
+  </g>
+
+  <line x1="166" y1="107" x2="192" y2="107" stroke="#1B4332" stroke-width="1.4"/>
+
+  <!-- META-INF -->
+  <g transform="translate(192, 54)">
+    <rect width="176" height="106" rx="5" fill="#FFFFFF" stroke="#C8CEC9"/>
+    <text x="14" y="28" fill="#626965" font-family="IBM Plex Mono, monospace" font-size="10">META-INF/</text>
+    <text x="14" y="54" fill="#111312" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">container.xml</text>
+    <text x="14" y="78" fill="#626965" font-family="DM Sans, sans-serif" font-size="11">Points Apple Books, Kindle,</text>
+    <text x="14" y="93" fill="#626965" font-family="DM Sans, sans-serif" font-size="11">and Kobo to OEBPS/opf.</text>
+  </g>
+
+  <line x1="368" y1="107" x2="394" y2="107" stroke="#1B4332" stroke-width="1.4"/>
+
+  <!-- OEBPS -->
+  <g transform="translate(394, 54)">
+    <rect width="222" height="106" rx="5" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.2"/>
+    <text x="14" y="28" fill="#1B4332" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">OEBPS/ EDITION PAYLOAD</text>
+    <text x="14" y="50" fill="#111312" font-family="IBM Plex Mono, monospace" font-size="11">content.opf   (Dublin Core)</text>
+    <text x="14" y="68" fill="#111312" font-family="IBM Plex Mono, monospace" font-size="11">nav.xhtml     (Chapter TOC)</text>
+    <text x="14" y="86" fill="#111312" font-family="IBM Plex Mono, monospace" font-size="11">book.css + content.xhtml</text>
+  </g>
+</svg>
