@@ -1,0 +1,26 @@
+Retypeset — Dual License (AGPL-3.0-or-later / Aulenor LLC Commercial License)
+Copyright (c) 2026 Aulenor LLC. All rights reserved.
+
+Retypeset is clean-room authored solely by Aulenor LLC using native Apple system
+frameworks (PDFKit, CoreImage, Vision, CoreText, SwiftUI) and original Swift/JS
+implementations with zero third-party AGPL dependencies.
+
+1. Open-Source License (GNU AGPL v3.0 or later)
+This source repository is made available under the GNU Affero General Public
+License, version 3.0 or (at your option) any later version:
+https://www.gnu.org/licenses/agpl-3.0.en.html
+
+You may inspect, build from source, modify, and redistribute this software under
+the terms of the GNU AGPL-3.0-or-later, including full source availability for
+networked deployments.
+
+2. Commercial & Mac App Store License
+Because Aulenor LLC holds 100% of the copyright in Retypeset, official signed
+binaries distributed via the Apple Mac App Store ($59 one-time) and commercial
+web services on https://retypeset.aulenor.com are distributed under a separate
+Aulenor LLC Commercial License. Purchasing Retypeset on the Mac App Store or
+using paid web editions funds ongoing development and does not carry AGPL
+copyleft obligations for end users.
+
+For commercial or institutional site licensing inquiries:
+https://retypeset.aulenor.com
