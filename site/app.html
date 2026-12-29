@@ -3,80 +3,540 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Retypeset Browser Studio — Clean &amp; Reflow into Book PDF / EPUB 3.0</title>
+  <title>Retypeset Studio — Local Browser PDF &amp; EPUB 3.0 Edition Typesetter</title>
+  <meta name="description" content="Drop a local PDF, TXT, or Markdown file in your browser to strip running headers, repair broken hyphens, preview six archival book trim sizes, and export EPUB 3.0, Markdown, or print-ready book PDF.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#FAF9F6; --surface:#FFFFFF; --alt:#F2F5F4; --ink:#141C1B; --muted:#52615F; --accent:#0F766E; --border:#DDE5E3; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--ink); display:flex; flex-direction:column; height:100vh; }
-    header { display:flex; align-items:center; justify-content:space-between; padding:10px 18px; background:var(--surface); border-bottom:1px solid var(--border); gap:12px; flex-wrap:wrap; }
-    .brand { font-family:"Iowan Old Style",Georgia,serif; font-weight:700; font-size:17px; color:var(--ink); text-decoration:none; }
-    .controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-    select, input[type=text] { border:1px solid var(--border); background:var(--bg); border-radius:6px; padding:6px 10px; font-size:12.5px; color:var(--ink); }
-    button { border:1px solid var(--border); background:var(--surface); color:var(--ink); border-radius:6px; padding:6px 12px; font-size:12.5px; font-weight:600; cursor:pointer; }
-    button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
-    main { display:grid; grid-template-columns:1fr 1fr; flex:1; min-height:0; }
-    .pane { display:flex; flex-direction:column; min-height:0; border-right:1px solid var(--border); }
-    .pane:last-child { border-right:none; }
-    .pane-head { padding:8px 14px; font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); background:var(--alt); border-bottom:1px solid var(--border); display:flex; justify-content:space-between; }
-    textarea { flex:1; border:none; padding:18px; font-family:ui-monospace,Menlo,monospace; font-size:12.5px; line-height:1.55; background:#F7F3E7; color:#3E392E; resize:none; outline:none; }
-    .preview-wrap { flex:1; overflow-y:auto; padding:28px; background:#E7ECEA; display:flex; justify-content:center; }
-    .book-sheet { background:#FFFFFF; color:#141C1B; box-shadow:0 8px 28px rgba(0,0,0,0.08); padding:48px 52px; width:100%; max-width:580px; min-height:680px; font-family:"Iowan Old Style",Georgia,serif; line-height:1.58; }
-    .book-sheet.sans { font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif; }
-    .book-sheet.large { font-size:19px; line-height:1.68; }
-    .book-sheet.kindle { max-width:390px; padding:28px 30px; font-size:14.5px; }
-    .book-sheet h1 { font-size:1.65em; margin:0 0 8px; line-height:1.2; }
-    .book-sheet h2 { font-size:1.25em; margin:24px 0 8px; }
-    .book-sheet p { margin:0 0 11px; text-align:justify; }
-    .stats { padding:6px 16px; font-size:12px; color:var(--muted); background:var(--surface); border-top:1px solid var(--border); display:flex; justify-content:space-between; }
-    @media print {
-      header, .pane:first-child, .pane-head, .stats { display:none !important; }
-      main { display:block; }
-      .preview-wrap { padding:0; background:#fff; }
-      .book-sheet { box-shadow:none; max-width:none; padding:0.75in; }
+    :root {
+      --paper: #f5f2eb;
+      --sheet: #fffdf9;
+      --linen: #ece7dc;
+      --desk: #e3ddd0;
+      --ink: #161412;
+      --ink-soft: #3a352f;
+      --muted: #5c554c;
+      --rule: #d8d0c1;
+      --rule-strong: #bfb6a3;
+      --rubric: #9e2a2b;
+      --rubric-hover: #7c1e1f;
+      --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @media (max-width:800px) { main { grid-template-columns:1fr; } }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--paper);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; border-radius: 3px; }
+
+    /* Top Atelier Bar */
+    .topbar {
+      height: 56px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 0 18px;
+      background: var(--sheet);
+      border-bottom: 1px solid var(--rule);
+      z-index: 30;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-link {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--ink); text-decoration: none;
+      font-family: var(--font-serif); font-size: 19px; font-weight: 600;
+      flex-shrink: 0;
+    }
+    .title-edit {
+      border: 1px solid transparent;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      padding: 5px 9px;
+      border-radius: 5px;
+      width: 240px;
+      max-width: 32vw;
+    }
+    .title-edit:hover { border-color: var(--rule); background: var(--paper); }
+    .title-edit:focus { border-color: var(--rubric); background: var(--sheet); outline: none; }
+
+    .view-switch {
+      display: inline-flex;
+      background: var(--linen);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    .view-btn[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 6px;
+      font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
+      border: 1px solid var(--rule-strong);
+      background: var(--sheet); color: var(--ink);
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease);
+    }
+    .btn:hover { background: var(--linen); }
+    .btn:active { transform: translateY(1px); }
+    .btn-rubric { background: var(--rubric); border-color: var(--rubric); color: #ffffff; }
+    .btn-rubric:hover { background: var(--rubric-hover); border-color: var(--rubric-hover); }
+
+    /* Workspace Layout */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 272px minmax(0, 1fr);
+    }
+    .workspace.inspector-hidden { grid-template-columns: 0px minmax(0, 1fr); }
+
+    /* Left Inspector */
+    .inspector {
+      background: var(--sheet);
+      border-right: 1px solid var(--rule);
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .workspace.inspector-hidden .inspector { display: none; }
+
+    .insp-group { display: flex; flex-direction: column; gap: 8px; }
+    .insp-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--rule-strong);
+      border-radius: 8px;
+      background: var(--paper);
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--rubric);
+      background: #f6ebe9;
+    }
+    .dropzone strong { display: block; font-size: 13px; color: var(--ink); margin-bottom: 3px; }
+    .dropzone span { font-size: 11.5px; color: var(--muted); }
+
+    select.ctrl, input[type="range"].ctrl {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    select.ctrl {
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      border-radius: 6px;
+      padding: 7px 9px;
+    }
+
+    .theme-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .theme-pill {
+      border: 1px solid var(--rule-strong);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 6px;
+      background: var(--paper); color: var(--ink);
+    }
+    .theme-pill[aria-pressed="true"] { border-color: var(--rubric); box-shadow: inset 0 0 0 1px var(--rubric); }
+    .swatch { width: 12px; height: 12px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.2); flex-shrink: 0; }
+
+    .range-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-soft); }
+    .range-val { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 12.5px; color: var(--ink-soft); cursor: pointer;
+    }
+    .toggle-row input { accent-color: var(--rubric); width: 15px; height: 15px; }
+
+    .audit-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 7px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 8px;
+    }
+    .audit-stat strong { display: block; font-family: var(--font-mono); font-size: 16px; color: var(--ink); }
+    .audit-stat span { font-size: 11px; color: var(--muted); }
+
+    /* Center Stage */
+    .stage {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--desk);
+    }
+
+    .stage-body {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .stage-body.mode-book { grid-template-columns: 1fr; }
+    .stage-body.mode-book .pane-source { display: none; }
+
+    .pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+    }
+    .pane-source { border-right: 1px solid var(--rule-strong); background: #efe8d8; }
+    .pane-head {
+      height: 36px;
+      flex-shrink: 0;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--linen);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    textarea#rawInput {
+      flex: 1;
+      width: 100%;
+      border: none;
+      resize: none;
+      outline: none;
+      padding: 22px 24px;
+      background: #efe7d5;
+      color: #463d2d;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.62;
+    }
+
+    .preview-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 32px 28px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .book-page {
+      width: 100%;
+      max-width: 600px;
+      min-height: 760px;
+      background: #fffdf9;
+      color: #161412;
+      padding: 56px 60px 48px;
+      box-shadow: 0 22px 54px -26px rgba(22, 20, 18, 0.34), 0 1px 4px rgba(22, 20, 18, 0.08);
+      border: 1px solid rgba(22, 20, 18, 0.09);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: max-width 220ms var(--ease), background-color 220ms var(--ease), color 220ms var(--ease);
+    }
+
+    .book-page.preset-remarkable { max-width: 640px; padding: 52px 74px 48px 56px; }
+    .book-page.preset-kindle { max-width: 400px; min-height: 540px; padding: 32px 32px 28px; }
+    .book-page.preset-a4 { max-width: 700px; padding: 58px 66px 52px; }
+    .book-page.preset-legal { max-width: 680px; padding: 56px 68px 50px; }
+    .book-page.preset-large { max-width: 640px; padding: 48px 52px 44px; }
+
+    .book-page.paper-white { background: #ffffff; color: #111111; }
+    .book-page.paper-eink { background: #f1f0ea; color: #1c1b18; }
+    .book-page.paper-night { background: #191817; color: #e8e4dc; border-color: #2c2926; }
+    .book-page.paper-night .page-running, .book-page.paper-night .page-folio { color: #8c867c; border-color: #2f2c28; }
+
+    .book-page.face-newsreader { font-family: var(--font-serif); }
+    .book-page.face-classic { font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+    .book-page.face-sans { font-family: var(--font-sans); }
+    .book-page.face-mono { font-family: var(--font-mono); }
+
+    .page-running {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .page-content { flex: 1; }
+    .page-content h1 {
+      font-size: 1.75em;
+      line-height: 1.15;
+      margin: 0 0 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .page-content h2 {
+      font-size: 1.24em;
+      line-height: 1.28;
+      margin: 22px 0 10px;
+      font-weight: 600;
+    }
+    .page-content p { margin: 0 0 0.78em; }
+    .page-content.justified p { text-align: justify; hyphens: auto; }
+
+    .page-folio {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      padding-top: 14px;
+      margin-top: 24px;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* Status Footer */
+    .statusbar {
+      height: 32px;
+      flex-shrink: 0;
+      background: var(--sheet);
+      border-top: 1px solid var(--rule);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      gap: 12px;
+    }
+    .statusbar a { color: var(--rubric); text-decoration: none; font-weight: 600; }
+    .statusbar a:hover { text-decoration: underline; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 44px;
+      right: 20px;
+      background: var(--ink);
+      color: var(--sheet);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.24);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+      .inspector { max-height: 280px; border-right: none; border-bottom: 1px solid var(--rule); }
+      .stage-body { grid-template-columns: 1fr; }
+      .pane-source { max-height: 220px; border-right: none; border-bottom: 1px solid var(--rule-strong); }
+    }
+
+    @media print {
+      .topbar, .inspector, .pane-source, .pane-head, .statusbar, .toast { display: none !important; }
+      body, html, .workspace, .stage, .stage-body, .preview-scroll {
+        display: block !important; height: auto !important; overflow: visible !important;
+        background: #ffffff !important; padding: 0 !important;
+      }
+      .book-page {
+        box-shadow: none !important; border: none !important;
+        max-width: none !important; min-height: 0 !important;
+        margin: 0 !important; padding: 0.6in !important;
+        page-break-after: always;
+      }
+      .book-page:last-child { page-break-after: auto; }
+    }
   </style>
+  <style id="dynamicPageRule"></style>
 </head>
 <body>
-  <header>
-    <a class="brand" href="index.html">← Retypeset Studio</a>
-    <div class="controls">
-      <input id="titleInput" type="text" value="The Art of Readable Science" placeholder="Book Title">
-      <select id="presetSelect">
-        <option value="trade">Trade Book (6×9 in)</option>
-        <option value="remarkable">reMarkable / Boox 10.3"</option>
-        <option value="kindle">Kindle / Pocket 6"</option>
-        <option value="sans">Clean Sans Brief</option>
-        <option value="large">Large Print (Accessible)</option>
-      </select>
-      <button onclick="loadSample()">Load 1978 Sample</button>
-      <button onclick="window.print()">Print / Save PDF</button>
-      <button class="primary" onclick="downloadEPUB()">Download EPUB 3.0</button>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn" id="toggleInspector" type="button" title="Toggle Edition Inspector" aria-label="Toggle Inspector">Inspector</button>
+      <a class="brand-link" href="/">
+        <img src="/favicon.svg" alt="Retypeset" width="24" height="24">
+        <span>Retypeset</span>
+      </a>
+      <input id="titleInput" class="title-edit" type="text" value="The Art of Readable Science" aria-label="Edition title">
+    </div>
+
+    <div class="view-switch" role="group" aria-label="Preview layout">
+      <button class="view-btn" id="viewSplit" aria-pressed="true" type="button">Split</button>
+      <button class="view-btn" id="viewBook" aria-pressed="false" type="button">Book Spread</button>
+    </div>
+
+    <div class="topbar-right">
+      <button class="btn" id="exportMdBtn" type="button">Markdown</button>
+      <button class="btn" id="printPdfBtn" type="button">Print PDF</button>
+      <button class="btn btn-rubric" id="exportEpubBtn" type="button">Export EPUB 3.0</button>
     </div>
   </header>
 
-  <main>
-    <div class="pane">
-      <div class="pane-head"><span>Raw Messy OCR / PDF Text (Before)</span><span>Paste any broken PDF text</span></div>
-      <textarea id="rawInput"></textarea>
-    </div>
-    <div class="pane">
-      <div class="pane-head"><span>Retypeset Clean Edition (After)</span><span id="metaBadge">Ready</span></div>
-      <div class="preview-wrap">
-        <article id="bookSheet" class="book-sheet"></article>
+  <div class="workspace" id="workspace">
+    <aside class="inspector" aria-label="Edition settings">
+      <div class="insp-group">
+        <span class="insp-label">1. Source Document</span>
+        <label class="dropzone" id="dropzone">
+          <strong id="dropLabel">Drop .PDF, .TXT, or .MD</strong>
+          <span>100% local in browser · Zero uploads</span>
+          <input id="fileInput" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown" hidden>
+        </label>
+        <select id="specimenSelect" class="ctrl" aria-label="Load sample specimen">
+          <option value="monograph">Specimen: 1978 Scientific Monograph</option>
+          <option value="legal">Specimen: 1964 Appellate Opinion</option>
+          <option value="novel">Specimen: 1922 Public Domain Novel</option>
+          <option value="french">Specimen: Archival Multilingual Essay</option>
+        </select>
       </div>
-    </div>
-  </main>
 
-  <div class="stats">
-    <span id="auditText">100% local in-browser reflow · Zero uploads</span>
-    <span>Need Apple Vision OCR on scanned image PDFs? <a href="index.html#pricing" style="color:var(--accent);font-weight:600;">Get Retypeset for macOS ($59)</a></span>
+      <div class="insp-group">
+        <span class="insp-label">2. Edition Trim Preset</span>
+        <select id="presetSelect" class="ctrl" aria-label="Trim preset">
+          <option value="trade">Trade Book (6.0 × 9.0 in)</option>
+          <option value="remarkable">reMarkable / Boox (10.3")</option>
+          <option value="kindle">Kindle / Pocket (6.0")</option>
+          <option value="a4">A4 Archival (210 × 297 mm)</option>
+          <option value="legal">US Letter Legal (8.5 × 11 in)</option>
+          <option value="large">Large Print (Accessible)</option>
+        </select>
+      </div>
+
+      <div class="insp-group">
+        <span class="insp-label">3. Typeface &amp; Paper</span>
+        <select id="faceSelect" class="ctrl" aria-label="Typeface">
+          <option value="newsreader">Newsreader (Editorial Serif)</option>
+          <option value="classic">Iowan / Georgia (Book Serif)</option>
+          <option value="sans">IBM Plex Sans (Clean Brief)</option>
+          <option value="mono">IBM Plex Mono (Technical)</option>
+        </select>
+        <div class="theme-pills" role="group" aria-label="Paper stock">
+          <button class="theme-pill" data-paper="cotton" aria-pressed="true" type="button"><span class="swatch" style="background:#fffdf9"></span>Cotton</button>
+          <button class="theme-pill" data-paper="white" aria-pressed="false" type="button"><span class="swatch" style="background:#ffffff"></span>White</button>
+          <button class="theme-pill" data-paper="eink" aria-pressed="false" type="button"><span class="swatch" style="background:#f1f0ea"></span>E-Ink</button>
+          <button class="theme-pill" data-paper="night" aria-pressed="false" type="button"><span class="swatch" style="background:#191817"></span>Night</button>
+        </div>
+      </div>
+
+      <div class="insp-group">
+        <div class="range-row"><span>Font size</span><span class="range-val" id="sizeVal">16 pt</span></div>
+        <input id="sizeRange" class="ctrl" type="range" min="12" max="22" step="0.5" value="16">
+        <div class="range-row"><span>Line leading</span><span class="range-val" id="leadVal">1.62</span></div>
+        <input id="leadRange" class="ctrl" type="range" min="1.35" max="1.95" step="0.03" value="1.62">
+      </div>
+
+      <div class="insp-group">
+        <span class="insp-label">4. Restoration Rules</span>
+        <label class="toggle-row"><span>Strip headers &amp; folios</span><input id="optStrip" type="checkbox" checked></label>
+        <label class="toggle-row"><span>Repair line hyphens</span><input id="optDehyphen" type="checkbox" checked></label>
+        <label class="toggle-row"><span>Detect chapter headings</span><input id="optHeadings" type="checkbox" checked></label>
+        <label class="toggle-row"><span>Justify book paragraphs</span><input id="optJustify" type="checkbox" checked></label>
+      </div>
+
+      <div class="insp-group">
+        <span class="insp-label">Quality Audit</span>
+        <div class="audit-card">
+          <div class="audit-stat"><strong id="statPages">1</strong><span>Restored pages</span></div>
+          <div class="audit-stat"><strong id="statWords">0</strong><span>Clean words</span></div>
+          <div class="audit-stat"><strong id="statHeaders">0</strong><span>Headers stripped</span></div>
+          <div class="audit-stat"><strong id="statHyphens">0</strong><span>Hyphens joined</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <div class="stage-body" id="stageBody">
+        <section class="pane pane-source" aria-label="Original raw text">
+          <div class="pane-head">
+            <span>BEFORE · RAW OCR / EXTRACTED PDF TEXT</span>
+            <span id="sourceInfo">Specimen loaded</span>
+          </div>
+          <textarea id="rawInput" spellcheck="false" aria-label="Raw PDF or OCR text"></textarea>
+        </section>
+
+        <section class="pane" aria-label="Restored book preview">
+          <div class="pane-head">
+            <span id="previewLabel">AFTER · TRADE BOOK (6.0 × 9.0 IN)</span>
+            <span id="pageCountLabel">1 folio</span>
+          </div>
+          <div class="preview-scroll" id="previewScroll"></div>
+        </section>
+      </div>
+    </main>
   </div>
 
+  <footer class="statusbar">
+    <span id="statusLeft">100% local in browser · Zero bytes uploaded</span>
+    <span>Image-only scanned PDF? <a href="/#pricing">Get Apple Vision OCR on macOS ($59 one-time)</a></span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    const SAMPLE = `ARCHIVAL MONOGRAPH SERIES · 1978
+    const SPECIMENS = {
+      monograph: {
+        title: "The Art of Readable Science",
+        text: `ARCHIVAL MONOGRAPH SERIES · 1978
 CHAPTER 1
-The Art of Readable Science
+The Typography of Durable Knowledge
 
 For decades, foundational mono-
 graphs, legal opinions, and classic
@@ -88,72 +548,302 @@ screens and e-ink tablets.
 
 ARCHIVAL MONOGRAPH SERIES · 1978
 Retypeset strips repeated running
-headers and page numbers, repairs
-broken line-end hy-
-phenation, and produces crisp vector
-PDFs and EPUB 3.0 editions sized for
-Kindle, reMarkable, Boox, and print.
+headers and standalone page numbers,
+repairs broken line-end hy-
+phenation, detects chapter openings,
+and produces crisp vector PDFs and
+EPUB 3.0 editions sized for Kindle,
+reMarkable, Boox, and print.
 - 142 -
 
 ARCHIVAL MONOGRAPH SERIES · 1978
 SECTION 2 · WHY LOCAL-FIRST MATTERS
 Every source document stays strictly
 on your device. No mandatory cloud
-accounts, no subscriptions, and zero
-overwrite risk.
-- 143 -`;
+accounts, no monthly subscription
+hostage-taking, and zero risk of
+overwriting your archival originals.
+- 143 -
+
+ARCHIVAL MONOGRAPH SERIES · 1978
+When you switch from a 6x9 trade book
+to a 10.3-inch reMarkable spread or a
+6-inch Kindle EPUB, the document re-
+flows immediately without repeating
+expensive optical recognition passes.
+- 144 -`
+      },
+      legal: {
+        title: "Appellate Record · Opinion of the Court (1964)",
+        text: `SUPREME COURT REPORTER · VOL. 376
+OPINION OF THE COURT
+
+We are required in this case to de-
+termine for the first time the extent
+to which the constitutional protec-
+tions for speech and press limit a
+State's power to award damages in a
+libel action brought by a public of-
+ficial against critics of his official
+conduct.
+- 256 -
+
+SUPREME COURT REPORTER · VOL. 376
+SECTION I · PROCEDURAL POSTURE
+Scanned appellate reporters routinely
+arrive as unsearchable image layers
+marred by dark gutter shadows and
+broken citation lines. Restoring them
+into clean single-column searchable
+prose allows counsel to quote, high-
+light, and annotate with confidence.
+- 257 -`
+      },
+      novel: {
+        title: "Letters from a Northern Observatory (1922)",
+        text: `NORTHERN OBSERVATORY PRESS · 1922
+CHAPTER IV
+The Winter Meridian
+
+By late November the harbour froze
+solid past the outer beacon, and the
+brass transit instrument required
+nearly an hour of careful accli-
+mation before the glass stopped
+fogging in the cold air.
+- 88 -
+
+NORTHERN OBSERVATORY PRESS · 1922
+Every evening we entered the sidereal
+clock corrections by lamp-light, know-
+ing that a clear notebook survives a
+hundred winters longer than memory.
+- 89 -`
+      },
+      french: {
+        title: "Cahiers d'Archivage & Typographie",
+        text: `REVUE BIBLIOGRAPHIQUE · 1984
+CHAPITRE 1
+Conservation Numérique des Textes
+
+Les ouvrages anciens numérisés souf-
+frent souvent de marges sombres, de
+colonnes désordonnées et de coupures
+de mots en fin de ligne qui brisent
+la lecture sur liseuse.
+- 19 -
+
+REVUE BIBLIOGRAPHIQUE · 1984
+Retypeset restaure une mise en page
+nette, fidèle au texte original, sans
+jamais envoyer vos documents vers un
+serveur externe.
+- 20 -`
+      }
+    };
+
+    const PRESET_META = {
+      trade: { label: 'TRADE BOOK (6.0 × 9.0 IN)', cssSize: '6in 9in', charsPerPage: 1650 },
+      remarkable: { label: 'REMARKABLE / BOOX (10.3")', cssSize: '157mm 209mm', charsPerPage: 1850 },
+      kindle: { label: 'KINDLE / POCKET (6.0")', cssSize: '90mm 122mm', charsPerPage: 900 },
+      a4: { label: 'A4 ARCHIVAL (210 × 297 MM)', cssSize: 'A4', charsPerPage: 2200 },
+      legal: { label: 'US LETTER LEGAL (8.5 × 11 IN)', cssSize: 'letter', charsPerPage: 2250 },
+      large: { label: 'LARGE PRINT (ACCESSIBLE)', cssSize: '6.5in 9.5in', charsPerPage: 1100 }
+    };
+
+    let paperTheme = "cotton";
+    let pdfjsReady = null;
+
+    function notify(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(notify._t);
+      notify._t = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function esc(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
 
     function reflowText(raw) {
+      const optStrip = document.getElementById("optStrip").checked;
+      const optDehyphen = document.getElementById("optDehyphen").checked;
+      const optHeadings = document.getElementById("optHeadings").checked;
+
       const lines = raw.split(/\r?\n/).map(l => l.trim());
       const freq = new Map();
       for (const l of lines) {
-        if (!l || l.length > 75) continue;
+        if (!l || l.length > 78) continue;
         const norm = l.toLowerCase().replace(/\d+/g, "").replace(/[\s\-–—|·•]+/g, " ").trim();
         if (norm) freq.set(norm, (freq.get(norm) || 0) + 1);
       }
+
       let stripped = 0, dehyph = 0;
       const blocks = [];
       let buf = "";
+
       const flush = () => {
         const clean = buf.replace(/\s+/g, " ").trim();
         buf = "";
         if (!clean) return;
-        const isHeading = /^(chapter |section |part )/i.test(clean) || (clean.length <= 60 && clean === clean.toUpperCase() && /[A-Z]{3}/.test(clean));
+        const isHeading = optHeadings && (
+          /^(chapter |chapitre |section |part |opinion of |appendix )/i.test(clean) ||
+          (clean.length <= 64 && clean === clean.toUpperCase() && /[A-Z]{3}/.test(clean))
+        );
         blocks.push({ kind: isHeading ? "h2" : "p", text: clean });
       };
+
       for (const l of lines) {
         if (!l) { flush(); continue; }
-        const strippedNum = l.replace(/[\s\-–—\[\]()•·]/g, "");
-        if (/^\d{1,5}$/.test(strippedNum)) { stripped++; continue; }
-        const norm = l.toLowerCase().replace(/\d+/g, "").replace(/[\s\-–—|·•]+/g, " ").trim();
-        if ((freq.get(norm) || 0) >= 2 && l.length <= 75) { stripped++; continue; }
-        if (!buf) { buf = l; }
-        else if (buf.endsWith("-") && !buf.endsWith("--") && /^[a-z]/.test(l)) {
-          buf = buf.slice(0, -1) + l; dehyph++;
-        } else if (/^(chapter |section |part )/i.test(l)) {
-          flush(); buf = l;
+        if (optStrip) {
+          const strippedNum = l.replace(/[\s\-–—\[\]()•·]/g, "");
+          if (/^\d{1,5}$/.test(strippedNum)) { stripped++; continue; }
+          const norm = l.toLowerCase().replace(/\d+/g, "").replace(/[\s\-–—|·•]+/g, " ").trim();
+          if ((freq.get(norm) || 0) >= 2 && l.length <= 78) { stripped++; continue; }
+        }
+        if (!buf) {
+          buf = l;
+        } else if (optDehyphen && buf.endsWith("-") && !buf.endsWith("--") && /^[a-zà-öø-ÿ]/.test(l)) {
+          buf = buf.slice(0, -1) + l;
+          dehyph++;
+        } else if (optHeadings && /^(chapter |chapitre |section |part |opinion of )/i.test(l)) {
+          flush();
+          buf = l;
         } else {
           buf += " " + l;
         }
       }
       flush();
-      return { blocks, stripped, dehyph };
+
+      const words = blocks.reduce((acc, b) => acc + (b.text.match(/\S+/g) || []).length, 0);
+      return { blocks, stripped, dehyph, words };
     }
 
-    function esc(s) { return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+    function paginateBlocks(blocks, charsPerPage) {
+      const pages = [[]];
+      let count = 0;
+      for (const b of blocks) {
+        if (count > 0 && count + b.text.length > charsPerPage) {
+          pages.push([b]);
+          count = b.text.length;
+        } else {
+          pages[pages.length - 1].push(b);
+          count += b.text.length + 40;
+        }
+      }
+      return pages;
+    }
 
     function render() {
       const raw = document.getElementById("rawInput").value;
       const title = document.getElementById("titleInput").value.trim() || "Untitled Edition";
       const preset = document.getElementById("presetSelect").value;
-      const { blocks, stripped, dehyph } = reflowText(raw);
-      const sheet = document.getElementById("bookSheet");
-      sheet.className = "book-sheet" + (preset === "sans" ? " sans" : preset === "large" ? " large" : preset === "kindle" ? " kindle" : "");
-      sheet.innerHTML = `<h1>${esc(title)}</h1>` + blocks.map(b => b.kind === "h2" ? `<h2>${esc(b.text)}</h2>` : `<p>${esc(b.text)}</p>`).join("");
-      document.getElementById("auditText").textContent = `${blocks.length} clean blocks · ${stripped} headers/page numbers stripped · ${dehyph} broken hyphens repaired · 100% local in browser`;
-      document.getElementById("metaBadge").textContent = preset.toUpperCase();
+      const face = document.getElementById("faceSelect").value;
+      const sizePt = parseFloat(document.getElementById("sizeRange").value);
+      const lead = parseFloat(document.getElementById("leadRange").value);
+      const justify = document.getElementById("optJustify").checked;
+
+      document.getElementById("sizeVal").textContent = `${sizePt} pt`;
+      document.getElementById("leadVal").textContent = lead.toFixed(2);
+
+      const meta = PRESET_META[preset] || PRESET_META.trade;
+      document.getElementById("dynamicPageRule").textContent = `@page { size: ${meta.cssSize}; margin: 0.6in; }`;
+      document.getElementById("previewLabel").textContent = `AFTER · ${meta.label}`;
+
+      const { blocks, stripped, dehyph, words } = reflowText(raw);
+      const pages = paginateBlocks(blocks, meta.charsPerPage);
+
+      document.getElementById("statPages").textContent = String(pages.length);
+      document.getElementById("statWords").textContent = String(words);
+      document.getElementById("statHeaders").textContent = String(stripped);
+      document.getElementById("statHyphens").textContent = String(dehyph);
+      document.getElementById("pageCountLabel").textContent = `${pages.length} ${pages.length === 1 ? "folio" : "folios"}`;
+
+      const container = document.getElementById("previewScroll");
+      container.innerHTML = pages.map((pageBlocks, idx) => {
+        const inner = (idx === 0 ? `<h1>${esc(title)}</h1>` : "") +
+          pageBlocks.map(b => b.kind === "h2" ? `<h2>${esc(b.text)}</h2>` : `<p>${esc(b.text)}</p>`).join("");
+        return `
+          <article class="book-page preset-${preset} face-${face} paper-${paperTheme}" style="font-size:${sizePt}px;line-height:${lead};">
+            <div class="page-running">
+              <span>${esc(title.slice(0, 42))}</span>
+              <span>${esc(meta.label)}</span>
+            </div>
+            <div class="page-content${justify ? " justified" : ""}">${inner || "<p style='opacity:0.5'>Paste text or drop a PDF on the left to typeset an edition.</p>"}</div>
+            <div class="page-folio">
+              <span>Retypeset · Local Edition</span>
+              <span>${idx + 1} / ${pages.length}</span>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
+    // Real local PDF / TXT / MD file loader
+    async function loadPdfJs() {
+      if (pdfjsReady) return pdfjsReady;
+      pdfjsReady = import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.min.mjs").then(mod => {
+        mod.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.worker.min.mjs";
+        return mod;
+      });
+      return pdfjsReady;
+    }
+
+    async function handleFile(file) {
+      if (!file) return;
+      const baseName = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
+      document.getElementById("titleInput").value = baseName;
+
+      if (file.name.toLowerCase().endsWith(".pdf") || file.type === "application/pdf") {
+        document.getElementById("sourceInfo").textContent = `Extracting ${file.name} locally…`;
+        notify(`Reading ${file.name} locally in browser…`);
+        try {
+          const pdfjs = await loadPdfJs();
+          const buf = await file.arrayBuffer();
+          const pdf = await pdfjs.getDocument({ data: buf }).promise;
+          const out = [];
+          const maxPages = Math.min(pdf.numPages, 250);
+          for (let i = 1; i <= maxPages; i++) {
+            const page = await pdf.getPage(i);
+            const tc = await page.getTextContent();
+            let lastY = null;
+            let pageLines = "";
+            for (const item of tc.items) {
+              if (!("str" in item)) continue;
+              const y = item.transform ? Math.round(item.transform[5]) : null;
+              if (lastY !== null && y !== null && Math.abs(y - lastY) > 4) pageLines += "\n";
+              else if (pageLines && !pageLines.endsWith("\n") && !pageLines.endsWith(" ")) pageLines += " ";
+              pageLines += item.str;
+              lastY = y;
+            }
+            out.push(pageLines.trim());
+          }
+          const combined = out.filter(Boolean).join("\n\n");
+          if (!combined.trim()) {
+            document.getElementById("sourceInfo").textContent = `${file.name} (${pdf.numPages}p — image-only scan)`;
+            notify("This PDF is an image-only scan with no text layer. Use Retypeset for macOS for Apple Vision Neural Engine OCR.");
+            return;
+          }
+          document.getElementById("rawInput").value = combined;
+          document.getElementById("sourceInfo").textContent = `${file.name} · ${pdf.numPages} pages (local)`;
+          document.getElementById("statusLeft").textContent = `Loaded ${file.name} (${pdf.numPages} pages) · 0 bytes uploaded`;
+          render();
+          notify(`Extracted ${pdf.numPages} pages locally from ${file.name}.`);
+        } catch (err) {
+          document.getElementById("sourceInfo").textContent = "Extraction note";
+          notify("Could not load PDF parser offline. Paste text or use the native macOS app for full PDFKit + Vision OCR.");
+        }
+      } else {
+        const text = await file.text();
+        document.getElementById("rawInput").value = text;
+        document.getElementById("sourceInfo").textContent = `${file.name} (local text)`;
+        render();
+        notify(`Loaded ${file.name} locally.`);
+      }
+    }
+
+    // Pure-JS IEEE CRC-32 PKZIP builder for valid EPUB 3.0
     function crc32(bytes) {
       let c = 0xffffffff;
       for (let i = 0; i < bytes.length; i++) {
@@ -191,28 +881,113 @@ overwrite risk.
       return new Blob([...parts, ...central, new Uint8Array(eocd.buffer)], { type: "application/epub+zip" });
     }
 
-    function downloadEPUB() {
-      const title = esc(document.getElementById("titleInput").value.trim() || "Retypeset Edition");
+    function slugify(s) {
+      return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "retypeset-edition";
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    document.getElementById("exportEpubBtn").addEventListener("click", () => {
+      const rawTitle = document.getElementById("titleInput").value.trim() || "Retypeset Edition";
+      const title = esc(rawTitle);
       const { blocks } = reflowText(document.getElementById("rawInput").value);
-      const body = `<h1>${title}</h1>` + blocks.map(b => b.kind === "h2" ? `<h2>${esc(b.text)}</h2>` : `<p>${esc(b.text)}</p>`).join("\n");
+      const headings = blocks.filter(b => b.kind === "h2");
+      let hIdx = 0;
+      const body = `<h1>${title}</h1>\n` + blocks.map(b => {
+        if (b.kind === "h2") { hIdx++; return `<h2 id="sec-${hIdx}">${esc(b.text)}</h2>`; }
+        return `<p>${esc(b.text)}</p>`;
+      }).join("\n");
+      const tocItems = headings.length
+        ? headings.map((h, i) => `<li><a href="content.xhtml#sec-${i + 1}">${esc(h.text)}</a></li>`).join("")
+        : `<li><a href="content.xhtml">${title}</a></li>`;
+      const bookCss = `body{font-family:Georgia,serif;line-height:1.6;margin:1.2em;color:#161412;}h1{font-size:1.7em;margin-bottom:0.8em;}h2{font-size:1.25em;margin-top:1.5em;}p{text-align:justify;margin:0 0 0.8em;}`;
+
       const blob = buildStoredZip([
         { name: "mimetype", content: "application/epub+zip" },
         { name: "META-INF/container.xml", content: `<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>` },
-        { name: "OEBPS/content.opf", content: `<?xml version="1.0" encoding="utf-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">urn:uuid:retypeset-${Date.now()}</dc:identifier><dc:title>${title}</dc:title><dc:language>en</dc:language><meta property="dcterms:modified">${new Date().toISOString().replace(/\.\d{3}Z$/,"Z")}</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="c" href="content.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="c"/></spine></package>` },
-        { name: "OEBPS/nav.xhtml", content: `<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Contents</title></head><body><nav epub:type="toc"><ol><li><a href="content.xhtml">${title}</a></li></ol></nav></body></html>` },
-        { name: "OEBPS/content.xhtml", content: `<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>${title}</title></head><body>${body}</body></html>` }
+        { name: "OEBPS/book.css", content: bookCss },
+        { name: "OEBPS/content.opf", content: `<?xml version="1.0" encoding="utf-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">urn:uuid:retypeset-${Date.now()}</dc:identifier><dc:title>${title}</dc:title><dc:language>en</dc:language><meta property="dcterms:modified">${new Date().toISOString().replace(/\.\d{3}Z$/, "Z")}</meta></metadata><manifest><item id="css" href="book.css" media-type="text/css"/><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="c" href="content.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="c"/></spine></package>` },
+        { name: "OEBPS/nav.xhtml", content: `<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Contents</title></head><body><nav epub:type="toc"><h1>Contents</h1><ol>${tocItems}</ol></nav></body></html>` },
+        { name: "OEBPS/content.xhtml", content: `<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>${title}</title><link rel="stylesheet" type="text/css" href="book.css"/></head><body>${body}</body></html>` }
       ]);
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url; a.download = "retypeset-edition.epub"; a.click();
-      URL.revokeObjectURL(url);
+      downloadBlob(blob, `${slugify(rawTitle)}.epub`);
+      notify(`Exported ${slugify(rawTitle)}.epub (EPUB 3.0)`);
+    });
+
+    document.getElementById("exportMdBtn").addEventListener("click", () => {
+      const rawTitle = document.getElementById("titleInput").value.trim() || "Retypeset Edition";
+      const { blocks } = reflowText(document.getElementById("rawInput").value);
+      const md = `# ${rawTitle}\n\n` + blocks.map(b => b.kind === "h2" ? `## ${b.text}` : b.text).join("\n\n") + "\n";
+      downloadBlob(new Blob([md], { type: "text/markdown;charset=utf-8" }), `${slugify(rawTitle)}.md`);
+      notify(`Exported ${slugify(rawTitle)}.md`);
+    });
+
+    document.getElementById("printPdfBtn").addEventListener("click", () => window.print());
+
+    // Controls wiring
+    document.getElementById("toggleInspector").addEventListener("click", () => {
+      document.getElementById("workspace").classList.toggle("inspector-hidden");
+    });
+
+    document.getElementById("viewSplit").addEventListener("click", () => {
+      document.getElementById("stageBody").classList.remove("mode-book");
+      document.getElementById("viewSplit").setAttribute("aria-pressed", "true");
+      document.getElementById("viewBook").setAttribute("aria-pressed", "false");
+    });
+    document.getElementById("viewBook").addEventListener("click", () => {
+      document.getElementById("stageBody").classList.add("mode-book");
+      document.getElementById("viewBook").setAttribute("aria-pressed", "true");
+      document.getElementById("viewSplit").setAttribute("aria-pressed", "false");
+    });
+
+    document.querySelectorAll(".theme-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".theme-pill").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        paperTheme = btn.dataset.paper;
+        render();
+      });
+    });
+
+    function loadSpecimen(key) {
+      const s = SPECIMENS[key] || SPECIMENS.monograph;
+      document.getElementById("titleInput").value = s.title;
+      document.getElementById("rawInput").value = s.text;
+      document.getElementById("sourceInfo").textContent = `Specimen · ${key}`;
+      render();
     }
 
-    function loadSample() { document.getElementById("rawInput").value = SAMPLE; render(); }
-    document.getElementById("rawInput").addEventListener("input", render);
-    document.getElementById("titleInput").addEventListener("input", render);
-    document.getElementById("presetSelect").addEventListener("change", render);
-    loadSample();
+    document.getElementById("specimenSelect").addEventListener("change", e => loadSpecimen(e.target.value));
+    document.getElementById("presetSelect").addEventListener("change", e => {
+      if (e.target.value === "large") document.getElementById("sizeRange").value = "19.5";
+      else if (e.target.value === "kindle") document.getElementById("sizeRange").value = "14.5";
+      else document.getElementById("sizeRange").value = "16";
+      render();
+    });
+
+    ["rawInput", "titleInput", "faceSelect", "sizeRange", "leadRange", "optStrip", "optDehyphen", "optHeadings", "optJustify"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    // Drag & Drop File Handling
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    fileInput.addEventListener("change", e => handleFile(e.target.files[0]));
+    ["dragenter", "dragover"].forEach(ev => dropzone.addEventListener(ev, e => {
+      e.preventDefault(); dropzone.classList.add("dragover");
+    }));
+    ["dragleave", "drop"].forEach(ev => dropzone.addEventListener(ev, e => {
+      e.preventDefault(); dropzone.classList.remove("dragover");
+    }));
+    dropzone.addEventListener("drop", e => handleFile(e.dataTransfer.files[0]));
+
+    loadSpecimen("monograph");
   </script>
 </body>
 </html>

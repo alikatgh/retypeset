@@ -3,37 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Introducing Retypeset 1.0: Turning Unreadable Scans into Book-Grade Editions</title>
-  <style>
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,sans-serif; background:#FAF9F6; color:#141C1B; line-height:1.72; }
-    .container { max-width:740px; margin:0 auto; padding:48px 24px 72px; }
-    a { color:#0F766E; text-decoration:none; }
-    h1, h2 { font-family:"Iowan Old Style",Georgia,serif; }
-    .meta { color:#52615F; font-size:14px; margin-bottom:24px; }
-  </style>
+  <title>Introducing Retypeset: Turning Unreadable Scans into Book-Grade Editions</title>
+  <meta name="description" content="Why we rebuilt scanned PDF restoration as a 2.1 MB clean-room native macOS Swift app and local browser studio.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="container">
-    <p><a href="../index.html">← Retypeset</a> &nbsp;·&nbsp; <a href="../app.html">Try in Browser</a> &nbsp;·&nbsp; <a href="../changelog.html">Changelog</a></p>
-    <h1>Introducing Retypeset 1.0: Turning Unreadable Scans into Book-Grade Editions</h1>
-    <div class="meta">December 29, 2026 · Aulenor LLC · Release v1.0.0</div>
-    <p>
-      Millions of brilliant books, legal cases, historical monographs, and academic papers survive only as crooked, yellowed, low-contrast scans
-      with dark spine shadows and broken two-column layouts. Reading them on a 6-inch Kindle, a 10.3-inch reMarkable, or a laptop is exhausting.
-    </p>
-    <p>
-      Today we are launching <strong>Retypeset 1.0</strong>—a clean-room, commercial-grade native macOS Swift app (and zero-install browser studio)
-      built from scratch without heavy Python bundles or AGPL PDF libraries.
-    </p>
-    <h2>Why We Rebuilt It 100% Native in Swift</h2>
-    <p>
-      Earlier prototypes relied on 130 MB Python + Tesseract + AGPL PyMuPDF bundles that struggled on skewed scans and couldn't ship cleanly on the Mac App Store.
-      Retypeset 1.0 uses Apple's native <strong>CoreImage</strong> scan restoration, <strong>Vision Neural Engine OCR</strong> with automatic two-column reading-order recovery,
-      <strong>CoreText</strong> vector book typesetting, and a pure-Swift <strong>EPUB 3.0</strong> packager. The entire app is under 5 MB, runs 100% offline, and never touches your original files.
-    </p>
-    <p>
-      Try the free browser studio at <a href="../app.html">retypeset.aulenor.com/app.html</a>, compile from source on GitHub, or support ongoing development with the $59 one-time Mac App Store edition.
-    </p>
-  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/favicon.svg" alt="Retypeset mark" width="28" height="28">
+        <span>Retypeset</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/#editions">Editions</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/changelog.html">Changelog</a>
+        <a href="/blog/introducing-retypeset-1-0.html" aria-current="page">Essay</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="/app.html">Try Free in Browser</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap-narrow article-wrap article-body">
+    <p class="mono-meta">LAUNCH ESSAY · EDITION 1.0</p>
+    <h1>Introducing Retypeset: Turning Unreadable Scans into Fine Press Editions</h1>
+    <div class="article-meta">December 29, 2026 · Aulenor LLC · 3 min read</div>
+
+    <p>Millions of important books, appellate opinions, historical monographs, and academic papers survive only as crooked, yellowed, low contrast scans with dark spine shadows and broken two column layouts. Reading them on a six inch Kindle, a ten inch reMarkable, or a laptop forces constant pinching and destroys the cadence of serious reading.</p>
+
+    <p>Today we are releasing <strong>Retypeset</strong>—a clean room, commercial grade native macOS Swift app paired with a zero install local browser studio, built from scratch without heavy Python bundles or AGPL PDF libraries.</p>
+
+    <h2>Why We Rebuilt Everything Native in Swift</h2>
+    <p>Earlier prototypes bundled roughly 127 MB of Python, Tesseract, and AGPL PDF libraries. They were slow on skewed scans, struggled with two column academic layouts, and could not ship cleanly inside the Mac App Store sandbox.</p>
+    <p>Retypeset replaces that entire stack with native Apple frameworks: <strong>CoreImage</strong> scan restoration, <strong>Vision Neural Engine OCR</strong> with geometric two column recovery, <strong>CoreText</strong> archival book typesetting, and a pure Swift CRC-32 <strong>EPUB 3.0</strong> packager. The complete universal macOS app weighs just <strong>2.1 MB</strong>, launches instantaneously, runs offline, and never alters your original files.</p>
+
+    <h2>Try the Browser Studio or Own the Mac App Forever</h2>
+    <p>You can drop a PDF or archival text directly into the free local browser studio at <a href="/app.html">retypeset.aulenor.com/app.html</a> today, inspect the clean room source on <a href="https://github.com/alikatgh/retypeset">GitHub</a>, or own unlimited offline Apple Vision OCR on macOS for a single $59 Mac App Store purchase.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>© 2026 Aulenor LLC · Retypeset</div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/app.html">Browser Studio</a>
+        <a href="/changelog.html">Changelog</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

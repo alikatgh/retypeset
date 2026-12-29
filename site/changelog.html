@@ -4,26 +4,68 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Changelog — Retypeset</title>
-  <style>
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,sans-serif; background:#FAF9F6; color:#141C1B; line-height:1.65; }
-    .container { max-width:740px; margin:0 auto; padding:48px 24px; }
-    a { color:#0F766E; text-decoration:none; }
-    h1, h2 { font-family:"Iowan Old Style",Georgia,serif; }
-    .badge { display:inline-block; font-size:12px; font-weight:600; padding:3px 8px; border-radius:4px; background:#E6F4F2; color:#0F766E; }
-  </style>
+  <meta name="description" content="Release history for Retypeset native macOS Swift app and local browser studio.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="container">
-    <p><a href="index.html">← Back to Retypeset</a></p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/favicon.svg" alt="Retypeset mark" width="28" height="28">
+        <span>Retypeset</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/#editions">Editions</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/changelog.html" aria-current="page">Changelog</a>
+        <a href="/blog/introducing-retypeset-1-0.html">Essay</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="/app.html">Try Free in Browser</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap-narrow article-wrap article-body">
+    <p class="mono-meta">RELEASE LEDGER · RETYPESET</p>
     <h1>Changelog</h1>
-    <p><span class="badge">v1.0.0</span> &nbsp; December 29, 2026 &nbsp; · &nbsp; <a href="blog/introducing-retypeset-1-0.html">Launch Essay →</a></p>
-    <h2>Retypeset 1.0.0 — Clean-Room Native macOS &amp; Browser Release</h2>
+    <div class="article-meta">Updated December 29, 2026 · Aulenor LLC · Dual-licensed clean-room Swift &amp; Standards Web</div>
+
+    <h2>v1.1.0 — Fine Press Web Experience &amp; Local PDF Browser Studio</h2>
+    <p class="mono-meta" style="margin-bottom:14px;">December 29, 2026 · <a href="/app.html">Open Browser Studio</a></p>
     <ul>
-      <li><strong>100% Native Swift Architecture (Zero Python / Zero AGPL Dependencies):</strong> Built cleanly with Apple PDFKit, CoreImage scan de-yellowing, Vision Neural Engine OCR (`VNRecognizeTextRequest`), CoreText book typesetting, and pure-Swift EPUB 3.0 packaging.</li>
-      <li><strong>Column-Aware Reading Order &amp; Semantic Reflow:</strong> Automatically detects two-column layouts, strips repeated running headers and page numbers, repairs cross-line hyphenation, and merges sentences split across page breaks.</li>
-      <li><strong>6 Archival &amp; E-Ink Presets:</strong> Trade Book (6×9 in), reMarkable / Boox 10.3", Kindle / Pocket 6", A4 Archival, US Letter Legal, and Large Print.</li>
-      <li><strong>Browser Studio (`retypeset.aulenor.com/app.html`):</strong> Zero-install local browser retypesetter with live Before/After preview, printable PDF layout, and real in-browser EPUB 3.0 export.</li>
+      <li><strong>Local PDF Drag &amp; Drop in Browser Studio:</strong> Drop real digital <code>.pdf</code>, <code>.txt</code>, or <code>.md</code> files directly into <code>retypeset.aulenor.com/app.html</code> with in browser multi page text extraction and zero server uploads.</li>
+      <li><strong>Loupe, Split, and Book Spread Modes:</strong> Compare original messy text against restored typography side by side, through a draggable curtain loupe, or as a paginated book spread with four paper themes (Fine Cotton, Pure White, E-Ink Matte, Night Study).</li>
+      <li><strong>Styled EPUB 3.0 &amp; Exact Trim Print PDF:</strong> Embedded EPUB book stylesheet, clean chapter navigation, Markdown export, and dynamic <code>@page</code> trim geometry matching all six edition presets.</li>
+      <li><strong>Archival Fine Press Website Redesign:</strong> Interactive optical Before/After restoration curtain, hardware edition specimen gallery, honest architecture table, and reader FAQ.</li>
     </ul>
-  </div>
+
+    <h2>v1.0.0 — Clean-Room Native macOS Swift &amp; Browser Release</h2>
+    <p class="mono-meta" style="margin-bottom:14px;">December 29, 2026 · <a href="/blog/introducing-retypeset-1-0.html">Read Launch Essay</a></p>
+    <ul>
+      <li><strong>2.1 MB Native Universal macOS App:</strong> Clean room Swift architecture using Apple PDFKit, CoreImage scan de yellowing, Vision Neural Engine OCR (<code>VNRecognizeTextRequest</code>), CoreText vector book typesetting, and pure Swift EPUB 3.0 packaging.</li>
+      <li><strong>Column Aware Reading Order &amp; Semantic Reflow:</strong> Geometric two column un scrambling, repeated running header and page number stripping, cross line hyphen repair, and cross page sentence merging.</li>
+      <li><strong>Six Archival &amp; E-Ink Presets:</strong> Trade Book (6×9 in), reMarkable / Boox 10.3", Kindle / Pocket 6", A4 Archival, US Letter Legal, and Large Print.</li>
+      <li><strong>Atomic Read Only Safety:</strong> Original files are never modified; completed exports write with create only file descriptors (<code>O_CREAT | O_EXCL</code>).</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>© 2026 Aulenor LLC · Retypeset</div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/app.html">Browser Studio</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="https://github.com/alikatgh/retypeset">GitHub</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

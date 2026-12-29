@@ -4,24 +4,56 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — Retypeset</title>
-  <style>
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,sans-serif; background:#FAF9F6; color:#141C1B; line-height:1.65; }
-    .container { max-width:740px; margin:0 auto; padding:48px 24px; }
-    a { color:#0F766E; text-decoration:none; }
-    h1, h2 { font-family:"Iowan Old Style",Georgia,serif; }
-  </style>
+  <meta name="description" content="Zero telemetry, 100% local on-device processing privacy policy for Retypeset.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="container">
-    <p><a href="index.html">← Back to Retypeset</a></p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/favicon.svg" alt="Retypeset mark" width="28" height="28">
+        <span>Retypeset</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/changelog.html">Changelog</a>
+        <a href="/privacy.html" aria-current="page">Privacy</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="/app.html">Open Browser Studio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap-narrow article-wrap article-body">
+    <p class="mono-meta">PRIVACY SPECIFICATION · ZERO TELEMETRY</p>
     <h1>Retypeset Privacy Policy</h1>
-    <p>Effective December 29, 2026 · Published by Aulenor LLC (retypeset@aulenor.com)</p>
+    <div class="article-meta">Effective December 29, 2026 · Published by Aulenor LLC · retypeset@aulenor.com</div>
+
     <h2>Zero Telemetry &amp; 100% On-Device Processing</h2>
-    <p>Retypeset for macOS processes every PDF, scan restoration, Apple Vision OCR pass, and PDF/EPUB export strictly on your local Mac inside the macOS App Sandbox. It collects zero analytics, zero telemetry, and makes zero network requests.</p>
-    <h2>Browser Studio</h2>
-    <p>The local browser retypesetter at <code>retypeset.aulenor.com/app.html</code> runs entirely inside your browser tab without uploading your text to any server.</p>
-    <h2>Read-Only Source Files</h2>
-    <p>Retypeset never modifies your original PDFs and uses atomic create-only writes so existing files cannot be overwritten accidentally.</p>
-  </div>
+    <p>Retypeset for macOS processes every PDF, CoreImage scan restoration pass, Apple Vision OCR recognition, and PDF, EPUB 3.0, or Markdown export strictly inside the macOS App Sandbox on your local Mac. The macOS application collects zero analytics, zero crash telemetry, and makes zero network requests.</p>
+
+    <h2>Local Browser Studio</h2>
+    <p>The browser studio at <code>retypeset.aulenor.com/app.html</code> extracts text, runs structural reflow, renders book previews, and builds EPUB 3.0 packages entirely inside your local browser memory. Zero user files or document bytes are uploaded to Aulenor servers.</p>
+
+    <h2>Read-Only Source Protection</h2>
+    <p>Retypeset opens source documents strictly read only and uses atomic create only file writes on macOS so existing documents cannot be overwritten accidentally.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>© 2026 Aulenor LLC · Retypeset</div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/app.html">Browser Studio</a>
+        <a href="/changelog.html">Changelog</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
