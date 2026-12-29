@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retypeset — Turn Ugly Scanned PDFs into Crisp Book PDFs &amp; EPUBs</title>
+  <meta name="description" content="Drop a crooked, yellowed, or two-column scanned PDF and get a crisp, searchable book-grade PDF &amp; EPUB 3.0 formatted for Trade Book, reMarkable, Boox, Kindle, and legal briefs. 100% native macOS Swift &amp; browser edition.">
+  <style>
+    :root { --bg:#FAF9F6; --surface:#FFFFFF; --alt:#F2F5F4; --ink:#141C1B; --muted:#52615F; --accent:#0F766E; --accent-dark:#0B5953; --border:#DDE5E3; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif; background:var(--bg); color:var(--ink); line-height:1.62; -webkit-font-smoothing:antialiased; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .container { max-width:1020px; margin:0 auto; padding:0 24px; }
+    header { border-bottom:1px solid var(--border); background:var(--bg); position:sticky; top:0; z-index:20; }
+    .nav { display:flex; align-items:center; justify-content:space-between; height:62px; }
+    .brand { font-family:"Iowan Old Style",Georgia,serif; font-size:20px; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:10px; }
+    .mark { width:26px; height:26px; border-radius:6px; background:var(--accent); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-family:-apple-system,sans-serif; font-size:13px; font-weight:700; }
+    .nav-links { display:flex; gap:20px; font-size:14px; align-items:center; flex-wrap:wrap; }
+    .nav-links a { color:var(--muted); }
+    .nav-links a:hover { color:var(--ink); text-decoration:none; }
+    .hero { padding:68px 0 54px; border-bottom:1px solid var(--border); }
+    .eyebrow { font-size:12px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+    h1 { font-family:"Iowan Old Style",Georgia,serif; font-size:clamp(34px,5vw,52px); line-height:1.08; letter-spacing:-0.02em; margin:0 0 18px; max-width:790px; font-weight:600; }
+    .lead { font-size:18px; color:var(--muted); max-width:680px; margin:0 0 28px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:7px; font-size:14px; font-weight:600; border:1px solid var(--border); }
+    .btn-primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .btn-primary:hover { background:var(--accent-dark); text-decoration:none; }
+    .btn-secondary { background:var(--surface); color:var(--ink); }
+    .btn-secondary:hover { background:var(--alt); text-decoration:none; }
+    .compare { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:18px; margin-top:34px; }
+    .page-mock { border:1px solid var(--border); border-radius:8px; padding:22px; }
+    .page-ugly { background:#EFE8D4; color:#5A5344; font-family:"Courier New",monospace; font-size:12.5px; box-shadow:inset 22px 0 26px rgba(80,65,40,0.18); transform:rotate(-0.4deg); }
+    .page-clean { background:#FFFFFF; color:#141C1B; font-family:"Iowan Old Style",Georgia,serif; font-size:14.5px; line-height:1.65; }
+    section { padding:54px 0; border-bottom:1px solid var(--border); }
+    h2 { font-family:"Iowan Old Style",Georgia,serif; font-size:28px; margin:0 0 12px; font-weight:600; }
+    .sub { color:var(--muted); margin:0 0 26px; max-width:680px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:18px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:22px; }
+    .card h3 { margin:0 0 8px; font-size:16px; }
+    .card p { margin:0; font-size:14px; color:var(--muted); }
+    .price { font-family:"Iowan Old Style",Georgia,serif; font-size:36px; font-weight:700; margin:10px 0 4px; }
+    .featured { border:2px solid var(--accent); }
+    ul.clean { padding-left:18px; margin:14px 0 0; font-size:13.5px; color:var(--muted); }
+    ul.clean li { margin-bottom:6px; }
+    footer { padding:34px 0; font-size:13px; color:var(--muted); }
+    .footer-row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="mark">R</span><span>Retypeset</span></div>
+      <nav class="nav-links">
+        <a href="app.html" style="color:var(--accent);font-weight:600;">Try in Browser</a>
+        <a href="#features">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="blog/introducing-retypeset-1-0.html">Launch Essay</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="container">
+        <div class="eyebrow">Retypeset 1.0 · Native macOS Swift &amp; Browser Edition · Zero Bloat</div>
+        <h1>Drop an ugly scanned PDF. Get a crisp, book-grade PDF &amp; EPUB.</h1>
+        <p class="lead">
+          Built for readers of archival books, legal briefs, academic monographs, and reMarkable / Boox / Kindle e-ink tablets.
+          Retypeset cleans yellowed scan contrast, runs on-device Apple Vision OCR with two-column un-scrambling, strips repeated running headers,
+          repairs broken line hyphens, and typesets fresh vector typography in seconds.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#pricing">Mac App Store — $59 One-Time</a>
+          <a class="btn btn-secondary" href="app.html">Try Browser Retypesetter Free</a>
+          <a class="btn btn-secondary" href="https://github.com/alikatgh/retypeset">Audit Source on GitHub</a>
+        </div>
+
+        <div class="compare">
+          <div class="page-mock page-ugly">
+            <div style="font-size:10px;opacity:0.75;margin-bottom:10px;">BEFORE · 1978 SCANNED PDF (YELLOWED · BROKEN HYPHENS · SPINE SHADOW)</div>
+            <div>ARCHIVAL MONOGRAPH SERIES · 1978</div>
+            <div style="margin-top:10px;">For decades, foundational mono-</div>
+            <div>graphs, legal opinions, and classic</div>
+            <div>books have been trapped in low-con-</div>
+            <div>trast scans that strain the eye on</div>
+            <div>Kindle and reMarkable tablets.</div>
+            <div style="margin-top:12px;text-align:center;">- 142 -</div>
+          </div>
+          <div class="page-mock page-clean">
+            <div style="font-family:-apple-system,sans-serif;font-size:10px;color:#0F766E;font-weight:700;letter-spacing:0.06em;margin-bottom:10px;">AFTER · RETYPESET TRADE BOOK / REMARKABLE EDITION</div>
+            <div style="font-size:17px;font-weight:700;margin-bottom:8px;">Chapter 1 · Readable Archival Editions</div>
+            <p style="margin:0;text-align:justify;">For decades, foundational monographs, legal opinions, and classic books have been trapped in low-contrast scans that strain the eye on Kindle and reMarkable tablets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="container">
+        <h2>Engineered for commercial reliability—zero Python or AGPL baggage</h2>
+        <p class="sub">
+          Unlike fragile scripts that bundle 130 MB Python/Tesseract runtimes, Retypeset for macOS is written 100% in native Swift using Apple's PDFKit, CoreImage, Vision Neural Engine, and CoreText.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>On-Device Apple Vision OCR</h3>
+            <p>De-yellows scans with CoreImage, runs Apple Silicon Neural Engine OCR across English, Russian, French, German, and Spanish, and detects two-column layouts so left reads completely before right.</p>
+          </div>
+          <div class="card">
+            <h3>6 Precision Edition Presets</h3>
+            <p>Reflow instantly for Trade Book (6×9 in), reMarkable / Boox 10.3", Kindle / Pocket 6", A4 Archival, US Letter Legal, or Large Print accessible typography.</p>
+          </div>
+          <div class="card">
+            <h3>Vector Book PDF + EPUB 3.0 + Markdown</h3>
+            <p>Export genuine searchable vector PDFs with optical recto/verso margins and folios, standards-compliant EPUB 3.0 files for Apple Books/Kindle/Kobo, or clean Markdown.</p>
+          </div>
+          <div class="card">
+            <h3>Smart Structural Cleanup</h3>
+            <p>Automatically detects and strips repeated running headers, footers, and standalone page numbers, repairs cross-line hyphenation, and merges sentences split across page breaks.</p>
+          </div>
+          <div class="card">
+            <h3>Live Before / After Split Preview</h3>
+            <p>Inspect your original scanned PDF side-by-side against the retypeset edition with a per-page Quality Audit (OCR confidence %, headers stripped, hyphens repaired).</p>
+          </div>
+          <div class="card">
+            <h3>Strictly Read-Only &amp; Local-First</h3>
+            <p>Your original PDF bytes are never modified. Completed exports use atomic create-only writes so existing files can never be accidentally overwritten. Zero telemetry.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <h2>Simple, honest pricing — no subscription trap</h2>
+        <p class="sub">Buy the macOS app once for unlimited offline books, use the pay-per-book web edition on any device, or compile the open-source code yourself.</p>
+        <div class="grid-3">
+          <div class="card featured">
+            <div class="eyebrow" style="margin-bottom:4px;">Unlimited Offline · Apple Silicon &amp; Intel</div>
+            <h3>Mac App Store</h3>
+            <div class="price">$59</div>
+            <p>One-time purchase · Unlimited PDFs &amp; EPUBs</p>
+            <ul class="clean">
+              <li>100% native Swift (&lt; 5 MB, App Sandbox)</li>
+              <li>On-device Apple Vision Neural Engine OCR</li>
+              <li>Live Before/After split preview &amp; 6 presets</li>
+              <li>PDF, EPUB 3.0 &amp; Markdown export forever</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="eyebrow" style="margin-bottom:4px;color:var(--muted);">Any Browser · Windows / Linux / iPad</div>
+            <h3>Web Pay-Per-Book</h3>
+            <div class="price">$9</div>
+            <p>Per 5-book cloud OCR pack · Free local browser tool</p>
+            <ul class="clean">
+              <li>Use the local browser retypesetter free today</li>
+              <li>Pay only when you want heavy cloud VLM OCR</li>
+              <li>Instant EPUB 3.0 &amp; printable book PDF output</li>
+              <li><a href="app.html">Open Browser Tool →</a></li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="eyebrow" style="margin-bottom:4px;color:var(--muted);">Auditable · Source Only</div>
+            <h3>GitHub Source</h3>
+            <div class="price">$0</div>
+            <p>AGPL-3.0-or-later · Compile locally with Xcode</p>
+            <ul class="clean">
+              <li>Zero telemetry, zero closed black-box scripts</li>
+              <li>100% clean-room Aulenor LLC Swift &amp; web code</li>
+              <li>No prebuilt DMGs on GitHub Releases</li>
+              <li><a href="https://github.com/alikatgh/retypeset">View Source →</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© 2026 Aulenor LLC · Retypeset 1.0.0</div>
+      <div class="nav-links">
+        <a href="app.html">Browser App</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="blog/introducing-retypeset-1-0.html">Launch Essay</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="mailto:retypeset@aulenor.com">retypeset@aulenor.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

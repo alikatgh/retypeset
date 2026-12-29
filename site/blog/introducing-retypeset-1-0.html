@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introducing Retypeset 1.0: Turning Unreadable Scans into Book-Grade Editions</title>
+  <style>
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,sans-serif; background:#FAF9F6; color:#141C1B; line-height:1.72; }
+    .container { max-width:740px; margin:0 auto; padding:48px 24px 72px; }
+    a { color:#0F766E; text-decoration:none; }
+    h1, h2 { font-family:"Iowan Old Style",Georgia,serif; }
+    .meta { color:#52615F; font-size:14px; margin-bottom:24px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p><a href="../index.html">← Retypeset</a> &nbsp;·&nbsp; <a href="../app.html">Try in Browser</a> &nbsp;·&nbsp; <a href="../changelog.html">Changelog</a></p>
+    <h1>Introducing Retypeset 1.0: Turning Unreadable Scans into Book-Grade Editions</h1>
+    <div class="meta">December 29, 2026 · Aulenor LLC · Release v1.0.0</div>
+    <p>
+      Millions of brilliant books, legal cases, historical monographs, and academic papers survive only as crooked, yellowed, low-contrast scans
+      with dark spine shadows and broken two-column layouts. Reading them on a 6-inch Kindle, a 10.3-inch reMarkable, or a laptop is exhausting.
+    </p>
+    <p>
+      Today we are launching <strong>Retypeset 1.0</strong>—a clean-room, commercial-grade native macOS Swift app (and zero-install browser studio)
+      built from scratch without heavy Python bundles or AGPL PDF libraries.
+    </p>
+    <h2>Why We Rebuilt It 100% Native in Swift</h2>
+    <p>
+      Earlier prototypes relied on 130 MB Python + Tesseract + AGPL PyMuPDF bundles that struggled on skewed scans and couldn't ship cleanly on the Mac App Store.
+      Retypeset 1.0 uses Apple's native <strong>CoreImage</strong> scan restoration, <strong>Vision Neural Engine OCR</strong> with automatic two-column reading-order recovery,
+      <strong>CoreText</strong> vector book typesetting, and a pure-Swift <strong>EPUB 3.0</strong> packager. The entire app is under 5 MB, runs 100% offline, and never touches your original files.
+    </p>
+    <p>
+      Try the free browser studio at <a href="../app.html">retypeset.aulenor.com/app.html</a>, compile from source on GitHub, or support ongoing development with the $59 one-time Mac App Store edition.
+    </p>
+  </div>
+</body>
+</html>

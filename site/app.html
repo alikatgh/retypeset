@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retypeset Browser Studio — Clean &amp; Reflow into Book PDF / EPUB 3.0</title>
+  <style>
+    :root { --bg:#FAF9F6; --surface:#FFFFFF; --alt:#F2F5F4; --ink:#141C1B; --muted:#52615F; --accent:#0F766E; --border:#DDE5E3; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--ink); display:flex; flex-direction:column; height:100vh; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:10px 18px; background:var(--surface); border-bottom:1px solid var(--border); gap:12px; flex-wrap:wrap; }
+    .brand { font-family:"Iowan Old Style",Georgia,serif; font-weight:700; font-size:17px; color:var(--ink); text-decoration:none; }
+    .controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    select, input[type=text] { border:1px solid var(--border); background:var(--bg); border-radius:6px; padding:6px 10px; font-size:12.5px; color:var(--ink); }
+    button { border:1px solid var(--border); background:var(--surface); color:var(--ink); border-radius:6px; padding:6px 12px; font-size:12.5px; font-weight:600; cursor:pointer; }
+    button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+    main { display:grid; grid-template-columns:1fr 1fr; flex:1; min-height:0; }
+    .pane { display:flex; flex-direction:column; min-height:0; border-right:1px solid var(--border); }
+    .pane:last-child { border-right:none; }
+    .pane-head { padding:8px 14px; font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); background:var(--alt); border-bottom:1px solid var(--border); display:flex; justify-content:space-between; }
+    textarea { flex:1; border:none; padding:18px; font-family:ui-monospace,Menlo,monospace; font-size:12.5px; line-height:1.55; background:#F7F3E7; color:#3E392E; resize:none; outline:none; }
+    .preview-wrap { flex:1; overflow-y:auto; padding:28px; background:#E7ECEA; display:flex; justify-content:center; }
+    .book-sheet { background:#FFFFFF; color:#141C1B; box-shadow:0 8px 28px rgba(0,0,0,0.08); padding:48px 52px; width:100%; max-width:580px; min-height:680px; font-family:"Iowan Old Style",Georgia,serif; line-height:1.58; }
+    .book-sheet.sans { font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif; }
+    .book-sheet.large { font-size:19px; line-height:1.68; }
+    .book-sheet.kindle { max-width:390px; padding:28px 30px; font-size:14.5px; }
+    .book-sheet h1 { font-size:1.65em; margin:0 0 8px; line-height:1.2; }
+    .book-sheet h2 { font-size:1.25em; margin:24px 0 8px; }
+    .book-sheet p { margin:0 0 11px; text-align:justify; }
+    .stats { padding:6px 16px; font-size:12px; color:var(--muted); background:var(--surface); border-top:1px solid var(--border); display:flex; justify-content:space-between; }
+    @media print {
+      header, .pane:first-child, .pane-head, .stats { display:none !important; }
+      main { display:block; }
+      .preview-wrap { padding:0; background:#fff; }
+      .book-sheet { box-shadow:none; max-width:none; padding:0.75in; }
+    }
+    @media (max-width:800px) { main { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">← Retypeset Studio</a>
+    <div class="controls">
+      <input id="titleInput" type="text" value="The Art of Readable Science" placeholder="Book Title">
+      <select id="presetSelect">
+        <option value="trade">Trade Book (6×9 in)</option>
+        <option value="remarkable">reMarkable / Boox 10.3"</option>
+        <option value="kindle">Kindle / Pocket 6"</option>
+        <option value="sans">Clean Sans Brief</option>
+        <option value="large">Large Print (Accessible)</option>
+      </select>
+      <button onclick="loadSample()">Load 1978 Sample</button>
+      <button onclick="window.print()">Print / Save PDF</button>
+      <button class="primary" onclick="downloadEPUB()">Download EPUB 3.0</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="pane">
+      <div class="pane-head"><span>Raw Messy OCR / PDF Text (Before)</span><span>Paste any broken PDF text</span></div>
+      <textarea id="rawInput"></textarea>
+    </div>
+    <div class="pane">
+      <div class="pane-head"><span>Retypeset Clean Edition (After)</span><span id="metaBadge">Ready</span></div>
+      <div class="preview-wrap">
+        <article id="bookSheet" class="book-sheet"></article>
+      </div>
+    </div>
+  </main>
+
+  <div class="stats">
+    <span id="auditText">100% local in-browser reflow · Zero uploads</span>
+    <span>Need Apple Vision OCR on scanned image PDFs? <a href="index.html#pricing" style="color:var(--accent);font-weight:600;">Get Retypeset for macOS ($59)</a></span>
+  </div>
+
+  <script>
+    const SAMPLE = `ARCHIVAL MONOGRAPH SERIES · 1978
+CHAPTER 1
+The Art of Readable Science
+
+For decades, foundational mono-
+graphs, legal opinions, and classic
+archival journals have been trapped
+in crooked, yellowed, low-contrast
+scans that strain the eye on modern
+screens and e-ink tablets.
+- 141 -
+
+ARCHIVAL MONOGRAPH SERIES · 1978
+Retypeset strips repeated running
+headers and page numbers, repairs
+broken line-end hy-
+phenation, and produces crisp vector
+PDFs and EPUB 3.0 editions sized for
+Kindle, reMarkable, Boox, and print.
+- 142 -
+
+ARCHIVAL MONOGRAPH SERIES · 1978
+SECTION 2 · WHY LOCAL-FIRST MATTERS
+Every source document stays strictly
+on your device. No mandatory cloud
+accounts, no subscriptions, and zero
+overwrite risk.
+- 143 -`;
+
+    function reflowText(raw) {
+      const lines = raw.split(/\r?\n/).map(l => l.trim());
+      const freq = new Map();
+      for (const l of lines) {
+        if (!l || l.length > 75) continue;
+        const norm = l.toLowerCase().replace(/\d+/g, "").replace(/[\s\-–—|·•]+/g, " ").trim();
+        if (norm) freq.set(norm, (freq.get(norm) || 0) + 1);
+      }
+      let stripped = 0, dehyph = 0;
+      const blocks = [];
+      let buf = "";
+      const flush = () => {
+        const clean = buf.replace(/\s+/g, " ").trim();
+        buf = "";
+        if (!clean) return;
+        const isHeading = /^(chapter |section |part )/i.test(clean) || (clean.length <= 60 && clean === clean.toUpperCase() && /[A-Z]{3}/.test(clean));
+        blocks.push({ kind: isHeading ? "h2" : "p", text: clean });
+      };
+      for (const l of lines) {
+        if (!l) { flush(); continue; }
+        const strippedNum = l.replace(/[\s\-–—\[\]()•·]/g, "");
+        if (/^\d{1,5}$/.test(strippedNum)) { stripped++; continue; }
+        const norm = l.toLowerCase().replace(/\d+/g, "").replace(/[\s\-–—|·•]+/g, " ").trim();
+        if ((freq.get(norm) || 0) >= 2 && l.length <= 75) { stripped++; continue; }
+        if (!buf) { buf = l; }
+        else if (buf.endsWith("-") && !buf.endsWith("--") && /^[a-z]/.test(l)) {
+          buf = buf.slice(0, -1) + l; dehyph++;
+        } else if (/^(chapter |section |part )/i.test(l)) {
+          flush(); buf = l;
+        } else {
+          buf += " " + l;
+        }
+      }
+      flush();
+      return { blocks, stripped, dehyph };
+    }
+
+    function esc(s) { return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+    function render() {
+      const raw = document.getElementById("rawInput").value;
+      const title = document.getElementById("titleInput").value.trim() || "Untitled Edition";
+      const preset = document.getElementById("presetSelect").value;
+      const { blocks, stripped, dehyph } = reflowText(raw);
+      const sheet = document.getElementById("bookSheet");
+      sheet.className = "book-sheet" + (preset === "sans" ? " sans" : preset === "large" ? " large" : preset === "kindle" ? " kindle" : "");
+      sheet.innerHTML = `<h1>${esc(title)}</h1>` + blocks.map(b => b.kind === "h2" ? `<h2>${esc(b.text)}</h2>` : `<p>${esc(b.text)}</p>`).join("");
+      document.getElementById("auditText").textContent = `${blocks.length} clean blocks · ${stripped} headers/page numbers stripped · ${dehyph} broken hyphens repaired · 100% local in browser`;
+      document.getElementById("metaBadge").textContent = preset.toUpperCase();
+    }
+
+    function crc32(bytes) {
+      let c = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        c ^= bytes[i];
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      }
+      return (c ^ 0xffffffff) >>> 0;
+    }
+
+    function buildStoredZip(files) {
+      const enc = new TextEncoder();
+      const parts = [], central = [];
+      let offset = 0;
+      for (const f of files) {
+        const nameB = enc.encode(f.name);
+        const dataB = enc.encode(f.content);
+        const crc = crc32(dataB);
+        const lh = new DataView(new ArrayBuffer(30));
+        lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true);
+        lh.setUint32(14, crc, true); lh.setUint32(18, dataB.length, true); lh.setUint32(22, dataB.length, true);
+        lh.setUint16(26, nameB.length, true);
+        parts.push(new Uint8Array(lh.buffer), nameB, dataB);
+
+        const ch = new DataView(new ArrayBuffer(46));
+        ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+        ch.setUint32(16, crc, true); ch.setUint32(20, dataB.length, true); ch.setUint32(24, dataB.length, true);
+        ch.setUint16(28, nameB.length, true); ch.setUint32(42, offset, true);
+        central.push(new Uint8Array(ch.buffer), nameB);
+        offset += 30 + nameB.length + dataB.length;
+      }
+      const cdSize = central.reduce((s, a) => s + a.length, 0);
+      const eocd = new DataView(new ArrayBuffer(22));
+      eocd.setUint32(0, 0x06054b50, true); eocd.setUint16(8, files.length, true); eocd.setUint16(10, files.length, true);
+      eocd.setUint32(12, cdSize, true); eocd.setUint32(16, offset, true);
+      return new Blob([...parts, ...central, new Uint8Array(eocd.buffer)], { type: "application/epub+zip" });
+    }
+
+    function downloadEPUB() {
+      const title = esc(document.getElementById("titleInput").value.trim() || "Retypeset Edition");
+      const { blocks } = reflowText(document.getElementById("rawInput").value);
+      const body = `<h1>${title}</h1>` + blocks.map(b => b.kind === "h2" ? `<h2>${esc(b.text)}</h2>` : `<p>${esc(b.text)}</p>`).join("\n");
+      const blob = buildStoredZip([
+        { name: "mimetype", content: "application/epub+zip" },
+        { name: "META-INF/container.xml", content: `<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>` },
+        { name: "OEBPS/content.opf", content: `<?xml version="1.0" encoding="utf-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">urn:uuid:retypeset-${Date.now()}</dc:identifier><dc:title>${title}</dc:title><dc:language>en</dc:language><meta property="dcterms:modified">${new Date().toISOString().replace(/\.\d{3}Z$/,"Z")}</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="c" href="content.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="c"/></spine></package>` },
+        { name: "OEBPS/nav.xhtml", content: `<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Contents</title></head><body><nav epub:type="toc"><ol><li><a href="content.xhtml">${title}</a></li></ol></nav></body></html>` },
+        { name: "OEBPS/content.xhtml", content: `<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>${title}</title></head><body>${body}</body></html>` }
+      ]);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "retypeset-edition.epub"; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function loadSample() { document.getElementById("rawInput").value = SAMPLE; render(); }
+    document.getElementById("rawInput").addEventListener("input", render);
+    document.getElementById("titleInput").addEventListener("input", render);
+    document.getElementById("presetSelect").addEventListener("change", render);
+    loadSample();
+  </script>
+</body>
+</html>
